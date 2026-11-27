@@ -1,0 +1,143 @@
+:root {
+  --brand-navy: #0F172A;
+  --brand-navy-light: #1E293B;
+  --brand-emerald: #10B981;
+  --brand-emerald-dark: #059669;
+  --brand-bg: #F8FAFC;
+  --brand-border: #E2E8F0;
+}
+
+body {
+  background-color: var(--brand-bg);
+  background-image:
+    radial-gradient(at 0% 0%, rgba(15, 23, 42, 0.03) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.05) 0px, transparent 50%);
+  color: #1E293B;
+}
+
+/* Huzur ve Güven Veren Koyu Lacivert Gradyanı */
+.navy-hero-gradient {
+  background: linear-gradient(135deg, #0F172A 0%, #162238 65%, #0B1221 100%);
+}
+
+/* Yükseltilmiş Kart Gölgesi */
+.card-elevated {
+  box-shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.07), 0 4px 10px -4px rgba(15, 23, 42, 0.03);
+}
+
+/* Canlı Nabız Noktası */
+.pulse-dot {
+  animation: pulseRing 2s infinite;
+}
+
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(15, 23, 42, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(15, 23, 42, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(15, 23, 42, 0);
+  }
+}
+
+/* Özel Kaydırıcı (Range Slider) - Zümrüt Yeşili İlerleme Dolgulu */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--brand-emerald) 0%,
+    var(--brand-emerald) var(--range-progress, 35%),
+    #E2E8F0 var(--range-progress, 35%),
+    #E2E8F0 100%
+  );
+  outline: none;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+input[type="range"]:hover {
+  filter: brightness(0.98);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--brand-navy);
+  border: 3px solid var(--brand-emerald);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.28);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+  background: var(--brand-emerald-dark);
+  border-color: #FFFFFF;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--brand-navy);
+  border: 3px solid var(--brand-emerald);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.28);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"]::-moz-range-thumb:hover {
+  transform: scale(1.14);
+  background: var(--brand-emerald-dark);
+  border-color: #FFFFFF;
+}
+
+/* Geçiş Animasyonu */
+.fade-slide {
+  animation: fadeSlideIn 0.28s ease-out forwards;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sayı Input Spin Butonları */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+/* Hesaplayıcı Alt Sekme Aktif/Pasif Durumu */
+.calc-tab-btn {
+  background-color: #F8FAFC;
+  border-color: #E2E8F0;
+  color: #475569;
+}
+
+.calc-tab-btn:hover {
+  background-color: #F1F5F9;
+  color: var(--brand-navy);
+}
+
+.calc-tab-btn.active-calc-tab {
+  background-color: var(--brand-navy);
+  border-color: var(--brand-navy);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.2);
+}
