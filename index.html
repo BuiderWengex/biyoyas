@@ -3,16 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BİYOYAŞ | Biyolojik Yaş, Yaşam Ufku ve Metabolizma Analizi</title>
-  <meta name="description" content="Kimliğinde yazan yaşı biliyorsun, peki hücrelerin kaç yaşında? Tarayıcı tabanlı, veri kaydetmeyen biyolojik yaş, yaşam ufku ve kalori/makro hesaplama aracı." />
-  <meta property="og:title" content="BİYOYAŞ | Gerçek Yaşın Kaç?" />
-  <meta property="og:description" content="60 saniyede biyolojik yaşını, yaşlanma hızını ve eğlence amaçlı yaşam ufku projeksiyonunu keşfet." />
+  <title>BİYOYAŞ | Biyolojik Yaş Testi ve Yaşam Tarzı Simülatörü</title>
+  <meta name="description" content="10 soruda yaşam tarzı alışkanlıklarınıza dayalı istatistiksel biyolojik yaşınızı, yaşlanma hızınızı ve ±5 yıl belirsizlik aralıklı yaşam ufku projeksiyonunu analiz edin." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://biyoyas.com/" />
+
+  <!-- Open Graph & Sosyal Medya -->
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Cpath d='M5 17h5l3-8 5 14 3-6h6' stroke='%2310B981' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta property="og:site_name" content="BİYOYAŞ" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:url" content="https://biyoyas.com/" />
+  <meta property="og:title" content="BİYOYAŞ | Biyolojik Yaş Testi ve Yaşam Tarzı Simülatörü" />
+  <meta property="og:description" content="Kimlik yaşınız ile alışkanlık skorunuz arasındaki farkı 60 saniyede keşfedin. Sağlık girdileriniz sunucuya kaydedilmez." />
+  <meta property="og:image" content="https://biyoyas.com/logo.svg" />
+
+  <!-- X (Twitter) Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:url" content="https://biyoyas.com/" />
+  <meta name="twitter:title" content="BİYOYAŞ | Biyolojik Yaş Testi ve Yaşam Tarzı Simülatörü" />
+  <meta name="twitter:description" content="Yaşam tarzı alışkanlıklarınıza göre istatistiksel biyolojik yaşınızı ve metabolik değerlerinizi hesaplayın." />
+
+  <!-- Google Arama Sonuçları ve Tarayıcı İkonları -->
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="apple-touch-icon" href="logo.svg" />
+
+  <!-- Performans & Font Ön Bağlantıları -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css" />
   <script>
     tailwind.config = {
@@ -35,52 +55,142 @@
       }
     }
   </script>
+
+  <!-- Google Yapılandırılmış Veri: Kurum Logo, Web Uygulaması ve SSS -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://biyoyas.com/#organization",
+        "name": "BİYOYAŞ",
+        "url": "https://biyoyas.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://biyoyas.com/logo.svg",
+          "width": 512,
+          "height": 512
+        }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://biyoyas.com/#webapp",
+        "name": "BİYOYAŞ Biyolojik Yaş ve Yaşam Tarzı Simülatörü",
+        "url": "https://biyoyas.com/",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "All",
+        "inLanguage": "tr",
+        "publisher": { "@id": "https://biyoyas.com/#organization" },
+        "description": "Epidemiyolojik yaşam tarzı parametreleri kullanarak istatistiksel biyolojik yaş farkı ve ±5 yıl belirsizlik aralıklı yaşam ufku hesaplayan tarayıcı tabanlı analiz aracı."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "BİYOYAŞ testi gerçek tıbbi veya epigenetik biyolojik yaşı mı ölçer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hayır. Gerçek biyolojik yaş ölçümü laboratuvar ortamında DNA metilasyon saatleri (Horvath, GrimAge vb.) ve kan biyobelirteçleriyle yapılır. BİYOYAŞ ise sigara, uyku, fiziksel aktivite, VKİ ve stres gibi epidemiyolojik yaşam tarzı değişkenlerini kullanarak istatistiksel bir farkındalık simülasyonu sunar."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Tahmini yaşam ufku aralığı neden ±5 yıl belirsizlik payıyla gösteriliyor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hiçbir istatistiksel model bireyin genetik mirasını, aile öyküsünü veya gelecekteki tıbbi gelişmeleri önceden bilemez. Bu nedenle kesin bir tarih vermek bilimsel değildir; sonuçlar popülasyon ortalamalarına dayalı ±5 yıllık olasılık aralığı olarak sunulur."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Girdiğim doğum tarihi ve sağlık bilgileri kaydediliyor mu?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hayır. Ankete girdiğiniz doğum tarihi, boy, kilo ve alışkanlık verileri hiçbir sunucuya gönderilmez; hesaplamalar tamamen cihazınızın tarayıcısında yerel olarak yapılır."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased">
 
-  <!-- Üst Kurumsal Header & Navigasyon -->
+  <!-- Üst Kurumsal Header & Çok Sayfalı Navigasyon -->
   <header class="bg-brand-navy text-white shadow-lg sticky top-0 z-30 border-b border-white/10">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-brand-emerald/15 border border-brand-emerald/40 flex items-center justify-center shadow-sm">
-            <svg class="w-5 h-5 text-brand-emerald" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l3-7 4 14 3-7h4" />
-            </svg>
-          </div>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <img src="logo.svg" alt="BİYOYAŞ Logo" width="40" height="40" class="w-10 h-10 rounded-xl shadow-sm shrink-0" />
           <div>
             <div class="flex items-center gap-2">
-              <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-none">
+              <span class="text-base sm:text-lg font-extrabold tracking-tight leading-none text-white group-hover:text-emerald-300 transition">
                 BİYOYAŞ
-              </h1>
-              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30">
-                Veri Kaydedilmez
+              </span>
+              <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30">
+                Yerel Hesaplama
               </span>
             </div>
-            <p class="text-[11px] text-slate-400 mt-1 hidden sm:block">
-              %100 Tarayıcı Tabanlı Biyolojik Yaş & Metabolizma Simülatörü
+            <p class="text-[11px] text-slate-400 mt-1 hidden md:block">
+              Yaşam Tarzı Simülatörü & Bilimsel Metabolizma Araçları
             </p>
           </div>
-        </div>
+        </a>
+
+        <!-- Masaüstü Çok Sayfalı Menü -->
+        <nav aria-label="Ana Navigasyon" class="hidden lg:flex items-center bg-brand-navyLight p-1 rounded-xl border border-white/10 gap-1">
+          <a href="index.html" aria-current="page" class="px-3 py-2 rounded-lg text-xs font-extrabold bg-brand-emerald text-slate-950 shadow-sm flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-slate-950 pulse-dot"></span>
+            Biyolojik Yaş
+          </a>
+          <a href="kalori-makro-hesaplama.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+            Kalori & Makro
+          </a>
+          <a href="vki-ideal-kilo-hesaplama.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+            VKİ & İdeal Kilo
+          </a>
+          <a href="vucut-yag-orani-hesaplama.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+            Vücut Yağ Oranı
+          </a>
+          <a href="gunluk-su-ihtiyaci-hesaplama.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+            Su İhtiyacı
+          </a>
+        </nav>
+
+        <!-- Mobil Menü Butonu -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Menüyü Aç veya Kapat"
+          class="lg:hidden px-3 py-2 rounded-xl bg-brand-navyLight border border-white/15 text-xs font-bold text-slate-200 hover:text-white flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>Araçlar (5)</span>
+          <svg class="w-4 h-4 text-brand-emerald" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
       </div>
 
-      <!-- Ana Görünüm Sekmeleri -->
-      <nav class="flex items-center bg-brand-navyLight p-1 rounded-xl border border-white/10">
-        <button
-          id="nav-wizard-btn"
-          type="button"
-          class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs font-bold bg-brand-emerald text-slate-950 shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5"
-        >
-          <span class="w-2 h-2 rounded-full bg-slate-950 pulse-dot"></span>
-          Biyolojik Yaş Testi
-        </button>
-        <button
-          id="nav-calc-btn"
-          type="button"
-          class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer"
-        >
-          Kalori & Vücut Araçları (4)
-        </button>
+      <!-- Mobil Açılır Navigasyon -->
+      <nav id="mobile-menu-panel" aria-label="Mobil Navigasyon" class="hidden lg:hidden mt-3 pt-3 border-t border-white/10 grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <a href="index.html" aria-current="page" class="px-3 py-2.5 rounded-xl text-xs font-extrabold bg-brand-emerald text-slate-950 text-center">
+          1. Biyolojik Yaş
+        </a>
+        <a href="kalori-makro-hesaplama.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          2. Kalori & Makro
+        </a>
+        <a href="vki-ideal-kilo-hesaplama.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          3. VKİ & İdeal Kilo
+        </a>
+        <a href="vucut-yag-orani-hesaplama.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          4. Vücut Yağ Oranı
+        </a>
+        <a href="gunluk-su-ihtiyaci-hesaplama.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10 col-span-2 sm:col-span-1">
+          5. Su İhtiyacı
+        </a>
       </nav>
     </div>
   </header>
@@ -93,39 +203,39 @@
     <!-- ========================================================= -->
     <section id="quiz-section">
 
-      <!-- Güven & Eğlence Amaçlı Bilgilendirme Kartı -->
+      <!-- Bilgilendirme ve Kapsam Kartı -->
       <div class="navy-hero-gradient text-white rounded-2xl p-5 sm:p-6 mb-5 shadow-md border border-slate-800 relative overflow-hidden">
         <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-emerald text-slate-950">
-                Eğlence & Farkındalık Testi
+                Epidemiyolojik Yaşam Tarzı Simülasyonu
               </span>
               <span class="text-[11px] font-semibold text-slate-300">
-                🔒 Sunucuya veri gönderilmez
+                Sağlık girdileriniz sunucuya kaydedilmez
               </span>
             </div>
-            <h2 class="text-lg sm:text-xl font-extrabold mt-2.5 leading-snug">
-              Kimliğinde yazan yaşı biliyorsun. Peki hücrelerin kaç yaşında?
-            </h2>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
-              10 soruda biyolojik yaşını, yaşlanma hızını ve yaşam alışkanlıklarına göre eğlence amaçlı yaşam ufku projeksiyonunu keşfet.
+            <h1 class="text-lg sm:text-2xl font-extrabold mt-2.5 leading-snug">
+              Kimlik Yaşın ile Yaşam Tarzı Yaşın Arasındaki Farkı Keşfet
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+              10 bilimsel yaşam tarzı parametresiyle istatistiksel biyolojik yaş farkınızı, yaşlanma hızınızı ve <strong>±5 yıl belirsizlik aralıklı</strong> yaşam ufku projeksiyonunuzu analiz edin.
             </p>
           </div>
           <div class="flex flex-wrap md:flex-col gap-2 shrink-0 text-[11px] font-bold">
-            <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-emerald-300">✓ Cihazında Hesaplanır</span>
-            <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-200">✓ Canlı Habit Simülatörü</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-emerald-300">✓ Tarayıcıda Yerel İşlem</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-200">✓ Canlı Alışkanlık Simülatörü</span>
           </div>
         </div>
       </div>
 
-      <!-- Koruyucu Yasal & Eğlence Uyarısı Bandı -->
+      <!-- Bilimsel Sınırlılık & Sorumluluk Bandı -->
       <div class="mb-5 px-4 py-3 rounded-xl bg-emerald-50/80 border border-emerald-200/80 flex items-start gap-2.5 text-xs text-slate-700 leading-relaxed">
         <svg class="w-4 h-4 text-brand-emeraldDark shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
         <p>
-          <strong>Bilgilendirme:</strong> Bu test tamamen <strong>eğlence ve kişisel farkındalık</strong> amacıyla hazırlanmış istatistiksel bir simülasyondur. Kesin yaşam süresi veya tıbbi teşhis veremez; genetik yapı ve tıbbi geçmişi kapsamaz. Girdiğiniz bilgiler hiçbir yere kaydedilmez.
+          <strong>Bilimsel Kapsam Notu:</strong> Bu araç laboratuvar temelli bir DNA metilasyon (epigenetik) testi değildir; popülasyon istatistiklerine dayalı <strong>eğitim ve kişisel farkındalık simülasyonudur</strong>. Genetik faktörleri ve tıbbi geçmişi kapsamadığından kesin tanı veya kesin yaşam süresi veremez.
         </p>
       </div>
 
@@ -147,18 +257,18 @@
             Temel Profil
           </span>
           <span class="text-[11px] font-semibold text-slate-400">
-            Tarayıcı İçi Analiz
+            Tarayıcı İçi Yerel Analiz
           </span>
         </div>
 
         <h2 id="question-title" class="text-xl sm:text-2xl font-extrabold text-brand-navy leading-snug">
-          Cinsiyetiniz nedir?
+          Biyolojik cinsiyetiniz nedir?
         </h2>
         <p id="question-desc" class="text-sm text-slate-500 mt-2 leading-relaxed">
-          Metabolizma hızı ve istatistiksel referans aralığını belirlemek için kullanılır.
+          Bazal metabolizma hızı (Mifflin-St Jeor) ve popülasyon istatistiksel referans aralığını belirlemek için kullanılır.
         </p>
 
-        <!-- Seçenekli Soru Alanı (Cinsiyet vb.) -->
+        <!-- Seçenekli Soru Alanı -->
         <div id="choice-container" class="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4 hidden"></div>
 
         <!-- Doğum Tarihi Soru Alanı -->
@@ -190,7 +300,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
             </svg>
             <span>
-              <strong>Gizlilik Güvencesi:</strong> Doğum tarihiniz hiçbir sunucuya gönderilmez, çerezlere veya veritabanına kaydedilmez. Sayfayı kapattığınız anda silinir; yalnızca bu eğlence amaçlı testte mevcut yaşınızı ve tahmini yaşam ufku tarihinizi hesaplamak için kullanılır.
+              <strong>Yerel İşlem Güvencesi:</strong> Doğum tarihiniz ve sağlık cevaplarınız BİYOYAŞ sunucularına iletilmez ve veritabanında saklanmaz. Sayfa yenilendiğinde sıfırlanır; yalnızca tarayıcınızda kronolojik yaşınızı ve ±5 yıl belirsizlik aralıklı yaşam ufkunuzu hesaplamak için kullanılır.
             </span>
           </div>
         </div>
@@ -248,34 +358,34 @@
     <!-- ========================================================= -->
     <section id="result-section" class="hidden fade-slide space-y-6">
 
-      <!-- Ana Skor & Biyolojik Yaş Kartı -->
+      <!-- Ana Skor, Simüle Biyolojik Yaş ve Yaşam Ufku Kartı -->
       <div class="bg-white rounded-2xl border border-brand-border card-elevated overflow-hidden">
 
         <!-- Koyu Lacivert Üst Vurgu Alanı -->
         <div class="navy-hero-gradient text-white p-6 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-5 border-b border-white/10">
             <span id="res-archetype-tag" class="text-[11px] font-extrabold tracking-wider uppercase px-3 py-1 rounded-full bg-brand-emerald text-slate-950">
-              ÜST %10 PROFİL
+              ÜST %10 RİTİM
             </span>
             <span class="text-xs font-semibold text-slate-300">
-              Eğlence & Farkındalık Amaçlı İstatistiksel Analiz
+              İstatistiksel Yaşam Tarzı Projeksiyonu
             </span>
           </div>
 
           <div class="mt-5 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
             <div class="md:col-span-7">
               <h2 id="res-archetype-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-                Biyolojik Gençlik Eliti
+                Düşük Riskli Yaşam Profili
               </h2>
               <p id="res-bio-diff" class="text-sm sm:text-base font-bold text-emerald-400 mt-1.5">
-                Hücrelerin gerçek yaşından 3.0 yıl daha genç!
+                Yaşam tarzı skorunuz kimlik yaşınızdan 3.0 yıl daha genç!
               </p>
 
               <!-- Görsel Yaş Karşılaştırma Çubukları -->
               <div class="mt-5 space-y-3 bg-white/5 p-4 rounded-xl border border-white/10">
                 <div>
                   <div class="flex justify-between text-xs font-bold mb-1">
-                    <span class="text-slate-300">Kimlik Yaşınız</span>
+                    <span class="text-slate-300">Kronolojik (Kimlik) Yaşınız</span>
                     <span id="res-real-age" class="text-white">25 Yaş</span>
                   </div>
                   <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
@@ -284,7 +394,7 @@
                 </div>
                 <div>
                   <div class="flex justify-between text-xs font-bold mb-1">
-                    <span class="text-emerald-200">Biyolojik Yaşınız</span>
+                    <span class="text-emerald-200">Simüle Biyolojik Yaşınız</span>
                     <span id="res-bio-age-inline" class="text-emerald-400 font-extrabold">22.0 Yaş</span>
                   </div>
                   <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
@@ -294,42 +404,55 @@
               </div>
             </div>
 
-            <!-- Büyük Biyolojik Yaş Kutusu -->
+            <!-- Büyük Biyolojik Yaş & İstatistiksel Yaşam Ufku Kutusu -->
             <div class="md:col-span-5 bg-white/5 backdrop-blur-sm border border-white/15 rounded-2xl p-5 text-center">
               <span class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-300 block">
-                BİYOLOJİK YAŞINIZ
+                SİMÜLE BİYOLOJİK YAŞINIZ
               </span>
               <div id="res-bio-age" class="text-5xl sm:text-6xl font-extrabold text-emerald-400 mt-2 tracking-tight">
                 22.0
               </div>
               <span class="text-xs font-semibold text-slate-300 mt-1 block">
-                Hücresel Performans Yaşı
+                Yaşam Tarzı Eşdeğer Yaşı
               </span>
+
+              <!-- Biyolojik Yaş Kutusu İçi Tahmini Yaşam Ufku Aralığı & Ufak Uyarı -->
+              <div class="mt-4 pt-3.5 border-t border-white/15 text-center">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-300 block">
+                  Tahmini Yaşam Ufku Aralığı (±5 Yıl)
+                </span>
+                <span id="res-hero-horizon" class="text-sm sm:text-base font-extrabold text-white mt-0.5 block">
+                  Mayıs 2079 – 2089 (±5 Yıl)
+                </span>
+                <p class="text-[10px] text-slate-400 mt-1.5 leading-snug">
+                  *Popülasyon istatistiklerine dayalı olasılık aralığıdır; kesin tarih veya tıbbi öngörü değildir.
+                </p>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Eğlence Amaçlı Tahmini Yaşam Ufku Tarihi Bandı -->
+        <!-- İstatistiksel Yaşam Ufku Detay Bandı -->
         <div class="bg-emerald-50/90 border-b border-emerald-200/80 px-6 sm:px-8 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <span class="text-xs font-extrabold uppercase tracking-wider text-brand-navy">
-                Tahmini Yaşam Ufku Tarihi
+                İstatistiksel Yaşam Beklentisi Aralığı
               </span>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-200/80 text-emerald-950">
-                Eğlence Amaçlıdır
+                ±5 Yıl Belirsizlik Payı
               </span>
             </div>
             <p class="text-xs text-slate-600 mt-0.5">
-              Mevcut alışkanlık skorunuza göre istatistiksel projeksiyon tarihi (kesinlik içermez).
+              Genetik ve klinik geçmiş hariç tutularak mevcut alışkanlık katsayılarıyla hesaplanan olasılık bandıdır.
             </p>
           </div>
           <div class="sm:text-right">
-            <span id="res-horizon-date" class="text-lg sm:text-xl font-extrabold text-brand-emeraldDark block">
-              15 Mayıs 2084
+            <span id="res-horizon-date" class="text-base sm:text-lg font-extrabold text-brand-emeraldDark block">
+              Mayıs 2079 – 2089 (±5 Yıl)
             </span>
             <span id="res-remaining" class="text-xs font-bold text-slate-600">
-              Kalan istatistiksel ufuk: ~57.5 yıl
+              İstatistiksel beklenti aralığı: 77.5 – 87.5 yaş (~57.5 yıl)
             </span>
           </div>
         </div>
@@ -338,24 +461,24 @@
         <div class="p-6 sm:p-8">
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
-              <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Yaşam Skoru</p>
+              <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Alışkanlık Skoru</p>
               <p id="res-score" class="text-2xl sm:text-3xl font-extrabold text-brand-emeraldDark mt-1.5">85 / 100</p>
               <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mt-2">
                 <div id="res-score-bar" class="h-full bg-brand-emerald rounded-full transition-all duration-500" style="width: 85%"></div>
               </div>
-              <p id="res-score-badge" class="text-[11px] font-bold text-slate-500 mt-1.5">Mükemmel Seviye</p>
+              <p id="res-score-badge" class="text-[11px] font-bold text-slate-500 mt-1.5">Düşük Riskli Profil</p>
             </div>
 
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
-              <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Projeksiyon Süresi</p>
-              <p id="res-lifespan" class="text-2xl sm:text-3xl font-extrabold text-brand-navy mt-1.5">82.5 Yıl</p>
-              <p class="text-[11px] font-semibold text-slate-500 mt-2">İstatistiksel ortalama</p>
+              <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Beklenti Aralığı</p>
+              <p id="res-lifespan" class="text-xl sm:text-2xl font-extrabold text-brand-navy mt-2">77.5–87.5 Yıl</p>
+              <p class="text-[11px] font-semibold text-slate-500 mt-2">±5 yıl istatistiksel bant</p>
             </div>
 
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
-              <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Yaşlanma Hızı</p>
+              <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Göreli Yaşlanma Hızı</p>
               <p id="res-aging-speed" class="text-2xl sm:text-3xl font-extrabold text-brand-navy mt-1.5">0.88x</p>
-              <p id="res-aging-speed-desc" class="text-xs font-semibold text-brand-emeraldDark mt-2">Normalden %12 yavaş</p>
+              <p id="res-aging-speed-desc" class="text-xs font-semibold text-brand-emeraldDark mt-2">Referanstan %12 yavaş</p>
             </div>
 
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
@@ -365,41 +488,44 @@
             </div>
           </div>
 
-          <!-- Otomatik Klinik & Metabolik Göstergeler -->
+          <!-- Otomatik Hesaplanan Metabolik Değerler ve Detaylı Araç Geçişleri -->
           <div class="mt-6 pt-5 border-t border-slate-100">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">
-              Otomatik Hesaplanan Metabolik Değerleriniz
-            </h3>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">
+                Profilinize Göre Ön Hesaplanan Metabolik Değerler
+              </h3>
+              <span class="text-[11px] text-slate-400">Detaylı analiz için araçlara geçebilirsiniz</span>
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/70 flex items-center justify-between">
+              <a id="link-to-bmi" href="vki-ideal-kilo-hesaplama.html" class="p-3.5 rounded-xl bg-slate-50/80 hover:bg-emerald-50/50 border border-slate-200/70 hover:border-brand-emerald/50 transition flex items-center justify-between group">
                 <div>
-                  <span class="text-[11px] font-bold text-slate-500 block">İdeal Kilo Aralığınız</span>
-                  <span id="res-ideal-weight" class="text-sm font-extrabold text-brand-navy">60.5 - 76.2 kg</span>
+                  <span class="text-[11px] font-bold text-slate-500 block">WHO Sağlıklı Kilo Aralığı</span>
+                  <span id="res-ideal-weight" class="text-sm font-extrabold text-brand-navy group-hover:text-brand-emeraldDark">56.7 – 76.3 kg</span>
                 </div>
                 <span id="res-weight-diff" class="text-[11px] font-bold px-2 py-1 rounded-md bg-white border border-slate-200 text-slate-600">
                   İdealde
                 </span>
-              </div>
+              </a>
 
-              <div class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/70 flex items-center justify-between">
+              <a id="link-to-calorie" href="kalori-makro-hesaplama.html" class="p-3.5 rounded-xl bg-slate-50/80 hover:bg-emerald-50/50 border border-slate-200/70 hover:border-brand-emerald/50 transition flex items-center justify-between group">
                 <div>
-                  <span class="text-[11px] font-bold text-slate-500 block">Günlük Kalori (TDEE)</span>
-                  <span id="res-tdee" class="text-sm font-extrabold text-brand-navy">2.450 kcal/gün</span>
+                  <span class="text-[11px] font-bold text-slate-500 block">Günlük Enerji (TDEE)</span>
+                  <span id="res-tdee" class="text-sm font-extrabold text-brand-navy group-hover:text-brand-emeraldDark">2.450 kcal/gün</span>
                 </div>
                 <span id="res-bmr" class="text-[11px] font-semibold text-slate-500">
                   BMH: 1780
                 </span>
-              </div>
+              </a>
 
-              <div class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/70 flex items-center justify-between">
+              <a id="link-to-water" href="gunluk-su-ihtiyaci-hesaplama.html" class="p-3.5 rounded-xl bg-slate-50/80 hover:bg-emerald-50/50 border border-slate-200/70 hover:border-brand-emerald/50 transition flex items-center justify-between group">
                 <div>
-                  <span class="text-[11px] font-bold text-slate-500 block">Günlük Protein & Su</span>
-                  <span id="res-protein-water" class="text-sm font-extrabold text-brand-navy">120g Prot • 2.8L Su</span>
+                  <span class="text-[11px] font-bold text-slate-500 block">Dinamik Protein & Su</span>
+                  <span id="res-protein-water" class="text-sm font-extrabold text-brand-navy group-hover:text-brand-emeraldDark">105g Prot • 2.8L Su</span>
                 </div>
-                <span class="text-[11px] font-semibold text-brand-emeraldDark">
-                  Kilo × 1.6g
+                <span id="res-protein-tag" class="text-[11px] font-semibold text-brand-emeraldDark">
+                  Kilo × 1.4g
                 </span>
-              </div>
+              </a>
             </div>
           </div>
 
@@ -407,21 +533,21 @@
           <div class="mt-5 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 leading-relaxed" id="res-comment"></div>
 
           <div class="mt-4">
-            <p class="text-xs font-bold text-slate-500 mb-2">Biyolojik Yaşınızı Etkileyen Başlıca Faktörler:</p>
+            <p class="text-xs font-bold text-slate-500 mb-2">Modeldeki İstatistiksel Etki Katsayılarınız:</p>
             <div id="res-factors" class="flex flex-wrap gap-2"></div>
           </div>
         </div>
       </div>
 
-      <!-- SOSYAL MEDYA MEYDAN OKUMA & STORY KARTI BÖLÜMÜ -->
+      <!-- SOSYAL PAYLAŞIM & ANALİZ KARTI BÖLÜMÜ -->
       <div class="bg-white rounded-2xl border border-brand-border card-elevated p-6 sm:p-8">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
           <div>
             <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-emeraldDark">
-              Sosyal Medyada Paylaş & Kıyasla
+              Sonucunu Paylaş
             </span>
             <h3 class="text-lg font-extrabold text-brand-navy mt-0.5">
-              Arkadaşlarına Meydan Oku: Senin Hücrelerin Kaç Yaşında?
+              Yaşam Tarzı Analiz Kartını İndir veya Paylaş
             </h3>
           </div>
         </div>
@@ -430,24 +556,24 @@
           <!-- Canlı Story Kartı Önizlemesi -->
           <div class="md:col-span-6 navy-hero-gradient text-white rounded-2xl p-5 border border-slate-800 shadow-md">
             <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
-              <span>BİYOYAŞ™ RAPORU</span>
-              <span id="social-card-badge" class="px-2 py-0.5 rounded bg-brand-emerald text-slate-950">ELİT PROFİL</span>
+              <span>BİYOYAŞ ANALİZ KARTI</span>
+              <span id="social-card-badge" class="px-2 py-0.5 rounded bg-brand-emerald text-slate-950">ELİT RİTİM</span>
             </div>
             <p id="social-card-headline" class="text-sm font-extrabold text-white mt-3">
-              "Kimliğimde 25 yazıyor ama hücrelerim 22.0 yaşında!"
+              "Kimliğimde 25 yazıyor ama BİYOYAŞ simülasyonunda yaşam tarzı yaşım 22.0 çıktı!"
             </p>
             <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-white/10 text-center">
               <div>
-                <span class="text-[10px] text-slate-400 block">BİYOLOJİK YAŞ</span>
+                <span class="text-[10px] text-slate-400 block">SİMÜLE YAŞ</span>
                 <span id="social-card-bio" class="text-lg font-extrabold text-emerald-400">22.0</span>
               </div>
               <div class="border-x border-white/10">
-                <span class="text-[10px] text-slate-400 block">YAŞAM SKORU</span>
+                <span class="text-[10px] text-slate-400 block">SKOR</span>
                 <span id="social-card-score" class="text-lg font-extrabold text-white">85/100</span>
               </div>
               <div>
-                <span class="text-[10px] text-slate-400 block">YAŞAM UFKU</span>
-                <span id="social-card-lifespan" class="text-lg font-extrabold text-emerald-300">2084</span>
+                <span class="text-[10px] text-slate-400 block">UFUK (±5Y)</span>
+                <span id="social-card-lifespan" class="text-sm sm:text-base font-extrabold text-emerald-300">2079–2089</span>
               </div>
             </div>
           </div>
@@ -462,7 +588,7 @@
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
               </svg>
-              Instagram / Story Kartı İndir (PNG)
+              Analiz Kartını İndir (PNG)
             </button>
 
             <button
@@ -470,7 +596,7 @@
               type="button"
               class="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-brand-navy hover:bg-brand-navyLight shadow-sm transition cursor-pointer flex items-center justify-center gap-2"
             >
-              WhatsApp'ta Arkadaşına Meydan Oku
+              WhatsApp ile Paylaş (biyoyas.com)
             </button>
 
             <button
@@ -478,18 +604,19 @@
               type="button"
               class="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-brand-navy bg-slate-100 hover:bg-slate-200 transition cursor-pointer"
             >
-              Meydan Okuma Metnini Panoya Kopyala
+              Sonuç Metnini ve Site Linkini Kopyala
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Reklam Alanı Yerleşim Önizlemesi (AdSense Slot 1) -->
-      <div class="w-full py-4 px-4 rounded-xl border-2 border-dashed border-slate-300 bg-slate-100/80 text-center">
-        <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400 block">
-          Sponsorlu Alan / Google AdSense Esnek Banner (728x90 - Mobil Uyumlu)
-        </span>
-      </div>
+      <!-- CLS Korumalı ve Güvenli Mesafeli Reklam Konteyneri (AdSense Slot 1) -->
+      <aside aria-label="Reklam Alanı" class="ad-slot-wrapper">
+        <span class="ad-slot-label">Sponsorlu Bağlantı</span>
+        <div id="adsense-slot-result" class="ad-slot-inner">
+          <!-- Google AdSense onayından sonra esnek reklam birimi kodu buraya yerleştirilir -->
+        </div>
+      </aside>
 
       <!-- CANLI "YA ALIŞKANLIKLARIMI DEĞİŞTİRSEYDİM?" SİMÜLATÖRÜ -->
       <div class="bg-white rounded-2xl border border-brand-border card-elevated p-6 sm:p-8">
@@ -499,7 +626,7 @@
               "Ya Alışkanlıklarımı Değiştirseydim?" Simülatörü
             </h3>
             <p class="text-xs text-slate-500 mt-0.5">
-              Çubukları oynatarak biyolojik yaşınızı ve tahmini yaşam ufku tarihinizi canlı test edin.
+              Değişkenleri oynatarak yaşam tarzı risk katsayılarının simüle biyolojik yaşınıza etkisini inceleyin.
             </p>
           </div>
           <div id="sim-diff-badge" class="self-start sm:self-auto px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-slate-100 text-slate-600">
@@ -510,15 +637,15 @@
         <!-- Simülatör Karşılaştırma Şeridi -->
         <div class="mt-5 p-4 rounded-xl navy-hero-gradient text-white grid grid-cols-3 gap-3 items-center shadow-sm">
           <div>
-            <span class="text-[11px] text-slate-400 block">Simüle Yaşam Ufku</span>
-            <span id="sim-lifespan" class="text-base sm:text-xl font-extrabold text-white">Mayıs 2084</span>
+            <span class="text-[11px] text-slate-400 block">Simüle Ufuk (±5Y)</span>
+            <span id="sim-lifespan" class="text-sm sm:text-lg font-extrabold text-white">2079 – 2089</span>
           </div>
           <div class="text-center border-x border-white/15 px-2">
-            <span class="text-[11px] text-slate-400 block">Yeni Biyolojik Yaş</span>
+            <span class="text-[11px] text-slate-400 block">Simüle Yaş</span>
             <span id="sim-bio-age" class="text-xl sm:text-2xl font-extrabold text-emerald-400">22.0</span>
           </div>
           <div class="text-right">
-            <span class="text-[11px] text-slate-400 block">Yeni Yaşam Skoru</span>
+            <span class="text-[11px] text-slate-400 block">Alışkanlık Skoru</span>
             <span id="sim-score" class="text-xl sm:text-2xl font-extrabold text-emerald-300">85 / 100</span>
           </div>
         </div>
@@ -556,297 +683,217 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- GÖRÜNÜM 3: BAĞIMSIZ HIZLI SAĞLIK HESAPLAYICILARI          -->
+    <!-- DİĞER 4 BİLİMSEL SAĞLIK HESAPLAYICISI HIZLI ERİŞİM KARTLARI -->
     <!-- ========================================================= -->
-    <section id="calculators-section" class="hidden fade-slide space-y-6">
-      <div class="bg-white rounded-2xl border border-brand-border card-elevated p-6 sm:p-8">
-        <div class="border-b border-slate-100 pb-4">
-          <span class="text-xs font-extrabold tracking-wider uppercase text-brand-emeraldDark">
-            Bilimsel Metabolizma & Vücut Araçları
+    <section class="mt-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-brand-emeraldDark">
+            Bağımsız Bilimsel Araçlar
           </span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-brand-navy mt-1">
-            Kalori, Makro ve Vücut Hesaplayıcıları
+          <h2 class="text-lg sm:text-xl font-extrabold text-brand-navy mt-0.5">
+            Metabolizma ve Vücut Kompozisyonu Hesaplayıcıları
           </h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1">
-            Tüm hesaplamalar cihazınızda anlık gerçekleşir; hedefiniz ve kilonuza göre gerçekçi makro hedefleri sunar.
-          </p>
         </div>
-
-        <!-- Hesaplayıcı Alt Sekmeleri -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-5">
-          <button type="button" data-calc-tab="calorie" class="calc-tab-btn active-calc-tab px-3 py-2.5 rounded-xl text-xs font-bold border transition cursor-pointer">
-            1. Kalori & Makro
-          </button>
-          <button type="button" data-calc-tab="bmi" class="calc-tab-btn px-3 py-2.5 rounded-xl text-xs font-bold border transition cursor-pointer">
-            2. VKİ & İdeal Kilo
-          </button>
-          <button type="button" data-calc-tab="bodyfat" class="calc-tab-btn px-3 py-2.5 rounded-xl text-xs font-bold border transition cursor-pointer">
-            3. Vücut Yağ Oranı
-          </button>
-          <button type="button" data-calc-tab="water" class="calc-tab-btn px-3 py-2.5 rounded-xl text-xs font-bold border transition cursor-pointer">
-            4. Su İhtiyacı
-          </button>
-        </div>
-
-        <!-- 1. GELİŞMİŞ KALORİ & MAKRO PANELİ -->
-        <div id="calc-panel-calorie" class="calc-panel mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-          <div class="space-y-3.5">
-            <!-- Cinsiyet -->
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" id="c-cal-male" class="py-2 rounded-xl text-xs font-bold bg-brand-navy text-white cursor-pointer">Erkek</button>
-              <button type="button" id="c-cal-female" class="py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 cursor-pointer">Kadın</button>
-            </div>
-
-            <!-- Hedef Seçimi -->
-            <div>
-              <span class="text-xs font-bold text-slate-700 block mb-1.5">Beslenme Hedefiniz</span>
-              <div class="grid grid-cols-3 gap-1.5">
-                <button type="button" data-cal-goal="cut" class="cal-goal-btn py-2 px-2 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-700 cursor-pointer transition">
-                  Yağ Yakımı
-                </button>
-                <button type="button" data-cal-goal="maintain" class="cal-goal-btn py-2 px-2 rounded-xl text-[11px] font-bold bg-brand-emerald text-slate-950 cursor-pointer transition">
-                  Form Koruma
-                </button>
-                <button type="button" data-cal-goal="bulk" class="cal-goal-btn py-2 px-2 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-700 cursor-pointer transition">
-                  Kas Kazanımı
-                </button>
-              </div>
-            </div>
-
-            <div>
-              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
-                <span>Yaş</span><span id="c-cal-age-val" class="text-brand-emeraldDark">25 yıl</span>
-              </div>
-              <input id="c-cal-age" type="range" min="16" max="85" value="25" />
-            </div>
-            <div>
-              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
-                <span>Boy</span><span id="c-cal-height-val" class="text-brand-emeraldDark">175 cm</span>
-              </div>
-              <input id="c-cal-height" type="range" min="140" max="210" value="175" />
-            </div>
-            <div>
-              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
-                <span>Kilo</span><span id="c-cal-weight-val" class="text-brand-emeraldDark">75 kg</span>
-              </div>
-              <input id="c-cal-weight" type="range" min="40" max="160" value="75" />
-            </div>
-            <div>
-              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
-                <span>Haftalık Aktif Spor</span><span id="c-cal-sport-val" class="text-brand-emeraldDark">3 gün/hafta</span>
-              </div>
-              <input id="c-cal-sport" type="range" min="0" max="7" value="3" />
-            </div>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3.5">
-            <div class="flex justify-between items-start border-b border-slate-200 pb-3.5">
-              <div>
-                <span id="c-cal-goal-label" class="text-[11px] font-extrabold uppercase tracking-wider text-brand-emeraldDark block">
-                  Hedef Günlük Kalori (Form Koruma)
-                </span>
-                <span id="c-cal-target" class="text-3xl font-extrabold text-brand-navy mt-0.5 block">2.530 kcal</span>
-                <span id="c-cal-tdee-sub" class="text-[11px] font-semibold text-slate-500">
-                  Denge Kalorisi (TDEE): 2.530 kcal • BMH: 1.745 kcal
-                </span>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-3 gap-2 text-center">
-              <div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200">
-                <span class="text-[10px] font-extrabold text-brand-emeraldDark block">PROTEİN (1.6g/kg)</span>
-                <span id="c-cal-protein" class="text-base font-extrabold text-brand-navy mt-0.5 block">120 g</span>
-                <span id="c-cal-protein-kcal" class="text-[10px] text-slate-500">480 kcal</span>
-              </div>
-              <div class="p-3 rounded-xl bg-white border border-slate-200">
-                <span class="text-[10px] font-bold text-slate-500 block">KARBONHİDRAT</span>
-                <span id="c-cal-carbs" class="text-base font-extrabold text-slate-800 mt-0.5 block">370 g</span>
-                <span id="c-cal-carbs-kcal" class="text-[10px] text-slate-500">1.480 kcal</span>
-              </div>
-              <div class="p-3 rounded-xl bg-white border border-slate-200">
-                <span class="text-[10px] font-bold text-slate-500 block">SAĞLIKLI YAĞ</span>
-                <span id="c-cal-fat" class="text-base font-extrabold text-slate-800 mt-0.5 block">64 g</span>
-                <span id="c-cal-fat-kcal" class="text-[10px] text-slate-500">576 kcal</span>
-              </div>
-            </div>
-
-            <p id="c-cal-advice" class="text-[11px] text-slate-600 leading-relaxed bg-white p-3 rounded-xl border border-slate-200/80">
-              Mevcut kilonuzu korumak ve kas kütlenizi desteklemek için günlük <strong>120 g protein</strong> (kilo × 1.6g) almanız hedeflenmiştir.
-            </p>
-          </div>
-        </div>
-
-        <!-- 2. VKİ & İDEAL KİLO PANELİ -->
-        <div id="calc-panel-bmi" class="calc-panel hidden mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-          <div class="space-y-4">
-            <div>
-              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
-                <span>Boyunuz (cm)</span>
-                <span id="c-bmi-height-val" class="text-brand-emeraldDark">175 cm</span>
-              </div>
-              <input id="c-bmi-height" type="range" min="140" max="210" value="175" />
-            </div>
-            <div>
-              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
-                <span>Kilonuz (kg)</span>
-                <span id="c-bmi-weight-val" class="text-brand-emeraldDark">75 kg</span>
-              </div>
-              <input id="c-bmi-weight" type="range" min="40" max="160" value="75" />
-            </div>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-center space-y-2">
-            <span class="text-xs font-bold uppercase text-slate-400">Vücut Kitle İndeksiniz</span>
-            <div id="c-bmi-result" class="text-4xl font-extrabold text-brand-navy">24.5</div>
-            <div id="c-bmi-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
-              Normal Aralık
-            </div>
-            <p id="c-bmi-ideal-text" class="text-xs text-slate-600 pt-2 border-t border-slate-200/80">
-              Sağlıklı kilo aralığınız: <strong>56.7 kg – 76.3 kg</strong>
-            </p>
-          </div>
-        </div>
-
-        <!-- 3. VÜCUT YAĞ ORANI (US NAVY) PANELİ -->
-        <div id="calc-panel-bodyfat" class="calc-panel hidden mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-          <div class="space-y-3.5">
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" id="c-bf-male" class="py-2 rounded-xl text-xs font-bold bg-brand-navy text-white cursor-pointer">Erkek</button>
-              <button type="button" id="c-bf-female" class="py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 cursor-pointer">Kadın</button>
-            </div>
-            <div>
-              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
-                <span>Boy</span><span id="c-bf-height-val" class="text-brand-emeraldDark">175 cm</span>
-              </div>
-              <input id="c-bf-height" type="range" min="140" max="210" value="175" />
-            </div>
-            <div>
-              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
-                <span>Boyun Çevresi (Adem elması altı)</span><span id="c-bf-neck-val" class="text-brand-emeraldDark">38 cm</span>
-              </div>
-              <input id="c-bf-neck" type="range" min="25" max="60" value="38" />
-            </div>
-            <div>
-              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
-                <span>Bel Çevresi (Göbek deliği hizası)</span><span id="c-bf-waist-val" class="text-brand-emeraldDark">86 cm</span>
-              </div>
-              <input id="c-bf-waist" type="range" min="50" max="160" value="86" />
-            </div>
-            <div id="c-bf-hip-wrapper" class="hidden">
-              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
-                <span>Kalça Çevresi (En geniş yer)</span><span id="c-bf-hip-val" class="text-brand-emeraldDark">98 cm</span>
-              </div>
-              <input id="c-bf-hip" type="range" min="60" max="170" value="98" />
-            </div>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-center space-y-2">
-            <span class="text-xs font-bold uppercase text-slate-400">Tahmini Vücut Yağ Oranı</span>
-            <div id="c-bf-result" class="text-4xl font-extrabold text-brand-navy">%17.8</div>
-            <div id="c-bf-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
-              Fit / Atletik Aralık
-            </div>
-            <p class="text-[11px] text-slate-500 pt-2 border-t border-slate-200/80">
-              US Navy (Amerikan Donanması) antropometrik çevre ölçüm yöntemiyle hesaplanmıştır.
-            </p>
-          </div>
-        </div>
-
-        <!-- 4. GÜNLÜK SU İHTİYACI PANELİ -->
-        <div id="calc-panel-water" class="calc-panel hidden mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-          <div class="space-y-4">
-            <div>
-              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
-                <span>Kilonuz (kg)</span>
-                <span id="c-water-weight-val" class="text-brand-emeraldDark">75 kg</span>
-              </div>
-              <input id="c-water-weight" type="range" min="40" max="160" value="75" />
-            </div>
-            <div>
-              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
-                <span>Günlük Ortalama Aktif Egzersiz (dakika)</span>
-                <span id="c-water-mins-val" class="text-brand-emeraldDark">30 dk/gün</span>
-              </div>
-              <input id="c-water-mins" type="range" min="0" max="180" step="15" value="30" />
-            </div>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-center space-y-2">
-            <span class="text-xs font-bold uppercase text-slate-400">Önerilen Günlük Su Tüketimi</span>
-            <div id="c-water-result" class="text-4xl font-extrabold text-brand-navy">2.83 Litre</div>
-            <div id="c-water-glasses" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
-              Yaklaşık 14 Standart Su Bardağı (200 ml)
-            </div>
-            <p class="text-[11px] text-slate-500 pt-2 border-t border-slate-200/80">
-              Sıcak havalarda ve yoğun kafein tüketiminde +0.5 litre eklenmesi önerilir.
-            </p>
-          </div>
-        </div>
+        <span class="text-xs text-slate-500">Her araç kendi formülleri ve rehber makalesiyle çalışır</span>
       </div>
 
-      <!-- AdSense Slot 2 -->
-      <div class="w-full py-4 px-4 rounded-xl border-2 border-dashed border-slate-300 bg-slate-100/80 text-center">
-        <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400 block">
-          Sponsorlu Alan / Google AdSense Esnek Banner (728x90 - Mobil Uyumlu)
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <a href="kalori-makro-hesaplama.html" class="bg-white rounded-2xl border border-brand-border hover:border-brand-emerald p-5 card-elevated transition group">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-emerald-50 text-brand-emeraldDark">
+              Mifflin-St Jeor & ISSN
+            </span>
+            <span class="text-xs font-bold text-slate-400 group-hover:text-brand-navy transition">Araca Git →</span>
+          </div>
+          <h3 class="text-base font-extrabold text-brand-navy mt-3 group-hover:text-brand-emeraldDark transition">
+            Kalori ve Dinamik Makro Hesaplayıcı
+          </h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+            Bazal metabolizma hızınızı (BMH), günlük enerji harcamanızı (TDEE) ve egzersiz sıklığınıza göre EFSA/ISSN uyumlu protein, karbonhidrat ve yağ hedeflerinizi hesaplayın.
+          </p>
+        </a>
+
+        <a href="vki-ideal-kilo-hesaplama.html" class="bg-white rounded-2xl border border-brand-border hover:border-brand-emerald p-5 card-elevated transition group">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-100 text-brand-navy">
+              WHO Standardı
+            </span>
+            <span class="text-xs font-bold text-slate-400 group-hover:text-brand-navy transition">Araca Git →</span>
+          </div>
+          <h3 class="text-base font-extrabold text-brand-navy mt-3 group-hover:text-brand-emeraldDark transition">
+            Vücut Kitle İndeksi (VKİ) & İdeal Kilo
+          </h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+            Dünya Sağlık Örgütü (WHO) referans sınırlarına göre vücut kitle indeksinizi ve boyunuza karşılık gelen sağlıklı kilo aralığını öğrenin.
+          </p>
+        </a>
+
+        <a href="vucut-yag-orani-hesaplama.html" class="bg-white rounded-2xl border border-brand-border hover:border-brand-emerald p-5 card-elevated transition group">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-100 text-brand-navy">
+              Hodgdon & Beckett
+            </span>
+            <span class="text-xs font-bold text-slate-400 group-hover:text-brand-navy transition">Araca Git →</span>
+          </div>
+          <h3 class="text-base font-extrabold text-brand-navy mt-3 group-hover:text-brand-emeraldDark transition">
+            Vücut Yağ Oranı Hesaplayıcı (US Navy)
+          </h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+            Tartıdaki toplam kilonun ötesine geçerek boyun, bel ve kalça çevre ölçümleriyle antropometrik vücut yağ yüzdenizi tahmin edin.
+          </p>
+        </a>
+
+        <a href="gunluk-su-ihtiyaci-hesaplama.html" class="bg-white rounded-2xl border border-brand-border hover:border-brand-emerald p-5 card-elevated transition group">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-emerald-50 text-brand-emeraldDark">
+              EFSA Hidrasyon
+            </span>
+            <span class="text-xs font-bold text-slate-400 group-hover:text-brand-navy transition">Araca Git →</span>
+          </div>
+          <h3 class="text-base font-extrabold text-brand-navy mt-3 group-hover:text-brand-emeraldDark transition">
+            Günlük Su İhtiyacı Hesaplayıcı
+          </h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+            Vücut ağırlığınız ve günlük aktif egzersiz sürenize göre hücresel hidrasyon dengesi için gereken günlük sıvı miktarını litre ve bardak cinsinden görün.
+          </p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BİLİMSEL METODOLOJİ, KAYNAKLAR VE SINIRLILIKLAR MAKALESİ  -->
+    <!-- ========================================================= -->
+    <article class="mt-10 bg-white rounded-2xl border border-brand-border p-6 sm:p-9 card-elevated space-y-6 text-slate-700 leading-relaxed">
+      <header class="border-b border-slate-100 pb-5">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-brand-emeraldDark">
+          Bilimsel Metodoloji & Şeffaflık Rehberi
         </span>
-      </div>
-    </section>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-brand-navy mt-1">
+          Biyolojik Yaş Nedir? BİYOYAŞ Simülasyonu Nasıl Hesaplanır ve Sınırları Nelerdir?
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-2">
+          Kronolojik yaş ile yaşam tarzı temelli istatistiksel yaş farkının epidemiyolojik temelleri, kullanılan referans veriler ve model varsayımları.
+        </p>
+      </header>
 
-    <!-- Bilimsel Metodoloji & Sıkça Sorulan Sorular (SEO & AdSense İçerik Alanı) -->
-    <section class="mt-10 bg-white rounded-2xl border border-brand-border p-6 sm:p-8 shadow-sm">
-      <h2 class="text-base sm:text-lg font-extrabold text-brand-navy">
-        Hesaplama Altyapısı, Gizlilik ve Sıkça Sorulan Sorular
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4 text-xs text-slate-600 leading-relaxed">
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-          <h3 class="font-extrabold text-brand-navy mb-1">1. Eğlence Amaçlı Yaşam Ufku Modeli</h3>
-          <p>
-            Sigara, alkol, uyku, fiziksel aktivite, stres ve VKİ parametrelerinin epidemiyolojik istatistiksel katsayıları kullanılarak biyolojik yaş farkı ve tahmini yaşam ufku tarihi simüle edilir. Geleceğe dair kesinlik taşımaz.
-          </p>
+      <section class="space-y-2.5 text-sm">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          1. Kronolojik Yaş ve Biyolojik Yaş Arasındaki Fark Neden Önemlidir?
+        </h3>
+        <p>
+          <strong>Kronolojik yaş</strong>, doğum tarihinizden itibaren geçen takvim yılıdır ve herkes için aynı hızda ilerler. Ancak aynı kronolojik yaştaki iki bireyin kardiyovasküler kapasitesi, insülin duyarlılığı, kas-yağ dengesi ve hücresel yenilenme hızı birbirinden oldukça farklı olabilir. Tıp literatüründe bu fizyolojik yıpranma düzeyini ifade etmek için <strong>biyolojik yaş</strong> kavramı kullanılır.
+        </p>
+        <p>
+          Dünya Sağlık Örgütü (WHO) ve küresel halk sağlığı kohort çalışmaları, kronik hastalık risklerinin önemli bir bölümünün değiştirilebilir yaşam tarzı davranışlarıyla (tütün kullanımı, uyku düzeni, fiziksel hareketsizlik, beslenme kalitesi ve kronik stres) ilişkili olduğunu göstermektedir. BİYOYAŞ, bu davranışların istatistiksel ağırlığını anlaşılır bir puan ve eşdeğer yaş göstergesine dönüştürerek kişisel farkındalık sağlamayı amaçlar.
+        </p>
+      </section>
+
+      <section class="space-y-3 text-sm">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          2. Hesaplama Altyapısı: Formüller, Referans Değerler ve Varsayımlar
+        </h3>
+        <p>
+          BİYOYAŞ algoritması tek bir keyfi puanlama yerine, Türkiye ve uluslararası halk sağlığı istatistiklerinden türetilen referans taban değerleri üzerine kurulu doğrusal-katsayılı bir risk modeli kullanır:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <h4 class="font-extrabold text-brand-navy mb-1">Bazal Yaşam Beklentisi Referansı (TÜİK & WHO)</h4>
+            <p class="text-slate-600">
+              Modelin başlangıç noktası olarak Türkiye İstatistik Kurumu (TÜİK) ve Dünya Sağlık Örgütü (WHO) verileriyle uyumlu cinsiyet bazlı ortalama yaşam beklentisi referansları (kadınlar için <strong>81.2 yıl</strong>, erkekler için <strong>76.5 yıl</strong>) temel alınır.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <h4 class="font-extrabold text-brand-navy mb-1">Epidemiyolojik Risk Ağırlıkları</h4>
+            <p class="text-slate-600">
+              Sigara tüketimi (günlük adet başına doz-yanıt düşüşü), WHO VKİ sınıflandırması (18.5–24.9 optimal bandı), haftalık aerobik/direnç egzersizi, 7–8.5 saatlik uyku aralığı, alkol tüketimi ve algılanan stres düzeyi pozitif veya negatif yıl katsayıları olarak modele eklenir.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <h4 class="font-extrabold text-brand-navy mb-1">Eşdeğer Yaşam Tarzı Yaşı Dönüşümü</h4>
+            <p class="text-slate-600">
+              Alışkanlıklarınızın referans yaşam beklentisinde oluşturduğu net yıl farkı ($\Delta$), kronolojik yaşınızdan çıkarılarak ($\text{Simüle Yaş} = \text{Kronolojik Yaş} - \Delta$) eşdeğer yaşam tarzı yaşı ve göreli yaşlanma hızı ($\text{Simüle Yaş} \div \text{Kronolojik Yaş}$) elde edilir.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <h4 class="font-extrabold text-brand-navy mb-1">Metabolik Eşlikçi Denklemler</h4>
+            <p class="text-slate-600">
+              Sonuç raporunda gösterilen enerji ihtiyacı <strong>Mifflin-St Jeor</strong> denklemiyle, protein hedefi ise egzersiz sıklığınıza bağlı olarak <strong>EFSA (0.9 g/kg)</strong> ile <strong>ISSN (1.4–1.6 g/kg)</strong> aralığında dinamik hesaplanır.
+            </p>
+          </div>
         </div>
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-          <h3 class="font-extrabold text-brand-navy mb-1">2. Kalori ve 1.6g/kg Protein Standardı</h3>
-          <p>
-            Bazal metabolizma hızı (BMH) Mifflin-St Jeor denklemiyle hesaplanır. Günlük protein ihtiyacı, kas dokusunu korumak ve metabolik tokluk sağlamak amacıyla mevcut kilonuzun 1.6 katı (gram) olarak planlanır.
-          </p>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-          <h3 class="font-extrabold text-brand-navy mb-1">3. Sıfır Veri Kaydı (Client-Side)</h3>
-          <p>
-            Doğum tarihiniz, kilonuz ve alışkanlık cevaplarınız sunucuya gönderilmez. Tüm matematiksel işlemler yalnızca kendi cihazınızın tarayıcısında çalışır ve sekme kapandığında sıfırlanır.
-          </p>
-        </div>
-      </div>
-    </section>
+      </section>
+
+      <section class="space-y-2.5 text-sm">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          3. Bilimsel Sınırlılıklar: Neden ±5 Yıl Belirsizlik Aralığı Kullanıyoruz?
+        </h3>
+        <p>
+          Bilimsel dürüstlük gereği, çevrimiçi bir anketin neleri ölçebileceğini ve neleri ölçemeyeceğini açıkça ayırt etmek gerekir:
+        </p>
+        <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-600">
+          <li><strong>Epigenetik Saat Yerine Geçmez:</strong> Klinik biyolojik yaş testleri (Horvath Saati, PhenoAge, GrimAge) kandan alınan örneklerde DNA metilasyon örüntülerini veya telomer uzunluğunu inceler. BİYOYAŞ bir laboratuvar testi değil, davranışsal bir simülasyondur.</li>
+          <li><strong>Genetik ve Klinik Geçmiş Kapsam Dışıdır:</strong> Ailede erken yaşta kalp-damar hastalığı öyküsü, genetik yatkınlıklar, mevcut kronik hastalıklar, kan lipid/glukoz değerleri ve çevresel faktörler bu 10 soruluk modele dahil değildir.</li>
+          <li><strong>Kesin Tarih Değil Olasılık Bandı:</strong> Epidemiyolojik istatistikler bireylerin kesin ölüm tarihini öngöremez; yalnızca büyük popülasyon gruplarındaki ortalama eğilimleri yansıtır. Bu nedenle sonuç ekranında tek bir kesin gün yerine <strong>±5 yıllık istatistiksel belirsizlik aralığı</strong> sunulur.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2.5 text-sm pt-2 border-t border-slate-100">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          4. Veri Gizliliği ve Çerez Şeffaflığı
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-600">
+          BİYOYAŞ üzerinde hesaplama araçlarına girdiğiniz doğum tarihi, boy, kilo ve yaşam tarzı yanıtları sunucularımıza gönderilmez; işlemler cihazınızın tarayıcısında yerel JavaScript motoruyla gerçekleşir. Bununla birlikte sitemizin ücretsiz hizmet verebilmesi için kullanılan <strong>Google AdSense</strong> reklam altyapısı ve <strong>Cloudflare</strong> güvenlik katmanı, standart teknik erişim kayıtları ve reklam çerezleri kullanabilir. Ayrıntılar için <a href="gizlilik-politikasi.html" class="font-bold text-brand-emeraldDark underline">Gizlilik Politikası</a> sayfamızı inceleyebilirsiniz.
+        </p>
+      </section>
+    </article>
 
   </main>
 
-  <!-- Alt Yasal Uyarı & Sorumluluk Reddi -->
-  <footer class="max-w-4xl w-full mx-auto px-5 py-6 text-center border-t border-slate-200 mt-8 space-y-2.5">
-    <p class="text-xs text-slate-600 leading-relaxed">
-      <strong>Yasal Uyarı & Sorumluluk Reddi:</strong> Bu platform tıbbi bir teşhis, tanı, tedavi önerisi veya kesin yaşam süresi tahmini sunmaz; tamamen <strong>eğlence ve istatistiksel farkındalık</strong> amacıyla oluşturulmuş bir simülasyon aracıdır. Tüm hesaplamalar sunucuya veri kaydedilmeden tarayıcınızda yapılır. Sağlık kararlarınız için mutlaka uzman bir hekime danışın.
-    </p>
-    <div class="flex items-center justify-center gap-4 text-[11px] font-bold text-brand-navy">
-      <button id="open-legal-modal" type="button" class="hover:text-brand-emeraldDark underline cursor-pointer">
-        Kullanım Koşulları & Yasal Sorumluluk Reddi
-      </button>
+  <!-- Alt Kurumsal & Yasal Footer -->
+  <footer class="max-w-5xl w-full mx-auto px-5 py-7 border-t border-slate-200 mt-10 space-y-4 text-center">
+    <nav aria-label="Alt Menü" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-bold text-brand-navy">
+      <a href="index.html" class="hover:text-brand-emeraldDark transition">Biyolojik Yaş Testi</a>
+      <a href="kalori-makro-hesaplama.html" class="hover:text-brand-emeraldDark transition">Kalori & Makro</a>
+      <a href="vki-ideal-kilo-hesaplama.html" class="hover:text-brand-emeraldDark transition">VKİ & İdeal Kilo</a>
+      <a href="vucut-yag-orani-hesaplama.html" class="hover:text-brand-emeraldDark transition">Vücut Yağ Oranı</a>
+      <a href="gunluk-su-ihtiyaci-hesaplama.html" class="hover:text-brand-emeraldDark transition">Su İhtiyacı</a>
+    </nav>
+
+    <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-bold text-slate-600">
+      <a href="hakkimizda.html" class="hover:text-brand-emeraldDark underline">Hakkımızda & Metodoloji</a>
       <span class="text-slate-300">•</span>
-      <span class="text-slate-400 font-semibold">© 2026 BİYOYAŞ Simülasyon Aracı</span>
+      <a href="gizlilik-politikasi.html" class="hover:text-brand-emeraldDark underline">Gizlilik & Çerez Politikası</a>
+      <span class="text-slate-300">•</span>
+      <a href="kullanim-kosullari.html" class="hover:text-brand-emeraldDark underline">Kullanım Koşulları & Sorumluluk Reddi</a>
+      <span class="text-slate-300">•</span>
+      <a href="iletisim.html" class="hover:text-brand-emeraldDark underline">İletişim</a>
+      <span class="text-slate-300">•</span>
+      <button id="open-legal-modal" type="button" class="hover:text-brand-emeraldDark underline cursor-pointer">
+        Hızlı Yasal Özet
+      </button>
     </div>
+
+    <p class="text-[11px] text-slate-500 max-w-3xl mx-auto leading-relaxed">
+      <strong>Tıbbi Sorumluluk Reddi:</strong> BİYOYAŞ üzerinde yer alan tüm simülasyonlar ve hesaplayıcılar yalnızca eğitim, genel bilgilendirme ve kişisel farkındalık amacıyla sunulmaktadır. Tıbbi tanı, tedavi veya kesin yaşam süresi tahmini niteliği taşımaz; sağlık kararlarınız için mutlaka yetkili bir hekime danışın.
+    </p>
+
+    <p class="text-[11px] text-slate-400 font-semibold">
+      © 2026 BİYOYAŞ (biyoyas.com) — Tüm Hakları Saklıdır.
+    </p>
   </footer>
 
-  <!-- Yasal Uyarı & Gizlilik Modalı -->
-  <div id="legal-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+  <!-- Hızlı Yasal Uyarı & Gizlilik Özeti Modalı -->
+  <div id="legal-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="text-base font-extrabold text-brand-navy">Yasal Sorumluluk Reddi & Gizlilik Politikası</h3>
+        <h3 class="text-base font-extrabold text-brand-navy">Bilimsel Sorumluluk Reddi & Gizlilik Özeti</h3>
         <button id="close-legal-modal" type="button" class="text-slate-400 hover:text-slate-700 font-extrabold text-lg cursor-pointer">✕</button>
       </div>
       <div class="text-xs text-slate-600 space-y-2.5 leading-relaxed max-h-80 overflow-y-auto pr-1">
-        <p><strong>1. Eğlence ve Farkındalık Niteliği:</strong> BİYOYAŞ üzerinde sunulan biyolojik yaş, yaşam skoru ve tahmini yaşam ufku tarihi hesaplamaları genel popülasyon istatistiklerine dayalı eğlence ve farkındalık amaçlı simülasyonlardır. Hiçbir kişi için kesin yaşam süresi veya tıbbi öngörü garantisi vermez.</p>
-        <p><strong>2. Tıbbi Tavsiye Değildir:</strong> Sitedeki kalori, makro, vücut yağ oranı ve su ihtiyacı hesaplayıcıları bilgilendirme amaçlıdır; profesyonel tıbbi muayene, diyetisyen veya hekim tavsiyesinin yerine geçmez.</p>
-        <p><strong>3. Veri Gizliliği:</strong> Kullanıcıların girdiği doğum tarihi, boy, kilo ve yaşam tarzı verileri hiçbir sunucuya iletilmez, veritabanında saklanmaz ve üçüncü taraflarla paylaşılmaz. Tüm işlemler tarayıcı (client-side JavaScript) üzerinde gerçekleşir.</p>
-        <p><strong>4. Sorumluluk Sınırı:</strong> Kullanıcıların bu platformdaki istatistiksel sonuçlara dayanarak aldığı kişisel kararlardan platform geliştiricisi sorumlu tutulamaz.</p>
+        <p><strong>1. İstatistiksel Simülasyon Niteliği:</strong> BİYOYAŞ üzerindeki biyolojik yaş ve ±5 yıl belirsizlik aralıklı yaşam ufku projeksiyonları genel popülasyon katsayılarına dayalı farkındalık araçlarıdır; klinik epigenetik test veya kesin ömür tahmini değildir.</p>
+        <p><strong>2. Tıbbi Tavsiye Değildir:</strong> Kalori, makro, VKİ, vücut yağ oranı ve su ihtiyacı araçları genel bilimsel denklemleri kullanır; uzman hekim veya diyetisyen muayenesinin yerine geçmez.</p>
+        <p><strong>3. Sağlık Verileri ve Çerezler:</strong> Hesaplayıcılara girdiğiniz kişisel sağlık ve doğum tarihi verileri sunucularımıza kaydedilmez, tarayıcınızda işlenir. Ancak site altyapısı ve Google AdSense reklam gösterimleri kapsamında standart çerezler ve teknik erişim günlükleri kullanılabilir. Detaylar için <a href="gizlilik-politikasi.html" class="text-brand-emeraldDark font-bold underline">Gizlilik Politikası</a> ve <a href="kullanim-kosullari.html" class="text-brand-emeraldDark font-bold underline">Kullanım Koşulları</a> sayfalarını inceleyebilirsiniz.</p>
       </div>
       <button id="accept-legal-modal" type="button" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-brand-navy text-white hover:bg-brand-navyLight cursor-pointer">
         Okudum, Anladım

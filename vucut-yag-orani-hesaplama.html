@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vücut Yağ Oranı Hesaplayıcı (US Navy Antropometrik Yöntem) | BİYOYAŞ</title>
+  <meta name="description" content="Hodgdon ve Beckett US Navy çevre ölçüm formülüyle boy, boyun, bel ve kalça ölçümlerinizi kullanarak tahmini vücut yağ yüzdenizi hesaplayın." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://biyoyas.com/vucut-yag-orani-hesaplama.html" />
+
+  <!-- Open Graph & Sosyal Medya -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BİYOYAŞ" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:url" content="https://biyoyas.com/vucut-yag-orani-hesaplama.html" />
+  <meta property="og:title" content="Vücut Yağ Oranı Hesaplayıcı (US Navy Yöntemi) | BİYOYAŞ" />
+  <meta property="og:description" content="Mezura ile boyun, bel ve kalça çevresi ölçümlerinizi girerek tahmini vücut yağ yüzdenizi hesaplayın." />
+  <meta property="og:image" content="https://biyoyas.com/logo.svg" />
+
+  <!-- X (Twitter) Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:url" content="https://biyoyas.com/vucut-yag-orani-hesaplama.html" />
+  <meta name="twitter:title" content="Vücut Yağ Oranı Hesaplayıcı (US Navy Yöntemi) | BİYOYAŞ" />
+  <meta name="twitter:description" content="Hodgdon & Beckett US Navy denklemi ile antropometrik vücut yağ oranı hesaplama aracı." />
+
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="apple-touch-icon" href="logo.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0F172A',
+              navyLight: '#1E293B',
+              emerald: '#10B981',
+              emeraldDark: '#059669',
+              bg: '#F8FAFC',
+              border: '#E2E8F0',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "BİYOYAŞ Vücut Yağ Oranı Hesaplayıcı (US Navy)",
+        "url": "https://biyoyas.com/vucut-yag-orani-hesaplama.html",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "All",
+        "inLanguage": "tr",
+        "description": "Hodgdon & Beckett US Navy antropometrik çevre ölçüm denklemi ile tahmini vücut yağ oranı hesaplayıcı."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "US Navy vücut yağ oranı formülü nasıl çalışır?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Amerikan Donanması Sağlık Araştırma Merkezi için Hodgdon ve Beckett tarafından geliştirilen bu yöntem; boy uzunluğu ile boyun, bel (ve kadınlarda kalça) çevre ölçümlerinin logaritmik oranlarını kullanarak vücut yoğunluğunu ve yağ yüzdesini tahmin eder."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Mezura ile ölçüm yaparken nelere dikkat edilmelidir?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ölçümler sabah aç karnına, mezura cildi sıkmadan ancak boşluk kalmayacak şekilde yere paralel tutularak yapılmalıdır. Boyun ölçümü adem elmasının hemen altından, bel ölçümü erkeklerde göbek deliği hizasından, kadınlarda en dar bölgeden alınmalıdır."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased">
+
+  <!-- Üst Kurumsal Header & Navigasyon -->
+  <header class="bg-brand-navy text-white shadow-lg sticky top-0 z-30 border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <img src="logo.svg" alt="BİYOYAŞ Logo" width="40" height="40" class="w-10 h-10 rounded-xl shadow-sm shrink-0" />
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-base sm:text-lg font-extrabold tracking-tight leading-none text-white group-hover:text-emerald-300 transition">
+                BİYOYAŞ
+              </span>
+              <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30">
+                Yerel Hesaplama
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1 hidden md:block">
+              Yaşam Tarzı Simülatörü & Bilimsel Metabolizma Araçları
+            </p>
+          </div>
+        </a>
+
+        <nav aria-label="Ana Navigasyon" class="hidden lg:flex items-center bg-brand-navyLight p-1 rounded-xl border border-white/10 gap-1">
+          <a href="index.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+            Biyolojik Yaş
+          </a>
+          <a href="kalori-makro-hesaplama.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+            Kalori & Makro
+          </a>
+          <a href="vki-ideal-kilo-hesaplama.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+            VKİ & İdeal Kilo
+          </a>
+          <a href="vucut-yag-orani-hesaplama.html" aria-current="page" class="px-3 py-2 rounded-lg text-xs font-extrabold bg-brand-emerald text-slate-950 shadow-sm">
+            Vücut Yağ Oranı
+          </a>
+          <a href="gunluk-su-ihtiyaci-hesaplama.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+            Su İhtiyacı
+          </a>
+        </nav>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Menüyü Aç veya Kapat"
+          class="lg:hidden px-3 py-2 rounded-xl bg-brand-navyLight border border-white/15 text-xs font-bold text-slate-200 hover:text-white flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>Araçlar (5)</span>
+          <svg class="w-4 h-4 text-brand-emerald" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <nav id="mobile-menu-panel" aria-label="Mobil Navigasyon" class="hidden lg:hidden mt-3 pt-3 border-t border-white/10 grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <a href="index.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          1. Biyolojik Yaş
+        </a>
+        <a href="kalori-makro-hesaplama.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          2. Kalori & Makro
+        </a>
+        <a href="vki-ideal-kilo-hesaplama.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          3. VKİ & İdeal Kilo
+        </a>
+        <a href="vucut-yag-orani-hesaplama.html" aria-current="page" class="px-3 py-2.5 rounded-xl text-xs font-extrabold bg-brand-emerald text-slate-950 text-center">
+          4. Vücut Yağ Oranı
+        </a>
+        <a href="gunluk-su-ihtiyaci-hesaplama.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10 col-span-2 sm:col-span-1">
+          5. Su İhtiyacı
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Üst Bilgilendirme Başlığı -->
+    <div class="navy-hero-gradient text-white rounded-2xl p-5 sm:p-6 mb-6 shadow-md border border-slate-800">
+      <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-emerald text-slate-950">
+        Hodgdon & Beckett US Navy Denklemi
+      </span>
+      <h1 class="text-xl sm:text-2xl font-extrabold mt-2.5 leading-snug">
+        Vücut Yağ Oranı Hesaplayıcı (Çevre Ölçüm Yöntemi)
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+        Tartıdaki toplam kilonun ötesine geçin: boy uzunluğunuz ile boyun, bel ve kalça çevre ölçümlerinizi kullanarak tahmini vücut yağ yüzdenizi hesaplayın.
+      </p>
+    </div>
+
+    <!-- Etkileşimli Hesaplayıcı Kartı -->
+    <section class="bg-white rounded-2xl border border-brand-border card-elevated p-6 sm:p-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <div class="space-y-4">
+          <div>
+            <span class="text-xs font-bold text-slate-700 block mb-1.5">Biyolojik Cinsiyet</span>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="c-bf-male" class="py-2.5 rounded-xl text-xs font-bold bg-brand-navy text-white cursor-pointer">Erkek</button>
+              <button type="button" id="c-bf-female" class="py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 cursor-pointer">Kadın</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+              <span>Boy Uzunluğu</span><span id="c-bf-height-val" class="text-brand-emeraldDark">175 cm</span>
+            </div>
+            <input id="c-bf-height" type="range" min="140" max="210" value="175" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+              <span>Boyun Çevresi (Adem elması altı)</span><span id="c-bf-neck-val" class="text-brand-emeraldDark">38 cm</span>
+            </div>
+            <input id="c-bf-neck" type="range" min="25" max="60" value="38" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+              <span>Bel Çevresi (Göbek deliği hizası)</span><span id="c-bf-waist-val" class="text-brand-emeraldDark">86 cm</span>
+            </div>
+            <input id="c-bf-waist" type="range" min="50" max="160" value="86" />
+          </div>
+
+          <div id="c-bf-hip-wrapper" class="hidden">
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+              <span>Kalça Çevresi (En geniş bölge)</span><span id="c-bf-hip-val" class="text-brand-emeraldDark">98 cm</span>
+            </div>
+            <input id="c-bf-hip" type="range" min="60" max="170" value="98" />
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center space-y-2.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Tahmini Vücut Yağ Oranı</span>
+          <div id="c-bf-result" class="text-5xl font-extrabold text-brand-navy">%17.7</div>
+          <div id="c-bf-badge" class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+            Atletik / Fit Aralık
+          </div>
+          <p class="text-xs text-slate-500 pt-3 border-t border-slate-200/80 leading-relaxed">
+            US Navy antropometrik çevre ölçüm denklemiyle hesaplanmıştır (±3–4% standart tahmin sapması içerebilir).
+          </p>
+        </div>
+      </div>
+
+      <!-- ACE Vücut Yağ Oranı Referans Aralığı -->
+      <div class="mt-7 pt-6 border-t border-slate-100">
+        <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">
+          Amerikan Egzersiz Konseyi (ACE) Genel Yağ Oranı Kategorileri
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+            <span class="font-extrabold text-brand-navy block mb-1">Erkek Referans Aralıkları</span>
+            <p class="text-slate-600">Temel Yağ: %2–5 • Sporcu: %6–13 • Fit/Atletik: %14–17 • Ortalama: %18–24 • Yüksek: %25+</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+            <span class="font-extrabold text-brand-navy block mb-1">Kadın Referans Aralıkları</span>
+            <p class="text-slate-600">Temel Yağ: %10–13 • Sporcu: %14–20 • Fit/Atletik: %21–24 • Ortalama: %25–31 • Yüksek: %32+</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLS Korumalı Reklam Alanı -->
+    <aside aria-label="Reklam Alanı" class="ad-slot-wrapper">
+      <span class="ad-slot-label">Sponsorlu Bağlantı</span>
+      <div class="ad-slot-inner">
+        <!-- Google AdSense onayından sonra esnek reklam birimi kodu buraya yerleştirilir -->
+      </div>
+    </aside>
+
+    <!-- Bilimsel Rehber Makale -->
+    <article class="bg-white rounded-2xl border border-brand-border p-6 sm:p-9 card-elevated space-y-6 text-slate-700 leading-relaxed">
+      <header class="border-b border-slate-100 pb-5">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-brand-emeraldDark">
+          Vücut Kompozisyonu Rehberi
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-brand-navy mt-1">
+          Vücut Yağ Oranı Neden Tartı Kilosundan Daha Değerlidir? US Navy Yönteminin Bilimsel Temeli
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-2">
+          Antropometrik çevre ölçüm denklemi, doğru mezura ölçüm teknikleri ve DEXA/BIA gibi klinik yöntemlerle farkları.
+        </p>
+      </header>
+
+      <section class="space-y-2.5 text-sm">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          1. Neden Sadece Tartıdaki Rakama Bakmak Yetersizdir?
+        </h3>
+        <p>
+          Sağlıklı kilo yönetimi ve atletik performans takibinde asıl hedef toplam ağırlığı düşürmek değil, <strong>yağsız vücut kütlesini (kas, kemik ve su) korurken fazla yağ dokusunu azaltmaktır</strong>. Eşit boy ve kilodaki iki kişiden biri %15 yağ oranına, diğeri %28 yağ oranına sahip olabilir; bu iki profilin insülin duyarlılığı, dinlenme metabolizma hızı ve kardiyovasküler risk düzeyi tamamen farklıdır.
+        </p>
+      </section>
+
+      <section class="space-y-3 text-sm">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          2. Hodgdon & Beckett (US Navy) Denklemi Nasıl Çalışır?
+        </h3>
+        <p>
+          1984 yılında ABD Donanması Sağlık Araştırma Merkezi'nde James A. Hodgdon ve M. B. Beckett tarafından geliştirilen bu denklem, vücuttaki temel yağ depolarının bel ve kalça çevresinde toplandığı, boyun çevresinin ise iskelet ve kas yapısını yansıttığı ilkesine dayanır:
+        </p>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-xs font-mono text-brand-navy space-y-1.5">
+          <p>Erkek Yağ % = 495 ÷ [1.0324 − 0.19077 × log₁₀(Bel − Boyun) + 0.15456 × log₁₀(Boy)] − 450</p>
+          <p>Kadın Yağ % = 495 ÷ [1.29579 − 0.35004 × log₁₀(Bel + Kalça − Boyun) + 0.22100 × log₁₀(Boy)] − 450</p>
+        </div>
+      </section>
+
+      <section class="space-y-2.5 text-sm">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          3. Doğru Mezura Ölçümü İçin 3 Pratik Kural
+        </h3>
+        <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-600">
+          <li><strong>Zamanlama:</strong> Öğün ve sıvı tüketiminin oluşturacağı geçici karın şişkinliğini önlemek için ölçümü sabah uyandıktan sonra aç karnına yapın.</li>
+          <li><strong>Nefes ve Duruş:</strong> Karnınızı içeri çekmeden, normal bir nefes verişinin sonunda mezurayı cildi sıkmadan yere paralel tutun.</li>
+          <li><strong>Tutarlı Noktalar:</strong> Boyun çevresini gırtlak çıkıntısının hemen altından, bel çevresini erkeklerde göbek deliği hizasından, kadınlarda en ince bel hattından ve kalça çevresini kalçanın en geniş noktasından ölçün.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2 text-sm pt-2 border-t border-slate-100">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          4. Bilimsel Sınırlılıklar
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-600">
+          US Navy denklemi hiçbir cihaz gerektirmeden evde takip yapabilmek için yüksek korelasyon sunsa da dolaylı bir tahmin yöntemidir; klinik altın standart olan <strong>DEXA (Çift Enerjili X-Işını Soğurma)</strong> ölçümlerine kıyasla bireysel vücut tipine bağlı olarak <strong>±%3 ila %4</strong> sapma payı bulunabilir.
+        </p>
+      </section>
+    </article>
+
+  </main>
+
+  <!-- Alt Kurumsal & Yasal Footer -->
+  <footer class="max-w-5xl w-full mx-auto px-5 py-7 border-t border-slate-200 mt-10 space-y-4 text-center">
+    <nav aria-label="Alt Menü" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-bold text-brand-navy">
+      <a href="index.html" class="hover:text-brand-emeraldDark transition">Biyolojik Yaş Testi</a>
+      <a href="kalori-makro-hesaplama.html" class="hover:text-brand-emeraldDark transition">Kalori & Makro</a>
+      <a href="vki-ideal-kilo-hesaplama.html" class="hover:text-brand-emeraldDark transition">VKİ & İdeal Kilo</a>
+      <a href="vucut-yag-orani-hesaplama.html" class="hover:text-brand-emeraldDark transition">Vücut Yağ Oranı</a>
+      <a href="gunluk-su-ihtiyaci-hesaplama.html" class="hover:text-brand-emeraldDark transition">Su İhtiyacı</a>
+    </nav>
+
+    <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-bold text-slate-600">
+      <a href="hakkimizda.html" class="hover:text-brand-emeraldDark underline">Hakkımızda & Metodoloji</a>
+      <span class="text-slate-300">•</span>
+      <a href="gizlilik-politikasi.html" class="hover:text-brand-emeraldDark underline">Gizlilik & Çerez Politikası</a>
+      <span class="text-slate-300">•</span>
+      <a href="kullanim-kosullari.html" class="hover:text-brand-emeraldDark underline">Kullanım Koşulları & Sorumluluk Reddi</a>
+      <span class="text-slate-300">•</span>
+      <a href="iletisim.html" class="hover:text-brand-emeraldDark underline">İletişim</a>
+    </div>
+
+    <p class="text-[11px] text-slate-500 max-w-3xl mx-auto leading-relaxed">
+      <strong>Tıbbi Sorumluluk Reddi:</strong> Antropometrik vücut yağ oranı tahmini bilgilendirme amaçlıdır; klinik ölçüm cihazlarının yerine geçmez.
+    </p>
+
+    <p class="text-[11px] text-slate-400 font-semibold">
+      © 2026 BİYOYAŞ (biyoyas.com) — Tüm Hakları Saklıdır.
+    </p>
+  </footer>
+
+  <script src="motor.js"></script>
+</body>
+</html>

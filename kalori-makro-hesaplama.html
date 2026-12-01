@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Günlük Kalori ve Dinamik Makro Hesaplayıcı (Mifflin-St Jeor & ISSN) | BİYOYAŞ</title>
+  <meta name="description" content="Mifflin-St Jeor denklemi ile bazal metabolizma hızınızı (BMH), günlük enerji harcamanızı (TDEE) ve egzersiz sıklığınıza göre EFSA/ISSN uyumlu protein, karbonhidrat ve yağ hedeflerinizi hesaplayın." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://biyoyas.com/kalori-makro-hesaplama.html" />
+
+  <!-- Open Graph & Sosyal Medya -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BİYOYAŞ" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:url" content="https://biyoyas.com/kalori-makro-hesaplama.html" />
+  <meta property="og:title" content="Günlük Kalori ve Dinamik Makro Hesaplayıcı | BİYOYAŞ" />
+  <meta property="og:description" content="Bazal metabolizma hızınızı (BMH), TDEE değerinizi ve aktivite düzeyinize göre bilimsel makro dağılımınızı anında hesaplayın." />
+  <meta property="og:image" content="https://biyoyas.com/logo.svg" />
+
+  <!-- X (Twitter) Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:url" content="https://biyoyas.com/kalori-makro-hesaplama.html" />
+  <meta name="twitter:title" content="Günlük Kalori ve Dinamik Makro Hesaplayıcı | BİYOYAŞ" />
+  <meta name="twitter:description" content="Mifflin-St Jeor ve ISSN/EFSA standartlarına göre günlük kalori ve makro besin hesaplama aracı." />
+
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="apple-touch-icon" href="logo.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0F172A',
+              navyLight: '#1E293B',
+              emerald: '#10B981',
+              emeraldDark: '#059669',
+              bg: '#F8FAFC',
+              border: '#E2E8F0',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "BİYOYAŞ Kalori ve Dinamik Makro Hesaplayıcı",
+        "url": "https://biyoyas.com/kalori-makro-hesaplama.html",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "All",
+        "inLanguage": "tr",
+        "description": "Mifflin-St Jeor denklemi ve EFSA/ISSN protein rehberlerine göre günlük kalori (BMH/TDEE) ve makro besin hesaplama aracı."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Günlük kalori ihtiyacı hangi formülle hesaplanır?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "BİYOYAŞ, klinik beslenme araştırmalarında en yüksek doğruluk oranlarından birine sahip olan Mifflin-St Jeor denklemini kullanarak Bazal Metabolizma Hızını (BMH) hesaplar ve haftalık egzersiz gününe göre Fiziksel Aktivite Düzeyi (PAL) çarpanıyla günlük toplam enerji harcamasını (TDEE) belirler."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Günlük protein ihtiyacı herkeste aynı mıdır?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hayır. Avrupa Gıda Güvenliği Otoritesi (EFSA) hareketsiz yetişkinler için ~0.83–0.9 g/kg düzeyini referans alırken, Uluslararası Spor Beslenmesi Derneği (ISSN) düzenli egzersiz yapan veya kalori açığı uygulayan bireylerde kas dokusunu korumak için 1.4–1.8 g/kg aralığını önerir."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased">
+
+  <!-- Üst Kurumsal Header & Navigasyon -->
+  <header class="bg-brand-navy text-white shadow-lg sticky top-0 z-30 border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <img src="logo.svg" alt="BİYOYAŞ Logo" width="40" height="40" class="w-10 h-10 rounded-xl shadow-sm shrink-0" />
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-base sm:text-lg font-extrabold tracking-tight leading-none text-white group-hover:text-emerald-300 transition">
+                BİYOYAŞ
+              </span>
+              <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30">
+                Yerel Hesaplama
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1 hidden md:block">
+              Yaşam Tarzı Simülatörü & Bilimsel Metabolizma Araçları
+            </p>
+          </div>
+        </a>
+
+        <nav aria-label="Ana Navigasyon" class="hidden lg:flex items-center bg-brand-navyLight p-1 rounded-xl border border-white/10 gap-1">
+          <a href="index.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+            Biyolojik Yaş
+          </a>
+          <a href="kalori-makro-hesaplama.html" aria-current="page" class="px-3 py-2 rounded-lg text-xs font-extrabold bg-brand-emerald text-slate-950 shadow-sm">
+            Kalori & Makro
+          </a>
+          <a href="vki-ideal-kilo-hesaplama.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+            VKİ & İdeal Kilo
+          </a>
+          <a href="vucut-yag-orani-hesaplama.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+            Vücut Yağ Oranı
+          </a>
+          <a href="gunluk-su-ihtiyaci-hesaplama.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+            Su İhtiyacı
+          </a>
+        </nav>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Menüyü Aç veya Kapat"
+          class="lg:hidden px-3 py-2 rounded-xl bg-brand-navyLight border border-white/15 text-xs font-bold text-slate-200 hover:text-white flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>Araçlar (5)</span>
+          <svg class="w-4 h-4 text-brand-emerald" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <nav id="mobile-menu-panel" aria-label="Mobil Navigasyon" class="hidden lg:hidden mt-3 pt-3 border-t border-white/10 grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <a href="index.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          1. Biyolojik Yaş
+        </a>
+        <a href="kalori-makro-hesaplama.html" aria-current="page" class="px-3 py-2.5 rounded-xl text-xs font-extrabold bg-brand-emerald text-slate-950 text-center">
+          2. Kalori & Makro
+        </a>
+        <a href="vki-ideal-kilo-hesaplama.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          3. VKİ & İdeal Kilo
+        </a>
+        <a href="vucut-yag-orani-hesaplama.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          4. Vücut Yağ Oranı
+        </a>
+        <a href="gunluk-su-ihtiyaci-hesaplama.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10 col-span-2 sm:col-span-1">
+          5. Su İhtiyacı
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Üst Bilgilendirme Başlığı -->
+    <div class="navy-hero-gradient text-white rounded-2xl p-5 sm:p-6 mb-6 shadow-md border border-slate-800">
+      <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-emerald text-slate-950">
+        Mifflin-St Jeor & ISSN / EFSA Standartları
+      </span>
+      <h1 class="text-xl sm:text-2xl font-extrabold mt-2.5 leading-snug">
+        Günlük Kalori (BMH / TDEE) ve Dinamik Makro Hesaplayıcı
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+        Cinsiyet, yaş, boy, kilo ve haftalık egzersiz sıklığınıza göre bazal metabolizma hızınızı, denge kalorinizi ve hedefinize uyarlanan protein, karbonhidrat ve yağ miktarlarını hesaplayın.
+      </p>
+    </div>
+
+    <!-- Etkileşimli Hesaplayıcı Kartı -->
+    <section class="bg-white rounded-2xl border border-brand-border card-elevated p-6 sm:p-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        <!-- Sol Girdi Kontrolleri -->
+        <div class="space-y-4">
+          <div>
+            <span class="text-xs font-bold text-slate-700 block mb-1.5">Biyolojik Cinsiyet</span>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="c-cal-male" class="py-2.5 rounded-xl text-xs font-bold bg-brand-navy text-white cursor-pointer">Erkek</button>
+              <button type="button" id="c-cal-female" class="py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 cursor-pointer">Kadın</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="text-xs font-bold text-slate-700 block mb-1.5">Beslenme Hedefiniz</span>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-cal-goal="cut" class="cal-goal-btn py-2 px-2 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-700 cursor-pointer transition">
+                Yağ Yakımı
+              </button>
+              <button type="button" data-cal-goal="maintain" class="cal-goal-btn py-2 px-2 rounded-xl text-[11px] font-bold bg-brand-emerald text-slate-950 cursor-pointer transition">
+                Form Koruma
+              </button>
+              <button type="button" data-cal-goal="bulk" class="cal-goal-btn py-2 px-2 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-700 cursor-pointer transition">
+                Kas Kazanımı
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+              <span>Yaş</span><span id="c-cal-age-val" class="text-brand-emeraldDark">25 yıl</span>
+            </div>
+            <input id="c-cal-age" type="range" min="16" max="85" value="25" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+              <span>Boy</span><span id="c-cal-height-val" class="text-brand-emeraldDark">175 cm</span>
+            </div>
+            <input id="c-cal-height" type="range" min="140" max="210" value="175" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+              <span>Kilo</span><span id="c-cal-weight-val" class="text-brand-emeraldDark">75 kg</span>
+            </div>
+            <input id="c-cal-weight" type="range" min="40" max="160" value="75" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+              <span>Haftalık Aktif Egzersiz</span><span id="c-cal-sport-val" class="text-brand-emeraldDark">3 gün/hafta</span>
+            </div>
+            <input id="c-cal-sport" type="range" min="0" max="7" value="3" />
+          </div>
+        </div>
+
+        <!-- Sağ Sonuç Paneli -->
+        <div class="p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+          <div class="border-b border-slate-200 pb-4">
+            <span id="c-cal-goal-label" class="text-[11px] font-extrabold uppercase tracking-wider text-brand-emeraldDark block">
+              Hedef Günlük Kalori (Form Koruma)
+            </span>
+            <span id="c-cal-target" class="text-3xl sm:text-4xl font-extrabold text-brand-navy mt-1 block">2.530 kcal</span>
+            <span id="c-cal-tdee-sub" class="text-xs font-semibold text-slate-500 mt-1 block">
+              Denge Kalorisi (TDEE): 2.530 kcal • BMH: 1.745 kcal
+            </span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="p-3 rounded-xl bg-emerald-50/90 border border-emerald-200">
+              <span id="c-cal-protein-label" class="text-[10px] font-extrabold text-brand-emeraldDark block">PROTEİN (1.4g/kg)</span>
+              <span id="c-cal-protein" class="text-base sm:text-lg font-extrabold text-brand-navy mt-0.5 block">105 g</span>
+              <span id="c-cal-protein-kcal" class="text-[10px] text-slate-500">420 kcal</span>
+            </div>
+            <div class="p-3 rounded-xl bg-white border border-slate-200">
+              <span class="text-[10px] font-bold text-slate-500 block">KARBONHİDRAT</span>
+              <span id="c-cal-carbs" class="text-base sm:text-lg font-extrabold text-slate-800 mt-0.5 block">384 g</span>
+              <span id="c-cal-carbs-kcal" class="text-[10px] text-slate-500">1.536 kcal</span>
+            </div>
+            <div class="p-3 rounded-xl bg-white border border-slate-200">
+              <span class="text-[10px] font-bold text-slate-500 block">SAĞLIKLI YAĞ</span>
+              <span id="c-cal-fat" class="text-base sm:text-lg font-extrabold text-slate-800 mt-0.5 block">64 g</span>
+              <span id="c-cal-fat-kcal" class="text-[10px] text-slate-500">576 kcal</span>
+            </div>
+          </div>
+
+          <p id="c-cal-advice" class="text-xs text-slate-600 leading-relaxed bg-white p-3.5 rounded-xl border border-slate-200/80">
+            Haftalık egzersiz sıklığınıza ve hedefinize göre protein katsayınız dinamik olarak ayarlanır.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLS Korumalı Reklam Alanı -->
+    <aside aria-label="Reklam Alanı" class="ad-slot-wrapper">
+      <span class="ad-slot-label">Sponsorlu Bağlantı</span>
+      <div class="ad-slot-inner">
+        <!-- Google AdSense onayından sonra esnek reklam birimi kodu buraya yerleştirilir -->
+      </div>
+    </aside>
+
+    <!-- Bilimsel Rehber Makale -->
+    <article class="bg-white rounded-2xl border border-brand-border p-6 sm:p-9 card-elevated space-y-6 text-slate-700 leading-relaxed">
+      <header class="border-b border-slate-100 pb-5">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-brand-emeraldDark">
+          Metabolizma ve Spor Beslenmesi Rehberi
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-brand-navy mt-1">
+          Kalori ve Makro Besin İhtiyacı Nasıl Hesaplanır? Bilimsel Formüller ve Kriterler
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-2">
+          Bazal metabolizma hızından (BMH) fiziksel aktivite çarpanlarına ve dinamik protein ihtiyacına kadar hesaplama altyapısının tüm detayları.
+        </p>
+      </header>
+
+      <section class="space-y-2.5 text-sm">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          1. Enerji Dengesi ve Makro Besin Planlaması Neden Önemlidir?
+        </h3>
+        <p>
+          Vücut ağırlığı ve vücut kompozisyonu üzerindeki en belirleyici fizyolojik mekanizma <strong>enerji dengesidir</strong>. Günlük harcanan enerjiden daha az kalori alındığında vücut depolanmış enerji kaynaklarını (yağ ve kas dokusunu) kullanır; daha fazla kalori alındığında ise doku sentezi veya yağ depolanması gerçekleşir. Ancak aynı kalori miktarı farklı makro besin dağılımlarıyla alındığında hormonal yanıt, tokluk hissi ve kas dokusunun korunması belirgin biçimde değişir.
+        </p>
+      </section>
+
+      <section class="space-y-3 text-sm">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          2. Kullandığımız Formüller ve Referans Kaynaklar
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <h4 class="font-extrabold text-brand-navy mb-1.5">Mifflin-St Jeor Denklemi (1990)</h4>
+            <p class="text-slate-600 mb-2">
+              Amerikan Diyetisyenler Derneği (AND) incelemelerinde dinlenme metabolizma hızını en tutarlı tahmin eden denklem olarak öne çıkmıştır:
+            </p>
+            <p class="font-mono text-[11px] bg-white p-2.5 rounded-lg border border-slate-200 text-brand-navy">
+              Erkek: (10 × Kilo) + (6.25 × Boy) − (5 × Yaş) + 5<br/>
+              Kadın: (10 × Kilo) + (6.25 × Boy) − (5 × Yaş) − 161
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <h4 class="font-extrabold text-brand-navy mb-1.5">Fiziksel Aktivite Düzeyi (PAL) Çarpanları</h4>
+            <p class="text-slate-600">
+              Hesaplanan BMH değeri haftalık egzersiz sıklığınıza göre ölçeklenir: <strong>0 gün</strong> (1.20 — masa başı), <strong>1–2 gün</strong> (1.325), <strong>3–4 gün</strong> (1.45), <strong>5–6 gün</strong> (1.60) ve <strong>7 gün</strong> (1.75). Hedef seçimine göre yağ yakımında -450 kcal açık (minimum güvenli eşik korunarak), kas kazanımında ise +300 kcal fazlalık uygulanır.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-2.5 text-sm">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          3. Neden Sabit Protein Çarpanı Yerine Dinamik Sistem Kullanıyoruz?
+        </h3>
+        <p>
+          Birçok çevrimiçi hesaplayıcı herkes için sabit bir protein çarpanı uygular; oysa klinik rehberler protein gereksiniminin fiziksel aktiviteye ve enerji dengesine bağlı olduğunu gösterir:
+        </p>
+        <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-600">
+          <li><strong>Hareketsiz Yetişkinler (0 gün egzersiz):</strong> Avrupa Gıda Güvenliği Otoritesi (EFSA) temel azot dengesi referansıyla uyumlu olarak <strong>0.9 g/kg</strong> düzeyinde hesaplanır.</li>
+          <li><strong>Hafif ve Orta Düzey Aktivite (1–4 gün egzersiz):</strong> Kas onarımı ve tokluk için aktivite arttıkça çarpan <strong>1.2 g/kg ile 1.4 g/kg</strong> aralığına yükselir.</li>
+          <li><strong>Yoğun Antrenman ve Yağ Yakımı (Kalori Açığı):</strong> Uluslararası Spor Beslenmesi Derneği (ISSN) pozisyon bildirisine uygun olarak, kalori kısıtlaması sırasında yağsız kas kütlesini korumak veya hipertrofiyi desteklemek için <strong>1.6 – 1.8 g/kg</strong> aralığı uygulanır.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2 text-sm pt-2 border-t border-slate-100">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          4. Bilimsel Sınırlılıklar
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-600">
+          Mifflin-St Jeor denklemi toplam vücut ağırlığını kullanır; çok yüksek kas kütlesine sahip sporcularda veya ileri obezite durumlarında gerçek enerji harcaması %5–10 oranında sapabilir. Tiroid fonksiyon bozuklukları, insülin direnci, gebelik veya emzirme gibi özel klinik durumlarda kişisel beslenme planı için uzman bir diyetisyene veya hekime başvurulmalıdır.
+        </p>
+      </section>
+    </article>
+
+  </main>
+
+  <!-- Alt Kurumsal & Yasal Footer -->
+  <footer class="max-w-5xl w-full mx-auto px-5 py-7 border-t border-slate-200 mt-10 space-y-4 text-center">
+    <nav aria-label="Alt Menü" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-bold text-brand-navy">
+      <a href="index.html" class="hover:text-brand-emeraldDark transition">Biyolojik Yaş Testi</a>
+      <a href="kalori-makro-hesaplama.html" class="hover:text-brand-emeraldDark transition">Kalori & Makro</a>
+      <a href="vki-ideal-kilo-hesaplama.html" class="hover:text-brand-emeraldDark transition">VKİ & İdeal Kilo</a>
+      <a href="vucut-yag-orani-hesaplama.html" class="hover:text-brand-emeraldDark transition">Vücut Yağ Oranı</a>
+      <a href="gunluk-su-ihtiyaci-hesaplama.html" class="hover:text-brand-emeraldDark transition">Su İhtiyacı</a>
+    </nav>
+
+    <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-bold text-slate-600">
+      <a href="hakkimizda.html" class="hover:text-brand-emeraldDark underline">Hakkımızda & Metodoloji</a>
+      <span class="text-slate-300">•</span>
+      <a href="gizlilik-politikasi.html" class="hover:text-brand-emeraldDark underline">Gizlilik & Çerez Politikası</a>
+      <span class="text-slate-300">•</span>
+      <a href="kullanim-kosullari.html" class="hover:text-brand-emeraldDark underline">Kullanım Koşulları & Sorumluluk Reddi</a>
+      <span class="text-slate-300">•</span>
+      <a href="iletisim.html" class="hover:text-brand-emeraldDark underline">İletişim</a>
+    </div>
+
+    <p class="text-[11px] text-slate-500 max-w-3xl mx-auto leading-relaxed">
+      <strong>Tıbbi Sorumluluk Reddi:</strong> Bu hesaplayıcı genel bilgilendirme amacıyla bilimsel tahmin denklemlerini kullanır; tıbbi teşhis veya diyet tedavisi yerine geçmez.
+    </p>
+
+    <p class="text-[11px] text-slate-400 font-semibold">
+      © 2026 BİYOYAŞ (biyoyas.com) — Tüm Hakları Saklıdır.
+    </p>
+  </footer>
+
+  <script src="motor.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İletişim ve Geri Bildirim | BİYOYAŞ</title>
+  <meta name="description" content="BİYOYAŞ ekibine bilimsel geri bildirim, teknik hata bildirimi, gizlilik talepleri veya iş birliği konuları için ulaşın." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://biyoyas.com/iletisim.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BİYOYAŞ" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:url" content="https://biyoyas.com/iletisim.html" />
+  <meta property="og:title" content="İletişim ve Geri Bildirim | BİYOYAŞ" />
+  <meta property="og:description" content="BİYOYAŞ platformu için doğrudan e-posta iletişim kanalları ve geri bildirim bilgileri." />
+  <meta property="og:image" content="https://biyoyas.com/logo.svg" />
+
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="apple-touch-icon" href="logo.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0F172A',
+              navyLight: '#1E293B',
+              emerald: '#10B981',
+              emeraldDark: '#059669',
+              bg: '#F8FAFC',
+              border: '#E2E8F0',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased">
+
+  <!-- Üst Kurumsal Header & Navigasyon -->
+  <header class="bg-brand-navy text-white shadow-lg sticky top-0 z-30 border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <img src="logo.svg" alt="BİYOYAŞ Logo" width="40" height="40" class="w-10 h-10 rounded-xl shadow-sm shrink-0" />
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-base sm:text-lg font-extrabold tracking-tight leading-none text-white group-hover:text-emerald-300 transition">
+                BİYOYAŞ
+              </span>
+              <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30">
+                Yerel Hesaplama
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1 hidden md:block">
+              Yaşam Tarzı Simülatörü & Bilimsel Metabolizma Araçları
+            </p>
+          </div>
+        </a>
+
+        <nav aria-label="Ana Navigasyon" class="hidden lg:flex items-center bg-brand-navyLight p-1 rounded-xl border border-white/10 gap-1">
+          <a href="index.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">Biyolojik Yaş</a>
+          <a href="kalori-makro-hesaplama.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">Kalori & Makro</a>
+          <a href="vki-ideal-kilo-hesaplama.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">VKİ & İdeal Kilo</a>
+          <a href="vucut-yag-orani-hesaplama.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">Vücut Yağ Oranı</a>
+          <a href="gunluk-su-ihtiyaci-hesaplama.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">Su İhtiyacı</a>
+        </nav>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Menüyü Aç veya Kapat"
+          class="lg:hidden px-3 py-2 rounded-xl bg-brand-navyLight border border-white/15 text-xs font-bold text-slate-200 hover:text-white flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>Araçlar (5)</span>
+          <svg class="w-4 h-4 text-brand-emerald" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <nav id="mobile-menu-panel" aria-label="Mobil Navigasyon" class="hidden lg:hidden mt-3 pt-3 border-t border-white/10 grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <a href="index.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">1. Biyolojik Yaş</a>
+        <a href="kalori-makro-hesaplama.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">2. Kalori & Makro</a>
+        <a href="vki-ideal-kilo-hesaplama.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">3. VKİ & İdeal Kilo</a>
+        <a href="vucut-yag-orani-hesaplama.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">4. Vücut Yağ Oranı</a>
+        <a href="gunluk-su-ihtiyaci-hesaplama.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10 col-span-2 sm:col-span-1">5. Su İhtiyacı</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <section class="bg-white rounded-2xl border border-brand-border p-6 sm:p-9 card-elevated space-y-6 text-slate-700 leading-relaxed">
+      <header class="border-b border-slate-100 pb-5">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-brand-emeraldDark">
+          Destek ve Geri Bildirim
+        </span>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-brand-navy mt-1">
+          BİYOYAŞ ile İletişime Geçin
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-500 mt-2">
+          Bilimsel içerik önerileri, hesaplayıcı geri bildirimleri, teknik hata bildirimleri ve gizlilik talepleriniz için doğrudan e-posta kanalımızı kullanabilirsiniz.
+        </p>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+        <div class="p-5 rounded-2xl navy-hero-gradient text-white flex flex-col justify-between space-y-4">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">
+              Resmi İletişim Adresi
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold mt-1">
+              iletisim@biyoyas.com
+            </h2>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Sunucusuz mimarimiz gereği web sitesi üzerinden kişisel veri toplayan bir form kullanmıyoruz. Mesajlarınızı doğrudan kendi e-posta uygulamanız aracılığıyla bize iletebilirsiniz.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <a
+              href="mailto:iletisim@biyoyas.com?subject=B%C4%B0YOYA%C5%9E%20Geri%20Bildirim"
+              class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-brand-emerald text-slate-950 hover:bg-brand-emeraldDark hover:text-white transition"
+            >
+              E-Posta Uygulamasıyla Gönder
+            </a>
+            <button
+              type="button"
+              onclick="navigator.clipboard.writeText('iletisim@biyoyas.com'); this.textContent='Adres Kopyalandı ✓';"
+              class="px-4 py-2.5 rounded-xl text-xs font-bold bg-white/10 text-white hover:bg-white/20 transition cursor-pointer"
+            >
+              Adresi Kopyala
+            </button>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3 text-xs">
+          <h2 class="text-sm font-extrabold text-brand-navy">İletişim Konuları ve Yanıt Süreci</h2>
+          <ul class="space-y-2 text-slate-600">
+            <li><strong>Bilimsel & Editoryal Düzeltme:</strong> Formüllerimiz veya rehber makalelerimizle ilgili akademik kaynak önerileri.</li>
+            <li><strong>Teknik Hata Bildirimi:</strong> Mobil veya masaüstü tarayıcılarda karşılaştığınız görüntüleme ya da hesaplama sorunları.</li>
+            <li><strong>Gizlilik ve Yasal Talepler:</strong> KVKK, çerez politikası veya telif bildirimleri.</li>
+            <li><strong>Ortalama Dönüş Süresi:</strong> İletileriniz genellikle 1–3 iş günü içinde incelenerek yanıtlanır.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-5xl w-full mx-auto px-5 py-7 border-t border-slate-200 mt-10 space-y-4 text-center">
+    <nav aria-label="Alt Menü" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-bold text-brand-navy">
+      <a href="index.html" class="hover:text-brand-emeraldDark transition">Biyolojik Yaş Testi</a>
+      <a href="kalori-makro-hesaplama.html" class="hover:text-brand-emeraldDark transition">Kalori & Makro</a>
+      <a href="vki-ideal-kilo-hesaplama.html" class="hover:text-brand-emeraldDark transition">VKİ & İdeal Kilo</a>
+      <a href="vucut-yag-orani-hesaplama.html" class="hover:text-brand-emeraldDark transition">Vücut Yağ Oranı</a>
+      <a href="gunluk-su-ihtiyaci-hesaplama.html" class="hover:text-brand-emeraldDark transition">Su İhtiyacı</a>
+    </nav>
+    <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-bold text-slate-600">
+      <a href="hakkimizda.html" class="hover:text-brand-emeraldDark underline">Hakkımızda & Metodoloji</a>
+      <span class="text-slate-300">•</span>
+      <a href="gizlilik-politikasi.html" class="hover:text-brand-emeraldDark underline">Gizlilik & Çerez Politikası</a>
+      <span class="text-slate-300">•</span>
+      <a href="kullanim-kosullari.html" class="hover:text-brand-emeraldDark underline">Kullanım Koşulları & Sorumluluk Reddi</a>
+      <span class="text-slate-300">•</span>
+      <a href="iletisim.html" class="hover:text-brand-emeraldDark underline">İletişim</a>
+    </div>
+    <p class="text-[11px] text-slate-400 font-semibold">© 2026 BİYOYAŞ (biyoyas.com) — Tüm Hakları Saklıdır.</p>
+  </footer>
+
+  <script src="motor.js"></script>
+</body>
+</html>

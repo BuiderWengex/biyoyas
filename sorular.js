@@ -1,16 +1,18 @@
 /**
- * Anket soruları ve canlı simülatör parametre tanımları
+ * BİYOYAŞ — Anket Soruları ve Canlı Yaşam Tarzı Simülatörü Parametreleri
+ * Not: Bu sorular klinik veya epigenetik DNA testi değil, epidemiyolojik
+ * risk faktörlerine dayalı istatistiksel simülasyon girdileridir.
  */
 const QUIZ_QUESTIONS = [
   {
     id: 'cinsiyet',
     category: 'Temel Profil',
     type: 'choice',
-    title: 'Cinsiyetiniz nedir?',
-    desc: 'Metabolizma hızı ve istatistiksel referans aralığını belirlemek için kullanılır.',
+    title: 'Biyolojik cinsiyetiniz nedir?',
+    desc: 'Bazal metabolizma hızı (Mifflin-St Jeor) ve popülasyon istatistiksel referans aralığını belirlemek için kullanılır.',
     options: [
-      { value: 'erkek', label: 'Erkek', sub: 'Erkek fizyolojik referans aralığı' },
-      { value: 'kadin', label: 'Kadın', sub: 'Kadın fizyolojik referans aralığı' }
+      { value: 'erkek', label: 'Erkek', sub: 'Erkek fizyolojik ve istatistiksel referans aralığı' },
+      { value: 'kadin', label: 'Kadın', sub: 'Kadın fizyolojik ve istatistiksel referans aralığı' }
     ],
     defaultVal: 'erkek',
     value: 'erkek'
@@ -20,7 +22,7 @@ const QUIZ_QUESTIONS = [
     category: 'Temel Profil',
     type: 'date',
     title: 'Doğum tarihiniz nedir?',
-    desc: 'Mevcut yaşınızı ve eğlence amaçlı yaşam ufku projeksiyon tarihinizi hesaplamak için kullanılır. Hiçbir sunucuya kaydedilmez.',
+    desc: 'Kronolojik yaşınızı ve istatistiksel yaşam ufku aralığını (±5 yıl belirsizlik payıyla) hesaplamak için kullanılır. Sunucuya gönderilmez.',
     defaultVal: '2001-05-15',
     value: '2001-05-15'
   },
@@ -29,7 +31,7 @@ const QUIZ_QUESTIONS = [
     category: 'Vücut Ölçüleri',
     type: 'range',
     title: 'Boyunuz kaç santimetre?',
-    desc: 'Vücut Kitle İndeksi (VKİ) ve ideal kilo aralığı hesaplamasında kilonuzla birlikte değerlendirilir.',
+    desc: 'Vücut Kitle İndeksi (VKİ), sağlıklı kilo aralığı ve bazal metabolizma hızı hesaplamasında kullanılır.',
     unit: 'cm',
     min: 140,
     max: 210,
@@ -42,7 +44,7 @@ const QUIZ_QUESTIONS = [
     category: 'Vücut Ölçüleri',
     type: 'range',
     title: 'Mevcut kilonuz kaç kilogram?',
-    desc: 'İdeal kilo aralığı, günlük kalori ve kilo × 1.6g protein ihtiyacınızı belirler.',
+    desc: 'Günlük enerji ihtiyacınız (TDEE), su gereksinimi ve aktivite düzeyinize göre protein aralığınız bu değerle hesaplanır.',
     unit: 'kg',
     min: 40,
     max: 160,
@@ -55,7 +57,7 @@ const QUIZ_QUESTIONS = [
     category: 'Risk Faktörleri',
     type: 'range',
     title: 'Günde ortalama kaç adet sigara içiyorsunuz?',
-    desc: 'Hiç kullanmıyorsanız 0 olarak bırakabilirsiniz. Damar ve akciğer yaşlanması için en kritik göstergedir.',
+    desc: 'Hiç kullanmıyorsanız 0 seçin. Kardiyovasküler ve solunum sistemi yaşlanmasında en yüksek istatistiksel ağırlığa sahip değişkendir.',
     unit: 'adet / gün',
     min: 0,
     max: 40,
@@ -67,8 +69,8 @@ const QUIZ_QUESTIONS = [
     id: 'alkol',
     category: 'Risk Faktörleri',
     type: 'range',
-    title: 'Haftada ortalama kaç kadeh alkol tüketiyorsunuz?',
-    desc: 'Karaciğer yükü, uyku mimarisi ve hücresel yenilenme üzerindeki uzun vadeli etkiyi ölçer.',
+    title: 'Haftada ortalama kaç standart kadeh alkol tüketiyorsunuz?',
+    desc: 'Karaciğer metabolizması, uyku kalitesi ve uzun vadeli hücresel yenilenme üzerindeki istatistiksel etkiyi modeller.',
     unit: 'kadeh / hafta',
     min: 0,
     max: 21,
@@ -81,7 +83,7 @@ const QUIZ_QUESTIONS = [
     category: 'Fiziksel Aktivite',
     type: 'range',
     title: 'Haftada kaç gün düzenli egzersiz yapıyorsunuz?',
-    desc: 'En az 30 dakikalık tempolu yürüyüş, koşu, yüzme veya ağırlık antrenmanlarını kapsar.',
+    desc: 'En az 30 dakikalık tempolu yürüyüş, koşu, yüzme veya direnç antrenmanlarını kapsar. Protein çarpanınızı da etkiler.',
     unit: 'gün / hafta',
     min: 0,
     max: 7,
@@ -94,7 +96,7 @@ const QUIZ_QUESTIONS = [
     category: 'Beslenme Düzeni',
     type: 'range',
     title: 'Beslenme kalitenizi 1 ile 10 arasında puanlayın',
-    desc: '1: Yoğun işlenmiş gıda, şeker ve fast-food | 10: Sebze, kaliteli protein ve sağlıklı yağ ağırlıklı düzen.',
+    desc: '1: Ultra işlenmiş gıda ve ilave şeker ağırlıklı | 10: Sebze, tam tahıl, kaliteli protein ve sağlıklı yağ dengesi.',
     unit: 'puan',
     min: 1,
     max: 10,
@@ -107,7 +109,7 @@ const QUIZ_QUESTIONS = [
     category: 'Toparlanma & Zihin',
     type: 'range',
     title: 'Günde ortalama kaç saat uyuyorsunuz?',
-    desc: 'Hücresel onarım ve hormon dengesi için ideal aralık 7 - 8.5 saattir.',
+    desc: 'Epidemiyolojik çalışmalarda en düşük risk aralığı yetişkinler için 7.0 – 8.5 saat bandındadır.',
     unit: 'saat / gün',
     min: 4,
     max: 12,
@@ -119,8 +121,8 @@ const QUIZ_QUESTIONS = [
     id: 'stres',
     category: 'Toparlanma & Zihin',
     type: 'range',
-    title: 'Günlük stres düzeyinizi 1 ile 10 arasında puanlayın',
-    desc: '1: Çok sakin ve dengeli | 10: Sürekli yoğun baskı ve kronik stres.',
+    title: 'Günlük kronik stres düzeyinizi 1 ile 10 arasında puanlayın',
+    desc: '1: Sakin ve dengeli | 10: Sürekli yüksek kortizol ve yoğun psikolojik baskı.',
     unit: 'puan',
     min: 1,
     max: 10,
