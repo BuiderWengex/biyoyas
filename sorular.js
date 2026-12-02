@@ -8,7 +8,7 @@ const QUIZ_QUESTIONS = [
     id: 'cinsiyet',
     category: 'Temel Profil',
     type: 'choice',
-    title: 'Biyolojik cinsiyetiniz nedir?',
+    title: 'Cinsiyetiniz nedir?',
     desc: 'Bazal metabolizma hızı (Mifflin-St Jeor) ve popülasyon istatistiksel referans aralığını belirlemek için kullanılır.',
     options: [
       { value: 'erkek', label: 'Erkek', sub: 'Erkek fizyolojik ve istatistiksel referans aralığı' },
@@ -22,7 +22,7 @@ const QUIZ_QUESTIONS = [
     category: 'Temel Profil',
     type: 'date',
     title: 'Doğum tarihiniz nedir?',
-    desc: 'Kronolojik yaşınızı ve istatistiksel yaşam ufku aralığını (±5 yıl belirsizlik payıyla) hesaplamak için kullanılır. Sunucuya gönderilmez.',
+    desc: 'Kronolojik yaşınızı ve yaşam tarzı projeksiyonunu hesaplamak için kullanılır. Sunucuya gönderilmez.',
     defaultVal: '2001-05-15',
     value: '2001-05-15'
   },

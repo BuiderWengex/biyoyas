@@ -1,5 +1,5 @@
 /**
- * BİYOYAŞ — Bilimsel Metabolizma Motoru, İstatistiksel Yaşam Tarzı Simülatörü ve Çok Sayfalı Arayüz Kontrolcüsü
+ * BİYOYAŞ — Bilimsel Metabolizma Motoru, Yaşam Tarzı Simülatörü ve Çok Sayfalı Arayüz Kontrolcüsü
  * Hesaplamalar kullanıcının tarayıcısında yerel olarak gerçekleştirilir; sağlık girdileri sunucuya kaydedilmez.
  */
 const SITE_URL = 'https://biyoyas.com';
@@ -10,7 +10,7 @@ const TURKISH_MONTHS = [
 ];
 
 const HealthEngine = {
-  // 0. Doğum Tarihinden Kronolojik Yaş ve ±5 Yıl Belirsizlik Aralıklı Yaşam Ufku Hesaplama
+  // 0. Doğum Tarihinden Kronolojik Yaş ve Tahmini Ölüm Tarihi Hesaplama
   calculateAgeInfo(birthDateStr) {
     const fallback = '2001-05-15';
     const parts = (birthDateStr || fallback).split('-').map(Number);
@@ -49,17 +49,10 @@ const HealthEngine = {
     const monthName = TURKISH_MONTHS[targetDate.getMonth()];
     const year = targetDate.getFullYear();
 
-    // Epidemiyolojik modeller bireysel genetik varyasyon nedeniyle ±5 yıl belirsizlik payı içerir
-    const uncertaintyMargin = 5;
-    const minYear = year - uncertaintyMargin;
-    const maxYear = year + uncertaintyMargin;
-
     return {
-      fullText: `${monthName} ${minYear} – ${maxYear} (±${uncertaintyMargin} Yıl)`,
-      shortText: `${minYear} – ${maxYear}`,
-      centralDateText: `${day} ${monthName} ${year}`,
-      yearRange: `${minYear}–${maxYear}`,
-      uncertaintyMargin
+      fullText: `${day} ${monthName} ${year}`,
+      shortText: `${monthName} ${year}`,
+      yearText: `${year}`
     };
   },
 
@@ -138,15 +131,12 @@ const HealthEngine = {
     let proteinSourceNote = 'EFSA Temel Yetişkin Referansı (Hareketsiz Yaşam)';
 
     if (goal === 'cut') {
-      // Kalori açığında yağsız kas kütlesini korumak için protein artırılır (ISSN)
       proteinMultiplier = exerciseDays >= 3 ? 1.8 : 1.6;
       proteinSourceNote = 'ISSN Kalori Açığı Kas Koruma Standardı';
     } else if (goal === 'bulk') {
-      // Kas protein sentezini (MPS) desteklemek için ISSN 1.6 - 1.8 g/kg aralığı
       proteinMultiplier = exerciseDays >= 3 ? 1.8 : 1.6;
       proteinSourceNote = 'ISSN Kas Protein Sentezi (Hipertrofi) Standardı';
     } else {
-      // Form koruma: aktivite yoğunluğuna göre kademeli artış
       if (exerciseDays === 0) {
         proteinMultiplier = 0.9;
         proteinSourceNote = 'EFSA Temel Yetişkin Referansı (~0.83–0.9 g/kg)';
@@ -165,12 +155,10 @@ const HealthEngine = {
     const protein = Math.round(weightKg * proteinMultiplier);
     const proteinKcal = protein * 4;
 
-    // Hormonal denge ve yağda çözünen vitaminler için sağlıklı yağ oranı
     const fatMultiplier = goal === 'cut' ? 0.8 : 0.85;
     const fat = Math.round(weightKg * fatMultiplier);
     const fatKcal = fat * 9;
 
-    // Kalan enerjiden karbonhidrat hesaplaması
     const remainingKcal = Math.max(160, targetCalories - proteinKcal - fatKcal);
     const carbs = Math.round(remainingKcal / 4);
     const carbsKcal = carbs * 4;
@@ -236,7 +224,7 @@ const HealthEngine = {
     return { percentage: bf.toFixed(1), category, badgeClass };
   },
 
-  // 5. Yaşam Tarzı Temelli İstatistiksel Biyolojik Yaş & Yaşam Ufku Analizi
+  // 5. Yaşam Tarzı Temelli Biyolojik Yaş & Tahmini Ölüm Tarihi Simülasyonu
   calculateFullReport(data) {
     const ageInfo = this.calculateAgeInfo(data.dogumTarihi);
     const yas = ageInfo.ageYears;
@@ -343,12 +331,9 @@ const HealthEngine = {
 
     skor = Math.max(5, Math.min(100, Math.round(skor)));
     const tahminiOmur = Math.max(yas + 1.0, Math.round(omur * 10) / 10);
-    const minOmur = Math.max(yas + 0.5, Math.round((tahminiOmur - 5) * 10) / 10);
-    const maxOmur = Math.round((tahminiOmur + 5) * 10) / 10;
     const kalanYil = Math.round((tahminiOmur - yas) * 10) / 10;
     const horizonDate = this.calculateProjectedDate(data.dogumTarihi, tahminiOmur);
 
-    // İstatistiksel Yaşam Tarzı Yaşı (Epigenetik test değil, yaşam tarzı risk farkı modelidir)
     const deltaFromBase = tahminiOmur - baseExpectancy;
     const biyolojikYas = Math.max(15, Math.round((yas - deltaFromBase) * 10) / 10);
     const yasFarki = Math.round((yas - biyolojikYas) * 10) / 10;
@@ -365,15 +350,10 @@ const HealthEngine = {
       archetype = { title: 'Yüksek Alışkanlık Stresi', tag: 'DEĞİŞİM SİNYALİ', shortTag: 'RİSK SİNYALİ' };
     }
 
-    const metabolic = this.calculateMetabolic(data.cinsiyet, data.kilo, data.boy, yas, data.spor, 'maintain');
-    const water = this.calculateWater(data.kilo, (data.spor * 35) / 7);
-
     return {
       yas,
       skor,
       tahminiOmur,
-      minOmur,
-      maxOmur,
       kalanYil,
       horizonDate,
       biyolojikYas,
@@ -381,8 +361,6 @@ const HealthEngine = {
       agingSpeed,
       archetype,
       bmi: bmiObj,
-      metabolic,
-      water,
       factors
     };
   }
@@ -434,7 +412,7 @@ function downloadStoryCardPNG(report) {
 
   ctx.fillStyle = '#6EE7B7';
   ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('YAŞAM TARZI TEMELLİ İSTATİSTİKSEL SİMÜLASYON', 80, 152);
+  ctx.fillText('YAŞAM TARZI VE BİYOLOJİK YAŞ SİMÜLASYONU', 80, 152);
 
   // Arketip Rozeti
   ctx.fillStyle = '#10B981';
@@ -495,7 +473,7 @@ function downloadStoryCardPNG(report) {
   // 3 Alt Metrik Kutusu
   const metrics = [
     { label: 'YAŞAM SKORU', val: `${report.skor} / 100`, color: '#34D399' },
-    { label: 'UFUK ARALIĞI (±5Y)', val: `${report.horizonDate.shortText}`, color: '#FFFFFF' },
+    { label: 'TAHMİNİ TARİH', val: `${report.horizonDate.shortText}`, color: '#FFFFFF' },
     { label: 'YAŞLANMA HIZI', val: `${report.agingSpeed}x`, color: '#6EE7B7' }
   ];
 
@@ -511,7 +489,7 @@ function downloadStoryCardPNG(report) {
     ctx.fillText(m.label, x + 24, 840);
 
     ctx.fillStyle = m.color;
-    ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
+    ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
     ctx.fillText(m.val, x + 24, 918);
   });
 
@@ -529,10 +507,10 @@ function downloadStoryCardPNG(report) {
   ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
   ctx.fillText('Ücretsiz test et: biyoyas.com • 60 saniyede analizini gör', 130, 1148);
 
-  // Bilimsel Sınırlılık Notu
+  // Eğlence & Farkındalık Uyarı Notu
   ctx.fillStyle = '#94A3B8';
   ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('İstatistiksel farkındalık simülasyonudur; klinik tanı veya kesin ömür tahmini değildir.', 120, 1255);
+  ctx.fillText('Eğlence ve kişisel farkındalık amaçlı simülasyondur; gerçek tıbbi öngörü değildir.', 135, 1255);
 
   const link = document.createElement('a');
   link.download = `biyoyas-analiz-${report.biyolojikYas}.png`;
@@ -554,7 +532,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => toast.classList.add('opacity-0'), 2600);
   }
 
-  // Yasal Uyarı Modal Kontrolleri (Varsa bağla)
+  // Yasal Uyarı Modal Kontrolleri
   const legalModal = document.getElementById('legal-modal');
   const openLegalBtn = document.getElementById('open-legal-modal');
   if (legalModal && openLegalBtn) {
@@ -573,7 +551,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Mobil Menü Aç/Kapa Desteği (Çok sayfalı navigasyon için)
+  // Mobil Menü Aç/Kapa Desteği
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
   const mobileMenuPanel = document.getElementById('mobile-menu-panel');
   if (mobileMenuBtn && mobileMenuPanel) {
@@ -825,7 +803,7 @@ document.addEventListener('DOMContentLoaded', () => {
         bioBarEl.className = 'h-full bg-sky-400 rounded-full transition-all duration-500';
       }
 
-      // Biyolojik Yaş Kartı İçi & Bandı: ±5 Yıl Belirsizlik Aralıklı Yaşam Ufku
+      // Büyük Kutu İçi & Alt Bant: Tahmini Ölüm Tarihi
       const heroHorizonEl = document.getElementById('res-hero-horizon');
       if (heroHorizonEl) {
         heroHorizonEl.textContent = baseReport.horizonDate.fullText;
@@ -836,7 +814,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       const remainingEl = document.getElementById('res-remaining');
       if (remainingEl) {
-        remainingEl.textContent = `İstatistiksel beklenti aralığı: ${baseReport.minOmur} – ${baseReport.maxOmur} yaş (~${baseReport.kalanYil} yıl)`;
+        remainingEl.textContent = `Simüle yaşam süresi: ${baseReport.tahminiOmur} yaş (~${baseReport.kalanYil} yıl)`;
       }
 
       // Yaşam Skoru
@@ -865,8 +843,8 @@ document.addEventListener('DOMContentLoaded', () => {
         badgeEl.textContent = 'Yüksek Riskli Alışkanlıklar';
       }
 
-      // Projeksiyon Süresi & Yaşlanma Hızı
-      document.getElementById('res-lifespan').textContent = `${baseReport.minOmur}–${baseReport.maxOmur} Yıl`;
+      // Simüle Yaşam Süresi & Yaşlanma Hızı
+      document.getElementById('res-lifespan').textContent = `${baseReport.tahminiOmur} Yıl`;
 
       const speedNum = parseFloat(baseReport.agingSpeed);
       const speedEl = document.getElementById('res-aging-speed');
@@ -885,31 +863,9 @@ document.addEventListener('DOMContentLoaded', () => {
         speedDescEl.textContent = 'Standart referans hızı';
       }
 
-      // VKİ & Dinamik Metabolik Özet
+      // VKİ Özeti
       document.getElementById('res-bmi').textContent = baseReport.bmi.value;
       document.getElementById('res-bmi-status').textContent = baseReport.bmi.status;
-      document.getElementById('res-ideal-weight').textContent = `${baseReport.bmi.idealMin} – ${baseReport.bmi.idealMax} kg`;
-      document.getElementById('res-weight-diff').textContent = baseReport.bmi.diffText;
-      document.getElementById('res-tdee').textContent = `${baseReport.metabolic.tdee.toLocaleString('tr-TR')} kcal/gün`;
-      document.getElementById('res-bmr').textContent = `BMH: ${baseReport.metabolic.bmr}`;
-      document.getElementById('res-protein-water').textContent =
-        `${baseReport.metabolic.macros.protein}g Prot • ${baseReport.water.liters}L Su`;
-
-      const proteinTagEl = document.getElementById('res-protein-tag');
-      if (proteinTagEl) {
-        proteinTagEl.textContent = `Kilo × ${baseReport.metabolic.proteinMultiplier}g`;
-      }
-
-      // Alt Hesaplayıcı Sayfalarına Kişisel Verilerle Geçiş Bağlantısı (Varsa güncelle)
-      const queryStr = `?cinsiyet=${encodeURIComponent(data.cinsiyet)}&yas=${baseReport.yas}&boy=${data.boy}&kilo=${data.kilo}&spor=${data.spor}`;
-      const calLink = document.getElementById('link-to-calorie');
-      if (calLink) calLink.href = `kalori-makro-hesaplama.html${queryStr}`;
-      const bmiLink = document.getElementById('link-to-bmi');
-      if (bmiLink) bmiLink.href = `vki-ideal-kilo-hesaplama.html${queryStr}`;
-      const bfLink = document.getElementById('link-to-bodyfat');
-      if (bfLink) bfLink.href = `vucut-yag-orani-hesaplama.html${queryStr}`;
-      const waterLink = document.getElementById('link-to-water');
-      if (waterLink) waterLink.href = `gunluk-su-ihtiyaci-hesaplama.html${queryStr}`;
 
       // Sosyal Kart Önizlemesi Güncelleme
       document.getElementById('social-card-badge').textContent = baseReport.archetype.shortTag;
@@ -919,14 +875,14 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('social-card-headline').textContent =
         `"Kimliğimde ${baseReport.yas} yazıyor ama BİYOYAŞ simülasyonunda yaşam tarzı yaşım ${baseReport.biyolojikYas} çıktı!"`;
 
-      // Bilimsel Sınırlılık Vurgulu Değerlendirme Yorumu
+      // Değerlendirme Yorumu
       const commentEl = document.getElementById('res-comment');
       if (baseReport.skor >= 80) {
-        commentEl.innerHTML = `<strong>Güçlü Alışkanlık Profili:</strong> Bildirdiğiniz yaşam tarzı alışkanlıkları istatistiksel risk katsayılarını aşağı çekiyor. Kronolojik yaşınız <strong>${baseReport.yas}</strong> iken simüle edilen yaşam tarzı yaşınız <strong>${baseReport.biyolojikYas}</strong> olarak hesaplandı. <em>Not: Bu değer klinik bir DNA/kan testi değil, popülasyon istatistiklerine dayalı bir göstergedir.</em>`;
+        commentEl.innerHTML = `<strong>Güçlü Alışkanlık Profili:</strong> Bildirdiğiniz yaşam tarzı alışkanlıkları risk katsayılarını aşağı çekiyor. Kronolojik yaşınız <strong>${baseReport.yas}</strong> iken simüle edilen yaşam tarzı yaşınız <strong>${baseReport.biyolojikYas}</strong> olarak hesaplandı. <em>Not: Bu sonuç eğlence ve kişisel farkındalık amaçlı bir simülasyondur; gerçek tıbbi tanı veya kesin ömür tahmini yerine geçmez.</em>`;
       } else if (baseReport.skor >= 60) {
-        commentEl.innerHTML = `<strong>Dengeli Profil:</strong> Temel yaşam tarzı göstergeleriniz stabil; ancak aşağıdaki canlı simülatörden uyku, beslenme veya egzersiz alışkanlıklarınızı optimize ederek istatistiksel skorunuzu yukarı çekebilirsiniz. <em>Not: Sonuçlar genel popülasyon katsayılarına dayanır, bireysel tıbbi tanı yerine geçmez.</em>`;
+        commentEl.innerHTML = `<strong>Dengeli Profil:</strong> Temel yaşam tarzı göstergeleriniz stabil; ancak aşağıdaki canlı simülatörden uyku, beslenme veya egzersiz alışkanlıklarınızı optimize ederek skorunuzu yukarı çekebilirsiniz. <em>Not: Bu sonuç eğlence ve kişisel farkındalık amaçlı bir simülasyondur; tıbbi öngörü niteliği taşımaz.</em>`;
       } else {
-        commentEl.innerHTML = `<strong>Yüksek İyileştirme Potansiyeli:</strong> Günlük alışkanlıklarınız istatistiksel yaşlanma hızınızı yukarı çekiyor. Aşağıdaki simülatörle küçük değişikliklerin skorunuzu nasıl etkilediğini test edebilirsiniz. <em>Not: Bu analiz kişisel farkındalık amaçlıdır; sağlık kararları için hekime danışın.</em>`;
+        commentEl.innerHTML = `<strong>Yüksek İyileştirme Potansiyeli:</strong> Günlük alışkanlıklarınız simüle edilen yaşlanma hızınızı yukarı çekiyor. Aşağıdaki simülatörle küçük değişikliklerin skorunuzu nasıl etkilediğini test edebilirsiniz. <em>Not: Bu analiz eğlence ve farkındalık amaçlıdır; sağlık kararları için hekime danışın.</em>`;
       }
 
       // Etki Faktörleri Rozetleri
@@ -1005,10 +961,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (diff > 0) {
         diffBadge.classList.add('bg-emerald-100', 'text-emerald-800');
-        diffBadge.textContent = `+${diff} Yıl İstatistiksel Kazanç`;
+        diffBadge.textContent = `+${diff} Yıl Simüle Kazanç`;
       } else if (diff < 0) {
         diffBadge.classList.add('bg-amber-100', 'text-amber-800');
-        diffBadge.textContent = `${diff} Yıl İstatistiksel Fark`;
+        diffBadge.textContent = `${diff} Yıl Simüle Fark`;
       } else {
         diffBadge.classList.add('bg-slate-100', 'text-slate-600');
         diffBadge.textContent = 'Mevcut Durum: 0.0 Yıl Fark';
@@ -1037,9 +993,8 @@ document.addEventListener('DOMContentLoaded', () => {
       renderQuestion();
     });
 
-    // Sosyal Paylaşım & Story Kartı İndirme Butonları (https://biyoyas.com entegreli)
     function getViralShareText() {
-      return `Kimliğimde ${baseReport.yas} yazıyor ama BİYOYAŞ istatistiksel simülasyonunda yaşam tarzı yaşım ${baseReport.biyolojikYas} çıktı! (Yaşam Skorum: ${baseReport.skor}/100) Senin skorun kaç? Kendini test et: ${SITE_URL}`;
+      return `Kimliğimde ${baseReport.yas} yazıyor ama BİYOYAŞ simülasyonunda yaşam tarzı yaşım ${baseReport.biyolojikYas} çıktı! (Yaşam Skorum: ${baseReport.skor}/100) Senin skorun kaç? Kendini test et: ${SITE_URL}`;
     }
 
     document.getElementById('download-card-btn').addEventListener('click', () => {
