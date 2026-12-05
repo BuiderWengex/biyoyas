@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Water Intake Calculator (EFSA &amp; IOM Hydration) | BİYOYAŞ</title>
+  <meta name="description" content="Calculate your daily water requirement in liters and standard 200 ml glasses based on body weight and daily physical exercise duration." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://biyoyas.com/en/daily-water-intake-calculator.html" />
+  <link rel="alternate" hreflang="tr" href="https://biyoyas.com/gunluk-su-ihtiyaci-hesaplama.html" />
+  <link rel="alternate" hreflang="en" href="https://biyoyas.com/en/daily-water-intake-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://biyoyas.com/gunluk-su-ihtiyaci-hesaplama.html" />
+
+  <!-- Open Graph & Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BİYOYAŞ" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://biyoyas.com/en/daily-water-intake-calculator.html" />
+  <meta property="og:title" content="Daily Water Intake Calculator (EFSA &amp; IOM Hydration) | BİYOYAŞ" />
+  <meta property="og:description" content="Estimate your daily fluid needs in liters and glasses based on weight and exercise activity." />
+  <meta property="og:image" content="https://biyoyas.com/logo.png" />
+
+  <!-- X (Twitter) Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:url" content="https://biyoyas.com/en/daily-water-intake-calculator.html" />
+  <meta name="twitter:title" content="Daily Water Intake Calculator (EFSA &amp; IOM Hydration) | BİYOYAŞ" />
+  <meta name="twitter:description" content="Calculate your daily hydration requirement in liters and standard glasses." />
+  <meta name="twitter:image" content="https://biyoyas.com/logo.png" />
+
+  <!-- Favicons & App Icons -->
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/logo.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="/logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../style.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0F172A',
+              navyLight: '#1E293B',
+              emerald: '#10B981',
+              emeraldDark: '#059669',
+              bg: '#F8FAFC',
+              border: '#E2E8F0',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "BİYOYAŞ Daily Water Intake Calculator",
+        "url": "https://biyoyas.com/en/daily-water-intake-calculator.html",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "All",
+        "inLanguage": "en",
+        "description": "Daily hydration calculator estimating fluid requirements from body mass and daily physical activity."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much water should I drink per day based on body weight?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A common physiological baseline is approximately 33 ml of water per kilogram of body weight (0.033 L/kg), plus roughly 350 ml for every 30 minutes of moderate-to-vigorous physical activity."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does water in food count toward daily fluid intake?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. According to EFSA and National Academies (IOM) hydration guidelines, approximately 20% of total daily water intake typically comes from moisture-rich foods like fruits, vegetables, and soups, while 80% comes from drinking water and beverages."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased">
+
+  <!-- Top Corporate Header & Navigation -->
+  <header class="bg-brand-navy text-white shadow-lg sticky top-0 z-30 border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex items-center justify-between gap-3">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <img src="../logo.svg" alt="BİYOYAŞ Logo" width="40" height="40" class="w-10 h-10 rounded-xl shadow-sm shrink-0" />
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-base sm:text-lg font-extrabold tracking-tight leading-none text-white group-hover:text-emerald-300 transition">
+                BİYOYAŞ
+              </span>
+              <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30">
+                Local Engine
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1 hidden md:block">
+              Lifestyle Simulator &amp; Evidence-Based Metabolism Tools
+            </p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation & Language Switcher -->
+        <div class="hidden lg:flex items-center gap-2.5">
+          <nav aria-label="Primary Navigation" class="flex items-center bg-brand-navyLight p-1 rounded-xl border border-white/10 gap-1">
+            <a href="index.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              Biological Age
+            </a>
+            <a href="calorie-macro-calculator.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              Calorie &amp; Macro
+            </a>
+            <a href="bmi-ideal-weight-calculator.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              BMI &amp; Ideal Weight
+            </a>
+            <a href="body-fat-percentage-calculator.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              Body Fat %
+            </a>
+            <a href="daily-water-intake-calculator.html" aria-current="page" class="px-3 py-2 rounded-lg text-xs font-extrabold bg-brand-emerald text-slate-950 shadow-sm">
+              Water Intake
+            </a>
+          </nav>
+
+          <div class="flex items-center bg-brand-navyLight p-1 rounded-xl border border-white/10 text-[11px] font-extrabold" aria-label="Language Switcher">
+            <a href="../gunluk-su-ihtiyaci-hesaplama.html" class="px-2 py-1.5 rounded-lg text-slate-400 hover:text-white transition">TR</a>
+            <span class="px-2 py-1.5 rounded-lg bg-white/15 text-emerald-300">EN</span>
+          </div>
+        </div>
+
+        <!-- Mobile Menu & Language Switcher -->
+        <div class="flex lg:hidden items-center gap-2">
+          <a href="../gunluk-su-ihtiyaci-hesaplama.html" class="px-2.5 py-2 rounded-xl bg-brand-navyLight border border-white/15 text-[11px] font-extrabold text-emerald-300 hover:text-white">
+            TR
+          </a>
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle Menu"
+            class="px-3 py-2 rounded-xl bg-brand-navyLight border border-white/15 text-xs font-bold text-slate-200 hover:text-white flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>Tools (5)</span>
+            <svg class="w-4 h-4 text-brand-emerald" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-menu-panel" aria-label="Mobile Navigation" class="hidden lg:hidden mt-3 pt-3 border-t border-white/10 grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <a href="index.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          1. Biological Age
+        </a>
+        <a href="calorie-macro-calculator.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          2. Calorie &amp; Macro
+        </a>
+        <a href="bmi-ideal-weight-calculator.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          3. BMI &amp; Ideal Weight
+        </a>
+        <a href="body-fat-percentage-calculator.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          4. Body Fat %
+        </a>
+        <a href="daily-water-intake-calculator.html" aria-current="page" class="px-3 py-2.5 rounded-xl text-xs font-extrabold bg-brand-emerald text-slate-950 text-center col-span-2 sm:col-span-1">
+          5. Water Intake
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Hero Banner -->
+    <div class="navy-hero-gradient text-white rounded-2xl p-5 sm:p-6 mb-6 shadow-md border border-slate-800">
+      <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-emerald text-slate-950">
+        EFSA / IOM Hydration Approach
+      </span>
+      <h1 class="text-xl sm:text-2xl font-extrabold mt-2.5 leading-snug">
+        Daily Water Intake &amp; Hydration Calculator
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+        Estimate your daily fluid target in liters and standard 200 ml glasses based on your body mass and average daily exercise duration.
+      </p>
+    </div>
+
+    <!-- Interactive Calculator Card -->
+    <section class="bg-white rounded-2xl border border-brand-border card-elevated p-6 sm:p-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <div class="space-y-5">
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+              <span>Body Weight</span><span id="c-water-weight-val" class="text-brand-emeraldDark">75 kg</span>
+            </div>
+            <input id="c-water-weight" type="range" min="40" max="160" value="75" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+              <span>Daily Exercise / Active Sweat Duration</span><span id="c-water-mins-val" class="text-brand-emeraldDark">45 min/day</span>
+            </div>
+            <input id="c-water-mins" type="range" min="0" max="180" step="15" value="45" />
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500 block">Recommended Daily Fluid Intake</span>
+          <div id="c-water-result" class="text-4xl sm:text-5xl font-extrabold text-brand-emeraldDark">3.00 Liters</div>
+          <p id="c-water-glasses" class="text-sm font-bold text-brand-navy">
+            Approx. 15 Standard Glasses (200 ml)
+          </p>
+          <p class="text-xs text-slate-500 pt-2 border-t border-slate-200/80">
+            Includes baseline cellular fluid turnover (33 ml/kg) plus sweat loss adjustment.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLS-Protected Ad Container -->
+    <aside aria-label="Advertisement" class="ad-slot-wrapper">
+      <span class="ad-slot-label">Sponsored Link</span>
+      <div class="ad-slot-inner">
+        <!-- Responsive AdSense unit code goes here after approval -->
+      </div>
+    </aside>
+
+    <!-- Scientific Educational Guide -->
+    <article class="bg-white rounded-2xl border border-brand-border p-6 sm:p-9 card-elevated space-y-6 text-slate-700 leading-relaxed">
+      <header class="border-b border-slate-100 pb-5">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-brand-emeraldDark">
+          Physiology &amp; Fluid Balance Guide
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-brand-navy mt-1">
+          How Much Water Do You Actually Need Per Day? Formulas, Climate &amp; Electrolyte Balance
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-2">
+          Moving beyond the generic "8 glasses a day" rule to weight- and activity-calibrated hydration.
+        </p>
+      </header>
+
+      <section class="space-y-2.5 text-sm">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          1. Why Does Individual Hydration Vary by Body Mass and Activity?
+        </h3>
+        <p>
+          Water accounts for roughly 55–65% of adult body mass and governs thermoregulation, blood volume, nutrient transport, joint lubrication, and renal waste clearance. Even mild dehydration of 1–2% of body weight can measurably impair cognitive focus, endurance capacity, and perceived exertion. Because metabolic heat production scales with body size and muscular work, a 55 kg sedentary individual and a 95 kg athlete require substantially different fluid volumes.
+        </p>
+      </section>
+
+      <section class="space-y-3 text-sm">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          2. Calculation Formula &amp; International Reference Benchmarks
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <h4 class="font-extrabold text-brand-navy mb-1">Weight &amp; Activity Formula</h4>
+            <p class="text-slate-600">
+              Our engine calculates a baseline of <strong>33 ml per kilogram</strong> of body weight (0.033 L × kg) to cover insensible respiratory/skin losses and renal excretion, then adds <strong>350 ml per 30 minutes</strong> of exercise to offset sweat loss.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <h4 class="font-extrabold text-brand-navy mb-1">EFSA &amp; National Academies (IOM)</h4>
+            <p class="text-slate-600">
+              The European Food Safety Authority (EFSA) sets total daily adequate water intake at <strong>2.0 L for women</strong> and <strong>2.5 L for men</strong> (including ~20% from water-rich foods), while US IOM guidelines cite 2.7 L and 3.7 L total water across all dietary sources.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-2.5 text-sm pt-2 border-t border-slate-100">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          3. Practical Hydration Considerations &amp; Overhydration Caution
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-600">
+          Hot or humid climates, high-altitude environments, high-protein or high-fiber diets, and pregnancy/lactation increase daily fluid needs. Conversely, drinking excessive volumes of plain water within a short timeframe without electrolytes during prolonged endurance exercise can dilute blood sodium (exercise-associated hyponatremia). Pale straw-colored urine and steady daytime thirst remain reliable practical indicators of balanced hydration.
+        </p>
+      </section>
+    </article>
+
+  </main>
+
+  <!-- Bottom Corporate & Legal Footer -->
+  <footer class="max-w-5xl w-full mx-auto px-5 py-7 border-t border-slate-200 mt-10 space-y-4 text-center">
+    <nav aria-label="Footer Tools Menu" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-bold text-brand-navy">
+      <a href="index.html" class="hover:text-brand-emeraldDark transition">Biological Age Test</a>
+      <a href="calorie-macro-calculator.html" class="hover:text-brand-emeraldDark transition">Calorie &amp; Macro</a>
+      <a href="bmi-ideal-weight-calculator.html" class="hover:text-brand-emeraldDark transition">BMI &amp; Ideal Weight</a>
+      <a href="body-fat-percentage-calculator.html" class="hover:text-brand-emeraldDark transition">Body Fat %</a>
+      <a href="daily-water-intake-calculator.html" class="hover:text-brand-emeraldDark transition">Water Intake</a>
+    </nav>
+
+    <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-bold text-slate-600">
+      <a href="about.html" class="hover:text-brand-emeraldDark underline">About &amp; Methodology</a>
+      <span class="text-slate-300">•</span>
+      <a href="privacy-policy.html" class="hover:text-brand-emeraldDark underline">Privacy &amp; Cookie Policy</a>
+      <span class="text-slate-300">•</span>
+      <a href="terms-of-use.html" class="hover:text-brand-emeraldDark underline">Terms of Use &amp; Disclaimer</a>
+      <span class="text-slate-300">•</span>
+      <a href="contact.html" class="hover:text-brand-emeraldDark underline">Contact</a>
+    </div>
+
+    <p class="text-[11px] text-slate-500 max-w-3xl mx-auto leading-relaxed">
+      <strong>Medical Disclaimer:</strong> Individuals with kidney, heart, or fluid-retention conditions should follow their physician's individualized fluid intake guidance.
+    </p>
+
+    <p class="text-[11px] text-slate-400 font-semibold">
+      © 2026 BİYOYAŞ (biyoyas.com) — All Rights Reserved.
+    </p>
+  </footer>
+
+  <script src="../motor.js"></script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Calorie &amp; Dynamic Macro Calculator (Mifflin-St Jeor &amp; ISSN) | BİYOYAŞ</title>
+  <meta name="description" content="Calculate your Basal Metabolic Rate (BMR), Total Daily Energy Expenditure (TDEE), and EFSA/ISSN-calibrated protein, carb, and fat targets using the Mifflin-St Jeor equation." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://biyoyas.com/en/calorie-macro-calculator.html" />
+  <link rel="alternate" hreflang="tr" href="https://biyoyas.com/kalori-makro-hesaplama.html" />
+  <link rel="alternate" hreflang="en" href="https://biyoyas.com/en/calorie-macro-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://biyoyas.com/kalori-makro-hesaplama.html" />
+
+  <!-- Open Graph & Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BİYOYAŞ" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://biyoyas.com/en/calorie-macro-calculator.html" />
+  <meta property="og:title" content="Daily Calorie &amp; Dynamic Macro Calculator | BİYOYAŞ" />
+  <meta property="og:description" content="Instantly calculate your BMR, TDEE, and activity-adjusted macronutrient split locally in your browser." />
+  <meta property="og:image" content="https://biyoyas.com/logo.png" />
+
+  <!-- X (Twitter) Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:url" content="https://biyoyas.com/en/calorie-macro-calculator.html" />
+  <meta name="twitter:title" content="Daily Calorie &amp; Dynamic Macro Calculator | BİYOYAŞ" />
+  <meta name="twitter:description" content="Daily calorie and macronutrient calculator calibrated to Mifflin-St Jeor and ISSN/EFSA standards." />
+  <meta name="twitter:image" content="https://biyoyas.com/logo.png" />
+
+  <!-- Favicons & App Icons -->
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/logo.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="/logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../style.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0F172A',
+              navyLight: '#1E293B',
+              emerald: '#10B981',
+              emeraldDark: '#059669',
+              bg: '#F8FAFC',
+              border: '#E2E8F0',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "BİYOYAŞ Calorie & Dynamic Macro Calculator",
+        "url": "https://biyoyas.com/en/calorie-macro-calculator.html",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "All",
+        "inLanguage": "en",
+        "description": "Daily calorie (BMR/TDEE) and macronutrient calculator based on the Mifflin-St Jeor equation and EFSA/ISSN protein guidelines."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which formula is used to calculate daily calorie needs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "BİYOYAŞ uses the Mifflin-St Jeor equation—widely validated in clinical nutrition research—to compute Basal Metabolic Rate (BMR) and applies Physical Activity Level (PAL) multipliers based on weekly training days to estimate Total Daily Energy Expenditure (TDEE)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is daily protein intake the same for everyone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The European Food Safety Authority (EFSA) sets a baseline of ~0.83–0.9 g/kg for sedentary adults, whereas the International Society of Sports Nutrition (ISSN) recommends 1.4–1.8 g/kg for active individuals or those in a caloric deficit to preserve lean muscle mass."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased">
+
+  <!-- Top Corporate Header & Navigation -->
+  <header class="bg-brand-navy text-white shadow-lg sticky top-0 z-30 border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex items-center justify-between gap-3">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <img src="../logo.svg" alt="BİYOYAŞ Logo" width="40" height="40" class="w-10 h-10 rounded-xl shadow-sm shrink-0" />
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-base sm:text-lg font-extrabold tracking-tight leading-none text-white group-hover:text-emerald-300 transition">
+                BİYOYAŞ
+              </span>
+              <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30">
+                Local Engine
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1 hidden md:block">
+              Lifestyle Simulator &amp; Evidence-Based Metabolism Tools
+            </p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation & Language Switcher -->
+        <div class="hidden lg:flex items-center gap-2.5">
+          <nav aria-label="Primary Navigation" class="flex items-center bg-brand-navyLight p-1 rounded-xl border border-white/10 gap-1">
+            <a href="index.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              Biological Age
+            </a>
+            <a href="calorie-macro-calculator.html" aria-current="page" class="px-3 py-2 rounded-lg text-xs font-extrabold bg-brand-emerald text-slate-950 shadow-sm">
+              Calorie &amp; Macro
+            </a>
+            <a href="bmi-ideal-weight-calculator.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              BMI &amp; Ideal Weight
+            </a>
+            <a href="body-fat-percentage-calculator.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              Body Fat %
+            </a>
+            <a href="daily-water-intake-calculator.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              Water Intake
+            </a>
+          </nav>
+
+          <div class="flex items-center bg-brand-navyLight p-1 rounded-xl border border-white/10 text-[11px] font-extrabold" aria-label="Language Switcher">
+            <a href="../kalori-makro-hesaplama.html" class="px-2 py-1.5 rounded-lg text-slate-400 hover:text-white transition">TR</a>
+            <span class="px-2 py-1.5 rounded-lg bg-white/15 text-emerald-300">EN</span>
+          </div>
+        </div>
+
+        <!-- Mobile Menu & Language Switcher -->
+        <div class="flex lg:hidden items-center gap-2">
+          <a href="../kalori-makro-hesaplama.html" class="px-2.5 py-2 rounded-xl bg-brand-navyLight border border-white/15 text-[11px] font-extrabold text-emerald-300 hover:text-white">
+            TR
+          </a>
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle Menu"
+            class="px-3 py-2 rounded-xl bg-brand-navyLight border border-white/15 text-xs font-bold text-slate-200 hover:text-white flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>Tools (5)</span>
+            <svg class="w-4 h-4 text-brand-emerald" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-menu-panel" aria-label="Mobile Navigation" class="hidden lg:hidden mt-3 pt-3 border-t border-white/10 grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <a href="index.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          1. Biological Age
+        </a>
+        <a href="calorie-macro-calculator.html" aria-current="page" class="px-3 py-2.5 rounded-xl text-xs font-extrabold bg-brand-emerald text-slate-950 text-center">
+          2. Calorie &amp; Macro
+        </a>
+        <a href="bmi-ideal-weight-calculator.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          3. BMI &amp; Ideal Weight
+        </a>
+        <a href="body-fat-percentage-calculator.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          4. Body Fat %
+        </a>
+        <a href="daily-water-intake-calculator.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10 col-span-2 sm:col-span-1">
+          5. Water Intake
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Hero Header Banner -->
+    <div class="navy-hero-gradient text-white rounded-2xl p-5 sm:p-6 mb-6 shadow-md border border-slate-800">
+      <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-emerald text-slate-950">
+        Mifflin-St Jeor &amp; ISSN / EFSA Standards
+      </span>
+      <h1 class="text-xl sm:text-2xl font-extrabold mt-2.5 leading-snug">
+        Daily Calorie (BMR / TDEE) &amp; Dynamic Macro Calculator
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+        Calculate your basal metabolic rate, maintenance calories, and goal-adjusted protein, carbohydrate, and fat targets based on biological sex, age, height, weight, and weekly training frequency.
+      </p>
+    </div>
+
+    <!-- Interactive Calculator Card -->
+    <section class="bg-white rounded-2xl border border-brand-border card-elevated p-6 sm:p-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        <!-- Left Input Controls -->
+        <div class="space-y-4">
+          <div>
+            <span class="text-xs font-bold text-slate-700 block mb-1.5">Biological Sex</span>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="c-cal-male" class="py-2.5 rounded-xl text-xs font-bold bg-brand-navy text-white cursor-pointer">Male</button>
+              <button type="button" id="c-cal-female" class="py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 cursor-pointer">Female</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="text-xs font-bold text-slate-700 block mb-1.5">Nutrition Goal</span>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-cal-goal="cut" class="cal-goal-btn py-2 px-2 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-700 cursor-pointer transition">
+                Fat Loss
+              </button>
+              <button type="button" data-cal-goal="maintain" class="cal-goal-btn py-2 px-2 rounded-xl text-[11px] font-bold bg-brand-emerald text-slate-950 cursor-pointer transition">
+                Maintenance
+              </button>
+              <button type="button" data-cal-goal="bulk" class="cal-goal-btn py-2 px-2 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-700 cursor-pointer transition">
+                Muscle Gain
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+              <span>Age</span><span id="c-cal-age-val" class="text-brand-emeraldDark">25 yrs</span>
+            </div>
+            <input id="c-cal-age" type="range" min="16" max="85" value="25" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+              <span>Height</span><span id="c-cal-height-val" class="text-brand-emeraldDark">175 cm</span>
+            </div>
+            <input id="c-cal-height" type="range" min="140" max="210" value="175" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+              <span>Weight</span><span id="c-cal-weight-val" class="text-brand-emeraldDark">75 kg</span>
+            </div>
+            <input id="c-cal-weight" type="range" min="40" max="160" value="75" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+              <span>Weekly Active Exercise</span><span id="c-cal-sport-val" class="text-brand-emeraldDark">3 days/wk</span>
+            </div>
+            <input id="c-cal-sport" type="range" min="0" max="7" value="3" />
+          </div>
+        </div>
+
+        <!-- Right Output Panel -->
+        <div class="p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+          <div class="border-b border-slate-200 pb-4">
+            <span id="c-cal-goal-label" class="text-[11px] font-extrabold uppercase tracking-wider text-brand-emeraldDark block">
+              Target Daily Calories (Maintenance)
+            </span>
+            <span id="c-cal-target" class="text-3xl sm:text-4xl font-extrabold text-brand-navy mt-1 block">2,530 kcal</span>
+            <span id="c-cal-tdee-sub" class="text-xs font-semibold text-slate-500 mt-1 block">
+              Maintenance (TDEE): 2,530 kcal • BMR: 1,745 kcal
+            </span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="p-3 rounded-xl bg-emerald-50/90 border border-emerald-200">
+              <span id="c-cal-protein-label" class="text-[10px] font-extrabold text-brand-emeraldDark block">PROTEIN (1.4g/kg)</span>
+              <span id="c-cal-protein" class="text-base sm:text-lg font-extrabold text-brand-navy mt-0.5 block">105 g</span>
+              <span id="c-cal-protein-kcal" class="text-[10px] text-slate-500">420 kcal</span>
+            </div>
+            <div class="p-3 rounded-xl bg-white border border-slate-200">
+              <span class="text-[10px] font-bold text-slate-500 block">CARBOHYDRATES</span>
+              <span id="c-cal-carbs" class="text-base sm:text-lg font-extrabold text-slate-800 mt-0.5 block">384 g</span>
+              <span id="c-cal-carbs-kcal" class="text-[10px] text-slate-500">1,536 kcal</span>
+            </div>
+            <div class="p-3 rounded-xl bg-white border border-slate-200">
+              <span class="text-[10px] font-bold text-slate-500 block">HEALTHY FATS</span>
+              <span id="c-cal-fat" class="text-base sm:text-lg font-extrabold text-slate-800 mt-0.5 block">64 g</span>
+              <span id="c-cal-fat-kcal" class="text-[10px] text-slate-500">576 kcal</span>
+            </div>
+          </div>
+
+          <p id="c-cal-advice" class="text-xs text-slate-600 leading-relaxed bg-white p-3.5 rounded-xl border border-slate-200/80">
+            Your protein multiplier dynamically scales according to your weekly exercise frequency and nutrition goal.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLS-Protected Ad Container -->
+    <aside aria-label="Advertisement" class="ad-slot-wrapper">
+      <span class="ad-slot-label">Sponsored Link</span>
+      <div class="ad-slot-inner">
+        <!-- Responsive AdSense unit code goes here after approval -->
+      </div>
+    </aside>
+
+    <!-- Scientific Educational Guide -->
+    <article class="bg-white rounded-2xl border border-brand-border p-6 sm:p-9 card-elevated space-y-6 text-slate-700 leading-relaxed">
+      <header class="border-b border-slate-100 pb-5">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-brand-emeraldDark">
+          Metabolism &amp; Sports Nutrition Guide
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-brand-navy mt-1">
+          How Are Daily Calorie and Macronutrient Needs Calculated? Formulas &amp; Clinical Criteria
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-2">
+          A complete breakdown of Basal Metabolic Rate (BMR), Physical Activity Level (PAL) multipliers, and dynamic protein scaling.
+        </p>
+      </header>
+
+      <section class="space-y-2.5 text-sm">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          1. Why Do Energy Balance and Macronutrient Distribution Matter?
+        </h3>
+        <p>
+          <strong>Energy balance</strong> is the primary physiological driver of body weight change. Consuming fewer calories than your body expends mobilizes stored energy reserves (adipose and lean tissue), whereas a sustained caloric surplus supports tissue synthesis or fat storage. However, identical calorie totals with different macronutrient ratios produce markedly different effects on satiety, hormonal signaling, and lean muscle retention.
+        </p>
+      </section>
+
+      <section class="space-y-3 text-sm">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          2. Formulas and Reference Standards Used
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <h4 class="font-extrabold text-brand-navy mb-1.5">Mifflin-St Jeor Equation (1990)</h4>
+            <p class="text-slate-600 mb-2">
+              Validated in Academy of Nutrition and Dietetics reviews as one of the most reliable equations for estimating resting metabolic rate:
+            </p>
+            <p class="font-mono text-[11px] bg-white p-2.5 rounded-lg border border-slate-200 text-brand-navy">
+              Male: (10 × Weight) + (6.25 × Height) − (5 × Age) + 5<br/>
+              Female: (10 × Weight) + (6.25 × Height) − (5 × Age) − 161
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <h4 class="font-extrabold text-brand-navy mb-1.5">Physical Activity Level (PAL) Multipliers</h4>
+            <p class="text-slate-600">
+              BMR is scaled by your weekly training frequency: <strong>0 days</strong> (1.20 — sedentary), <strong>1–2 days</strong> (1.325), <strong>3–4 days</strong> (1.45), <strong>5–6 days</strong> (1.60), and <strong>7 days</strong> (1.75). Fat loss applies a 450 kcal deficit (respecting safe minimum thresholds), while muscle gain adds +300 kcal.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-2.5 text-sm">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          3. Why Do We Use Dynamic Protein Scaling Instead of a Fixed Multiplier?
+        </h3>
+        <p>
+          Many online calculators assign a static protein ratio to every user, yet sports nutrition and public health guidelines show that protein requirements depend heavily on training volume and energy balance:
+        </p>
+        <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-600">
+          <li><strong>Sedentary Adults (0 days/week):</strong> Calculated at <strong>0.9 g/kg</strong>, aligned with European Food Safety Authority (EFSA) baseline nitrogen balance references (~0.83–0.9 g/kg).</li>
+          <li><strong>Light to Moderate Activity (1–4 days/week):</strong> Scales progressively between <strong>1.2 g/kg and 1.4 g/kg</strong> to support muscle tissue repair and satiety.</li>
+          <li><strong>High-Frequency Training &amp; Caloric Deficits:</strong> Aligned with International Society of Sports Nutrition (ISSN) position stands, protein scales to <strong>1.6 – 1.8 g/kg</strong> to preserve fat-free mass during fat loss or support hypertrophy during muscle gain.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2 text-sm pt-2 border-t border-slate-100">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          4. Scientific Limitations
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-600">
+          The Mifflin-St Jeor equation uses total body weight rather than lean body mass, so energy expenditure may vary by 5–10% in highly muscular athletes or severe obesity. Individuals with thyroid disorders, insulin resistance, or those who are pregnant or nursing should consult a registered dietitian or physician for individualized nutrition planning.
+        </p>
+      </section>
+    </article>
+
+  </main>
+
+  <!-- Bottom Corporate & Legal Footer -->
+  <footer class="max-w-5xl w-full mx-auto px-5 py-7 border-t border-slate-200 mt-10 space-y-4 text-center">
+    <nav aria-label="Footer Tools Menu" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-bold text-brand-navy">
+      <a href="index.html" class="hover:text-brand-emeraldDark transition">Biological Age Test</a>
+      <a href="calorie-macro-calculator.html" class="hover:text-brand-emeraldDark transition">Calorie &amp; Macro</a>
+      <a href="bmi-ideal-weight-calculator.html" class="hover:text-brand-emeraldDark transition">BMI &amp; Ideal Weight</a>
+      <a href="body-fat-percentage-calculator.html" class="hover:text-brand-emeraldDark transition">Body Fat %</a>
+      <a href="daily-water-intake-calculator.html" class="hover:text-brand-emeraldDark transition">Water Intake</a>
+    </nav>
+
+    <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-bold text-slate-600">
+      <a href="about.html" class="hover:text-brand-emeraldDark underline">About &amp; Methodology</a>
+      <span class="text-slate-300">•</span>
+      <a href="privacy-policy.html" class="hover:text-brand-emeraldDark underline">Privacy &amp; Cookie Policy</a>
+      <span class="text-slate-300">•</span>
+      <a href="terms-of-use.html" class="hover:text-brand-emeraldDark underline">Terms of Use &amp; Disclaimer</a>
+      <span class="text-slate-300">•</span>
+      <a href="contact.html" class="hover:text-brand-emeraldDark underline">Contact</a>
+    </div>
+
+    <p class="text-[11px] text-slate-500 max-w-3xl mx-auto leading-relaxed">
+      <strong>Medical Disclaimer:</strong> This calculator uses validated predictive equations for general educational information and does not constitute medical diagnosis or clinical dietary treatment.
+    </p>
+
+    <p class="text-[11px] text-slate-400 font-semibold">
+      © 2026 BİYOYAŞ (biyoyas.com) — All Rights Reserved.
+    </p>
+  </footer>
+
+  <script src="../motor.js"></script>
+</body>
+</html>

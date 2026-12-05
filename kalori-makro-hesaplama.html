@@ -7,6 +7,9 @@
   <meta name="description" content="Mifflin-St Jeor denklemi ile bazal metabolizma hızınızı (BMH), günlük enerji harcamanızı (TDEE) ve egzersiz sıklığınıza göre EFSA/ISSN uyumlu protein, karbonhidrat ve yağ hedeflerinizi hesaplayın." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://biyoyas.com/kalori-makro-hesaplama.html" />
+  <link rel="alternate" hreflang="tr" href="https://biyoyas.com/kalori-makro-hesaplama.html" />
+  <link rel="alternate" hreflang="en" href="https://biyoyas.com/en/calorie-macro-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://biyoyas.com/kalori-makro-hesaplama.html" />
 
   <!-- Open Graph & Sosyal Medya -->
   <meta property="og:type" content="website" />
@@ -118,35 +121,49 @@
           </div>
         </a>
 
-        <nav aria-label="Ana Navigasyon" class="hidden lg:flex items-center bg-brand-navyLight p-1 rounded-xl border border-white/10 gap-1">
-          <a href="index.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
-            Biyolojik Yaş
-          </a>
-          <a href="kalori-makro-hesaplama.html" aria-current="page" class="px-3 py-2 rounded-lg text-xs font-extrabold bg-brand-emerald text-slate-950 shadow-sm">
-            Kalori & Makro
-          </a>
-          <a href="vki-ideal-kilo-hesaplama.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
-            VKİ & İdeal Kilo
-          </a>
-          <a href="vucut-yag-orani-hesaplama.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
-            Vücut Yağ Oranı
-          </a>
-          <a href="gunluk-su-ihtiyaci-hesaplama.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
-            Su İhtiyacı
-          </a>
-        </nav>
+        <!-- Masaüstü Menü ve Dil Seçici -->
+        <div class="hidden lg:flex items-center gap-2.5">
+          <nav aria-label="Ana Navigasyon" class="flex items-center bg-brand-navyLight p-1 rounded-xl border border-white/10 gap-1">
+            <a href="index.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              Biyolojik Yaş
+            </a>
+            <a href="kalori-makro-hesaplama.html" aria-current="page" class="px-3 py-2 rounded-lg text-xs font-extrabold bg-brand-emerald text-slate-950 shadow-sm">
+              Kalori & Makro
+            </a>
+            <a href="vki-ideal-kilo-hesaplama.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              VKİ & İdeal Kilo
+            </a>
+            <a href="vucut-yag-orani-hesaplama.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              Vücut Yağ Oranı
+            </a>
+            <a href="gunluk-su-ihtiyaci-hesaplama.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              Su İhtiyacı
+            </a>
+          </nav>
 
-        <button
-          id="mobile-menu-btn"
-          type="button"
-          aria-label="Menüyü Aç veya Kapat"
-          class="lg:hidden px-3 py-2 rounded-xl bg-brand-navyLight border border-white/15 text-xs font-bold text-slate-200 hover:text-white flex items-center gap-1.5 cursor-pointer"
-        >
-          <span>Araçlar (5)</span>
-          <svg class="w-4 h-4 text-brand-emerald" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
+          <div class="flex items-center bg-brand-navyLight p-1 rounded-xl border border-white/10 text-[11px] font-extrabold" aria-label="Dil Seçici">
+            <span class="px-2 py-1.5 rounded-lg bg-white/15 text-emerald-300">TR</span>
+            <a href="en/calorie-macro-calculator.html" class="px-2 py-1.5 rounded-lg text-slate-400 hover:text-white transition">EN</a>
+          </div>
+        </div>
+
+        <!-- Mobil Dil Seçici ve Menü Butonu -->
+        <div class="flex lg:hidden items-center gap-2">
+          <a href="en/calorie-macro-calculator.html" class="px-2.5 py-2 rounded-xl bg-brand-navyLight border border-white/15 text-[11px] font-extrabold text-emerald-300 hover:text-white">
+            EN
+          </a>
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Menüyü Aç veya Kapat"
+            class="px-3 py-2 rounded-xl bg-brand-navyLight border border-white/15 text-xs font-bold text-slate-200 hover:text-white flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>Araçlar (5)</span>
+            <svg class="w-4 h-4 text-brand-emerald" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
       </div>
 
       <nav id="mobile-menu-panel" aria-label="Mobil Navigasyon" class="hidden lg:hidden mt-3 pt-3 border-t border-white/10 grid grid-cols-2 sm:grid-cols-3 gap-2">

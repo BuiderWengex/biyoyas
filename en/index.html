@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BİYOYAŞ | Biological Age Test &amp; Lifestyle Simulator</title>
+  <meta name="description" content="Discover your simulated biological age, aging pace, and lifestyle projection in 10 questions based on daily habits. 100% client-side and private." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://biyoyas.com/en/" />
+  <link rel="alternate" hreflang="tr" href="https://biyoyas.com/" />
+  <link rel="alternate" hreflang="en" href="https://biyoyas.com/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://biyoyas.com/" />
+
+  <!-- Open Graph & Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BİYOYAŞ" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://biyoyas.com/en/" />
+  <meta property="og:title" content="BİYOYAŞ | Biological Age Test &amp; Lifestyle Simulator" />
+  <meta property="og:description" content="Discover the gap between your chronological age and habit score in 60 seconds. Your health inputs are never stored on any server." />
+  <meta property="og:image" content="https://biyoyas.com/logo.png" />
+
+  <!-- X (Twitter) Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:url" content="https://biyoyas.com/en/" />
+  <meta name="twitter:title" content="BİYOYAŞ | Biological Age Test &amp; Lifestyle Simulator" />
+  <meta name="twitter:description" content="Calculate your simulated biological age and metabolic metrics based on daily lifestyle habits." />
+  <meta name="twitter:image" content="https://biyoyas.com/logo.png" />
+
+  <!-- Favicons & App Icons -->
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/logo.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="/logo.png" />
+
+  <!-- Performance & Font Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../style.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0F172A',
+              navyLight: '#1E293B',
+              emerald: '#10B981',
+              emeraldDark: '#059669',
+              bg: '#F8FAFC',
+              border: '#E2E8F0',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Structured Data: Organization, WebApplication & FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://biyoyas.com/#organization",
+        "name": "BİYOYAŞ",
+        "url": "https://biyoyas.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://biyoyas.com/logo.png",
+          "width": 192,
+          "height": 192
+        }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://biyoyas.com/en/#webapp",
+        "name": "BİYOYAŞ Biological Age & Lifestyle Simulator",
+        "url": "https://biyoyas.com/en/",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "All",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://biyoyas.com/#organization" },
+        "description": "Browser-based lifestyle analysis tool that calculates simulated biological age gap and lifestyle projection using daily habit parameters."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does the BİYOYAŞ test measure clinical or epigenetic biological age?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Clinical biological age testing is performed in a laboratory using DNA methylation clocks (such as Horvath or GrimAge) and blood biomarkers. BİYOYAŞ uses lifestyle variables—smoking, sleep, physical activity, BMI, and stress—to provide a simulation for entertainment and personal awareness."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are the simulation results an exact medical prediction?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. No online model can predict individual genetics, family medical history, or future clinical events. The results are statistical simulations created for entertainment and healthy habit awareness."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my date of birth and health inputs saved on a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Your date of birth, height, weight, and lifestyle responses are never sent to any server; all calculations run locally inside your device's web browser."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased">
+
+  <!-- Top Corporate Header & Multi-Page Navigation -->
+  <header class="bg-brand-navy text-white shadow-lg sticky top-0 z-30 border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex items-center justify-between gap-3">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <img src="../logo.svg" alt="BİYOYAŞ Logo" width="40" height="40" class="w-10 h-10 rounded-xl shadow-sm shrink-0" />
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-base sm:text-lg font-extrabold tracking-tight leading-none text-white group-hover:text-emerald-300 transition">
+                BİYOYAŞ
+              </span>
+              <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30">
+                Local Engine
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1 hidden md:block">
+              Lifestyle Simulator &amp; Evidence-Based Metabolism Tools
+            </p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation & Language Switcher -->
+        <div class="hidden lg:flex items-center gap-2.5">
+          <nav aria-label="Primary Navigation" class="flex items-center bg-brand-navyLight p-1 rounded-xl border border-white/10 gap-1">
+            <a href="index.html" aria-current="page" class="px-3 py-2 rounded-lg text-xs font-extrabold bg-brand-emerald text-slate-950 shadow-sm flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-slate-950 pulse-dot"></span>
+              Biological Age
+            </a>
+            <a href="calorie-macro-calculator.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              Calorie &amp; Macro
+            </a>
+            <a href="bmi-ideal-weight-calculator.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              BMI &amp; Ideal Weight
+            </a>
+            <a href="body-fat-percentage-calculator.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              Body Fat %
+            </a>
+            <a href="daily-water-intake-calculator.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              Water Intake
+            </a>
+          </nav>
+
+          <!-- Language Switcher -->
+          <div class="flex items-center bg-brand-navyLight p-1 rounded-xl border border-white/10 text-[11px] font-extrabold" aria-label="Language Switcher">
+            <a href="../index.html" class="px-2 py-1.5 rounded-lg text-slate-400 hover:text-white transition">TR</a>
+            <span class="px-2 py-1.5 rounded-lg bg-white/15 text-emerald-300">EN</span>
+          </div>
+        </div>
+
+        <!-- Mobile Menu & Language Switcher -->
+        <div class="flex lg:hidden items-center gap-2">
+          <a href="../index.html" class="px-2.5 py-2 rounded-xl bg-brand-navyLight border border-white/15 text-[11px] font-extrabold text-emerald-300 hover:text-white">
+            TR
+          </a>
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle Menu"
+            class="px-3 py-2 rounded-xl bg-brand-navyLight border border-white/15 text-xs font-bold text-slate-200 hover:text-white flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>Tools (5)</span>
+            <svg class="w-4 h-4 text-brand-emerald" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Navigation -->
+      <nav id="mobile-menu-panel" aria-label="Mobile Navigation" class="hidden lg:hidden mt-3 pt-3 border-t border-white/10 grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <a href="index.html" aria-current="page" class="px-3 py-2.5 rounded-xl text-xs font-extrabold bg-brand-emerald text-slate-950 text-center">
+          1. Biological Age
+        </a>
+        <a href="calorie-macro-calculator.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          2. Calorie &amp; Macro
+        </a>
+        <a href="bmi-ideal-weight-calculator.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          3. BMI &amp; Ideal Weight
+        </a>
+        <a href="body-fat-percentage-calculator.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          4. Body Fat %
+        </a>
+        <a href="daily-water-intake-calculator.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10 col-span-2 sm:col-span-1">
+          5. Water Intake
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: STEP-BY-STEP QUIZ WIZARD                          -->
+    <!-- ========================================================= -->
+    <section id="quiz-section">
+
+      <!-- Hero Banner -->
+      <div class="navy-hero-gradient text-white rounded-2xl p-5 sm:p-6 mb-5 shadow-md border border-slate-800 relative overflow-hidden">
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-emerald text-slate-950">
+                Lifestyle Simulation
+              </span>
+              <span class="text-[11px] font-semibold text-slate-300">
+                Your health inputs are never saved on any server
+              </span>
+            </div>
+            <h1 class="text-lg sm:text-2xl font-extrabold mt-2.5 leading-snug">
+              Discover the Gap Between Your Chronological Age &amp; Lifestyle Age
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+              Analyze your simulated biological age gap, relative aging pace, and habit projection in 60 seconds across 10 lifestyle parameters.
+            </p>
+          </div>
+          <div class="flex flex-wrap md:flex-col gap-2 shrink-0 text-[11px] font-bold">
+            <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-emerald-300">✓ 100% Client-Side Processing</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-200">✓ Interactive Habit Simulator</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Entertainment & Awareness Scope Notice -->
+      <div class="mb-5 px-4 py-3 rounded-xl bg-emerald-50/80 border border-emerald-200/80 flex items-start gap-2.5 text-xs text-slate-700 leading-relaxed">
+        <svg class="w-4 h-4 text-brand-emeraldDark shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <p>
+          <strong>Scope Notice:</strong> This assessment is not a laboratory DNA (epigenetic) test; it is an <strong>entertainment and personal awareness simulation</strong> designed to illustrate how daily habits impact long-term wellness. Because it excludes genetics and clinical history, it does not provide a medical diagnosis or exact lifespan prediction.
+        </p>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mb-5">
+        <div class="flex justify-between items-center text-xs font-bold mb-2">
+          <span id="step-indicator" class="text-brand-emeraldDark tracking-wider uppercase">STEP 1 / 10</span>
+          <span id="percent-indicator" class="text-slate-500">Progress: 10%</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden p-0.5">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-brand-navy to-brand-emerald rounded-full transition-all duration-300" style="width: 10%"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="question-card" class="bg-white rounded-2xl border border-brand-border card-elevated p-6 sm:p-9 fade-slide">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span id="question-category" class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-lg bg-slate-100 text-brand-navy border border-slate-200/80">
+            Basic Profile
+          </span>
+          <span class="text-[11px] font-semibold text-slate-400">
+            Local Browser Analysis
+          </span>
+        </div>
+
+        <h2 id="question-title" class="text-xl sm:text-2xl font-extrabold text-brand-navy leading-snug">
+          What is your biological sex?
+        </h2>
+        <p id="question-desc" class="text-sm text-slate-500 mt-2 leading-relaxed">
+          Used to determine basal metabolic rate (Mifflin-St Jeor) and statistical population baseline references.
+        </p>
+
+        <!-- Choice Options Container -->
+        <div id="choice-container" class="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4 hidden"></div>
+
+        <!-- Date of Birth Container -->
+        <div id="date-container" class="mt-7 hidden space-y-4">
+          <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <label for="birth-date-input" class="text-sm font-bold text-slate-800 block">
+                Date of Birth
+              </label>
+              <span class="text-xs text-slate-500">Select or enter Month / Day / Year</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <input
+                id="birth-date-input"
+                type="date"
+                min="1935-01-01"
+                max="2008-12-31"
+                value="2001-05-15"
+                class="text-base sm:text-lg font-extrabold text-brand-navy bg-white border-2 border-slate-300 focus:border-brand-emerald focus:outline-none rounded-xl py-2.5 px-3.5 transition"
+              />
+              <span id="calculated-age-badge" class="px-3 py-2 rounded-xl bg-emerald-100 text-emerald-900 text-xs sm:text-sm font-extrabold whitespace-nowrap">
+                25 Yrs
+              </span>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-900 text-slate-200 text-xs flex items-start gap-2.5 leading-relaxed">
+            <svg class="w-4 h-4 text-brand-emerald shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            <span>
+              <strong>Local Privacy Guarantee:</strong> Your date of birth and lifestyle inputs are never transmitted to BİYOYAŞ servers or stored in any database. Everything resets upon page refresh and runs strictly in your browser.
+            </span>
+          </div>
+        </div>
+
+        <!-- Numeric Input & Range Slider Container -->
+        <div id="numeric-container">
+          <div class="mt-7 p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <label for="manual-input" class="text-sm font-bold text-slate-700">
+              Selected Value <span class="text-xs font-normal text-slate-400 block sm:inline">(Or type directly)</span>
+            </label>
+            <div class="flex items-center gap-2.5 self-end sm:self-auto">
+              <input
+                id="manual-input"
+                type="number"
+                class="w-28 text-center text-xl font-extrabold text-brand-navy bg-white border-2 border-slate-300 focus:border-brand-emerald focus:outline-none rounded-xl py-2 px-3 transition"
+              />
+              <span id="unit-label" class="text-sm font-extrabold text-brand-emeraldDark min-w-[85px]">
+                yrs
+              </span>
+            </div>
+          </div>
+
+          <div class="mt-7">
+            <input id="range-slider" type="range" />
+            <div class="flex justify-between text-xs font-semibold text-slate-400 mt-2.5">
+              <span id="min-label">Min: 18</span>
+              <span id="max-label">Max: 85</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Wizard Navigation Buttons -->
+      <div class="mt-6 flex items-center justify-between gap-4">
+        <button
+          id="prev-btn"
+          type="button"
+          class="px-5 py-3.5 rounded-xl text-sm font-bold text-brand-navy bg-white border border-slate-200 hover:bg-slate-100 transition cursor-pointer hidden"
+        >
+          ← Previous
+        </button>
+        <div class="flex-grow"></div>
+        <button
+          id="next-btn"
+          type="button"
+          class="px-7 py-3.5 rounded-xl text-sm font-bold text-white bg-brand-navy hover:bg-brand-navyLight shadow-md transition cursor-pointer"
+        >
+          Next Question →
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: DETAILED RESULTS & LIVE SIMULATOR                 -->
+    <!-- ========================================================= -->
+    <section id="result-section" class="hidden fade-slide space-y-6">
+
+      <!-- Main Score, Simulated Bio Age & Projected Horizon Card -->
+      <div class="bg-white rounded-2xl border border-brand-border card-elevated overflow-hidden">
+
+        <!-- Navy Hero Top Section -->
+        <div class="navy-hero-gradient text-white p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-5 border-b border-white/10">
+            <span id="res-archetype-tag" class="text-[11px] font-extrabold tracking-wider uppercase px-3 py-1 rounded-full bg-brand-emerald text-slate-950">
+              TOP 10% RHYTHM
+            </span>
+            <span class="text-xs font-semibold text-slate-300">
+              Lifestyle Simulation for Entertainment &amp; Personal Awareness
+            </span>
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7">
+              <h2 id="res-archetype-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                Low-Risk Lifestyle Profile
+              </h2>
+              <p id="res-bio-diff" class="text-sm sm:text-base font-bold text-emerald-400 mt-1.5">
+                Your lifestyle score is 3.0 years younger than your chronological age!
+              </p>
+
+              <!-- Visual Age Comparison Bars -->
+              <div class="mt-5 space-y-3 bg-white/5 p-4 rounded-xl border border-white/10">
+                <div>
+                  <div class="flex justify-between text-xs font-bold mb-1">
+                    <span class="text-slate-300">Chronological (ID) Age</span>
+                    <span id="res-real-age" class="text-white">25 Yrs</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                    <div id="res-age-bar-real" class="h-full bg-slate-300 rounded-full transition-all duration-500" style="width: 50%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-bold mb-1">
+                    <span class="text-emerald-200">Simulated Biological Age</span>
+                    <span id="res-bio-age-inline" class="text-emerald-400 font-extrabold">22.0 Yrs</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                    <div id="res-age-bar-bio" class="h-full bg-brand-emerald rounded-full transition-all duration-500" style="width: 44%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Large Biological Age & Projected Date Box -->
+            <div class="md:col-span-5 bg-white/5 backdrop-blur-sm border border-white/15 rounded-2xl p-5 text-center">
+              <span class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-300 block">
+                SIMULATED BIOLOGICAL AGE
+              </span>
+              <div id="res-bio-age" class="text-5xl sm:text-6xl font-extrabold text-emerald-400 mt-2 tracking-tight">
+                22.0
+              </div>
+              <span class="text-xs font-semibold text-slate-300 mt-1 block">
+                Lifestyle Equivalent Age
+              </span>
+
+              <!-- Projected Horizon Date & Awareness Disclaimer -->
+              <div class="mt-4 pt-3.5 border-t border-white/15 text-center">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-300 block">
+                  Projected Lifespan Date
+                </span>
+                <span id="res-hero-horizon" class="text-base sm:text-lg font-extrabold text-white mt-0.5 block">
+                  May 15, 2084
+                </span>
+                <p class="text-[10px] text-slate-400 mt-1.5 leading-snug">
+                  *Statistical simulation for entertainment and personal awareness only; not a medical prognosis or exact date.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Projected Horizon Detail Strip -->
+        <div class="bg-emerald-50/90 border-b border-emerald-200/80 px-6 sm:px-8 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-brand-navy">
+                Simulated Lifestyle Projection
+              </span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-200/80 text-emerald-950">
+                Entertainment &amp; Awareness Only
+              </span>
+            </div>
+            <p class="text-xs text-slate-600 mt-0.5">
+              Generated purely from your current habit score excluding genetics and medical history.
+            </p>
+          </div>
+          <div class="sm:text-right">
+            <span id="res-horizon-date" class="text-base sm:text-lg font-extrabold text-brand-emeraldDark block">
+              May 15, 2084
+            </span>
+            <span id="res-remaining" class="text-xs font-bold text-slate-600">
+              Simulated lifespan: 82.5 yrs (~57.5 yrs remaining)
+            </span>
+          </div>
+        </div>
+
+        <!-- 4-Column Key Metrics Grid -->
+        <div class="p-6 sm:p-8">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
+              <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Habit Score</p>
+              <p id="res-score" class="text-2xl sm:text-3xl font-extrabold text-brand-emeraldDark mt-1.5">85 / 100</p>
+              <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mt-2">
+                <div id="res-score-bar" class="h-full bg-brand-emerald rounded-full transition-all duration-500" style="width: 85%"></div>
+              </div>
+              <p id="res-score-badge" class="text-[11px] font-bold text-slate-500 mt-1.5">Low-Risk Profile</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
+              <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Simulated Lifespan</p>
+              <p id="res-lifespan" class="text-xl sm:text-2xl font-extrabold text-brand-navy mt-2">82.5 Years</p>
+              <p class="text-[11px] font-semibold text-slate-500 mt-2">Habit-based projection</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
+              <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Relative Aging Pace</p>
+              <p id="res-aging-speed" class="text-2xl sm:text-3xl font-extrabold text-brand-navy mt-1.5">0.88x</p>
+              <p id="res-aging-speed-desc" class="text-xs font-semibold text-brand-emeraldDark mt-2">12% slower than reference</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
+              <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Body Mass Index</p>
+              <p id="res-bmi" class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1.5">24.5</p>
+              <p id="res-bmi-status" class="text-xs font-semibold text-slate-500 mt-2">Normal Range</p>
+            </div>
+          </div>
+
+          <!-- Evaluation Summary & Impact Factors -->
+          <div class="mt-5 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 leading-relaxed" id="res-comment"></div>
+
+          <div class="mt-4">
+            <p class="text-xs font-bold text-slate-500 mb-2">Model Habit Impact Weights:</p>
+            <div id="res-factors" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOCIAL SHARE & DOWNLOADABLE ANALYSIS CARD -->
+      <div class="bg-white rounded-2xl border border-brand-border card-elevated p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-emeraldDark">
+              Share Your Result
+            </span>
+            <h3 class="text-lg font-extrabold text-brand-navy mt-0.5">
+              Download or Share Your Lifestyle Analysis Card
+            </h3>
+          </div>
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+          <!-- Live Story Card Preview -->
+          <div class="md:col-span-6 navy-hero-gradient text-white rounded-2xl p-5 border border-slate-800 shadow-md">
+            <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
+              <span>BİYOYAŞ ANALYSIS CARD</span>
+              <span id="social-card-badge" class="px-2 py-0.5 rounded bg-brand-emerald text-slate-950">ELITE RHYTHM</span>
+            </div>
+            <p id="social-card-headline" class="text-sm font-extrabold text-white mt-3">
+              "My ID says 25, but my simulated lifestyle age on BİYOYAŞ is 22.0!"
+            </p>
+            <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-white/10 text-center">
+              <div>
+                <span class="text-[10px] text-slate-400 block">SIMULATED AGE</span>
+                <span id="social-card-bio" class="text-lg font-extrabold text-emerald-400">22.0</span>
+              </div>
+              <div class="border-x border-white/10">
+                <span class="text-[10px] text-slate-400 block">SCORE</span>
+                <span id="social-card-score" class="text-lg font-extrabold text-white">85/100</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-400 block">PROJECTED DATE</span>
+                <span id="social-card-lifespan" class="text-sm sm:text-base font-extrabold text-emerald-300">May 2084</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Share Buttons -->
+          <div class="md:col-span-6 space-y-2.5">
+            <button
+              id="download-card-btn"
+              type="button"
+              class="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold text-slate-950 bg-brand-emerald hover:bg-brand-emeraldDark hover:text-white shadow-sm transition cursor-pointer flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+              </svg>
+              Download Analysis Card (PNG)
+            </button>
+
+            <button
+              id="whatsapp-share-btn"
+              type="button"
+              class="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-brand-navy hover:bg-brand-navyLight shadow-sm transition cursor-pointer flex items-center justify-center gap-2"
+            >
+              Share via WhatsApp (biyoyas.com/en)
+            </button>
+
+            <button
+              id="share-btn"
+              type="button"
+              class="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-brand-navy bg-slate-100 hover:bg-slate-200 transition cursor-pointer"
+            >
+              Copy Result Text &amp; Link
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLS-Protected Ad Container (AdSense Slot 1) -->
+      <aside aria-label="Advertisement" class="ad-slot-wrapper">
+        <span class="ad-slot-label">Sponsored Link</span>
+        <div id="adsense-slot-result" class="ad-slot-inner">
+          <!-- Responsive AdSense unit code goes here after approval -->
+        </div>
+      </aside>
+
+      <!-- LIVE "WHAT IF I CHANGED MY HABITS?" SIMULATOR -->
+      <div class="bg-white rounded-2xl border border-brand-border card-elevated p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <h3 class="text-lg font-extrabold text-brand-navy">
+              "What If I Changed My Habits?" Live Simulator
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Adjust the sliders below to see how daily lifestyle changes shift your simulated biological age.
+            </p>
+          </div>
+          <div id="sim-diff-badge" class="self-start sm:self-auto px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-slate-100 text-slate-600">
+            Current Baseline: 0.0 Yrs Diff
+          </div>
+        </div>
+
+        <!-- Simulator Comparison Strip -->
+        <div class="mt-5 p-4 rounded-xl navy-hero-gradient text-white grid grid-cols-3 gap-3 items-center shadow-sm">
+          <div>
+            <span class="text-[11px] text-slate-400 block">Projected Date</span>
+            <span id="sim-lifespan" class="text-sm sm:text-lg font-extrabold text-white">May 2084</span>
+          </div>
+          <div class="text-center border-x border-white/15 px-2">
+            <span class="text-[11px] text-slate-400 block">Simulated Age</span>
+            <span id="sim-bio-age" class="text-xl sm:text-2xl font-extrabold text-emerald-400">22.0</span>
+          </div>
+          <div class="text-right">
+            <span class="text-[11px] text-slate-400 block">Habit Score</span>
+            <span id="sim-score" class="text-xl sm:text-2xl font-extrabold text-emerald-300">85 / 100</span>
+          </div>
+        </div>
+
+        <!-- Simulator Sliders -->
+        <div id="simulator-controls" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <button
+            id="sim-reset-btn"
+            type="button"
+            class="text-xs font-bold text-brand-emeraldDark hover:underline cursor-pointer"
+          >
+            ↺ Reset Simulator to My Answers
+          </button>
+
+          <div class="flex gap-3">
+            <button
+              id="edit-answers-btn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl text-xs font-bold text-brand-navy bg-slate-200 hover:bg-slate-300 transition cursor-pointer"
+            >
+              ← Edit Answers
+            </button>
+            <button
+              id="restart-btn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-brand-navy hover:bg-brand-navyLight transition cursor-pointer"
+            >
+              Restart Test
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 4 STANDALONE METABOLIC & BODY COMPOSITION CALCULATORS     -->
+    <!-- ========================================================= -->
+    <section class="mt-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-brand-emeraldDark">
+            Standalone Evidence-Based Calculators
+          </span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-brand-navy mt-0.5">
+            Metabolism &amp; Body Composition Calculators
+          </h2>
+        </div>
+        <span class="text-xs text-slate-500">Each tool includes validated formulas and an educational guide</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <a href="calorie-macro-calculator.html" class="bg-white rounded-2xl border border-brand-border hover:border-brand-emerald p-5 card-elevated transition group">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-emerald-50 text-brand-emeraldDark">
+              Mifflin-St Jeor &amp; ISSN
+            </span>
+            <span class="text-xs font-bold text-slate-400 group-hover:text-brand-navy transition">Open Tool →</span>
+          </div>
+          <h3 class="text-base font-extrabold text-brand-navy mt-3 group-hover:text-brand-emeraldDark transition">
+            Calorie &amp; Dynamic Macro Calculator
+          </h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+            Calculate your Basal Metabolic Rate (BMR), Total Daily Energy Expenditure (TDEE), and EFSA/ISSN-calibrated protein, carb, and fat targets.
+          </p>
+        </a>
+
+        <a href="bmi-ideal-weight-calculator.html" class="bg-white rounded-2xl border border-brand-border hover:border-brand-emerald p-5 card-elevated transition group">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-100 text-brand-navy">
+              WHO Standard
+            </span>
+            <span class="text-xs font-bold text-slate-400 group-hover:text-brand-navy transition">Open Tool →</span>
+          </div>
+          <h3 class="text-base font-extrabold text-brand-navy mt-3 group-hover:text-brand-emeraldDark transition">
+            BMI &amp; Ideal Weight Calculator
+          </h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+            Determine your Body Mass Index category and healthy weight range based on World Health Organization (WHO) adult reference cutoffs.
+          </p>
+        </a>
+
+        <a href="body-fat-percentage-calculator.html" class="bg-white rounded-2xl border border-brand-border hover:border-brand-emerald p-5 card-elevated transition group">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-100 text-brand-navy">
+              Hodgdon &amp; Beckett
+            </span>
+            <span class="text-xs font-bold text-slate-400 group-hover:text-brand-navy transition">Open Tool →</span>
+          </div>
+          <h3 class="text-base font-extrabold text-brand-navy mt-3 group-hover:text-brand-emeraldDark transition">
+            Body Fat Percentage Calculator (US Navy)
+          </h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+            Go beyond scale weight by estimating anthropometric body fat percentage using neck, waist, and hip circumference measurements.
+          </p>
+        </a>
+
+        <a href="daily-water-intake-calculator.html" class="bg-white rounded-2xl border border-brand-border hover:border-brand-emerald p-5 card-elevated transition group">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-emerald-50 text-brand-emeraldDark">
+              EFSA / IOM Hydration
+            </span>
+            <span class="text-xs font-bold text-slate-400 group-hover:text-brand-navy transition">Open Tool →</span>
+          </div>
+          <h3 class="text-base font-extrabold text-brand-navy mt-3 group-hover:text-brand-emeraldDark transition">
+            Daily Water Intake Calculator
+          </h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+            Estimate your daily fluid requirements in liters and standard glasses based on body mass and active daily exercise duration.
+          </p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SCIENTIFIC METHODOLOGY, SOURCES & LIMITATIONS ARTICLE     -->
+    <!-- ========================================================= -->
+    <article class="mt-10 bg-white rounded-2xl border border-brand-border p-6 sm:p-9 card-elevated space-y-6 text-slate-700 leading-relaxed">
+      <header class="border-b border-slate-100 pb-5">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-brand-emeraldDark">
+          Methodology &amp; Transparency Guide
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-brand-navy mt-1">
+          What Is Biological Age? How BİYOYAŞ Simulates Lifestyle Impact &amp; Its Limitations
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-2">
+          Epidemiological foundations of the gap between chronological age and lifestyle-adjusted age, reference baselines, and model assumptions.
+        </p>
+      </header>
+
+      <section class="space-y-2.5 text-sm">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          1. Why Does the Difference Between Chronological and Biological Age Matter?
+        </h3>
+        <p>
+          <strong>Chronological age</strong> measures the calendar years since your birth and advances at the exact same pace for everyone. However, two individuals of the same chronological age can exhibit markedly different cardiovascular fitness, insulin sensitivity, lean-to-fat mass ratios, and cellular recovery rates. In biomedical literature, this physiological wear-and-tear profile is referred to as <strong>biological age</strong>.
+        </p>
+        <p>
+          World Health Organization (WHO) and large longitudinal cohort studies demonstrate that a substantial share of chronic disease burden is linked to modifiable daily behaviors—including tobacco use, sleep duration, physical inactivity, diet quality, and chronic psychological stress. BİYOYAŞ translates the statistical weights of these habits into an accessible score and lifestyle-equivalent age for personal awareness and entertainment.
+        </p>
+      </section>
+
+      <section class="space-y-3 text-sm">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          2. Calculation Engine: Equations, Reference Baselines &amp; Assumptions
+        </h3>
+        <p>
+          Rather than arbitrary scoring, the BİYOYAŞ algorithm applies a linear-coefficient model anchored to international public health life expectancy baselines:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <h4 class="font-extrabold text-brand-navy mb-1">Baseline Life Expectancy Reference (WHO / CDC)</h4>
+            <p class="text-slate-600">
+              Sex-specific population life expectancy baselines aligned with World Health Organization (WHO) and CDC upper-middle/high-income reference benchmarks (<strong>81.2 years</strong> for females, <strong>76.5 years</strong> for males) serve as the model's starting point.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <h4 class="font-extrabold text-brand-navy mb-1">Lifestyle Risk Coefficients</h4>
+            <p class="text-slate-600">
+              Cigarette consumption (dose-response reduction per daily cigarette), WHO BMI classification (18.5–24.9 optimal band), weekly aerobic/resistance exercise, 7–8.5 hour sleep window, alcohol intake, and perceived stress are applied as positive or negative year adjustments.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <h4 class="font-extrabold text-brand-navy mb-1">Equivalent Lifestyle Age Conversion</h4>
+            <p class="text-slate-600">
+              The net year difference (Δ) generated by your habits relative to the baseline is subtracted from your chronological age (Simulated Age = Chronological Age − Δ), yielding your lifestyle-equivalent age and relative aging pace (Simulated Age ÷ Chronological Age).
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <h4 class="font-extrabold text-brand-navy mb-1">Standalone Metabolism Calculators</h4>
+            <p class="text-slate-600">
+              Our companion calculators compute energy expenditure using the <strong>Mifflin-St Jeor</strong> equation and dynamically scale protein targets between <strong>EFSA (0.9 g/kg)</strong> and <strong>ISSN (1.4–1.8 g/kg)</strong> guidelines based on training frequency.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-2.5 text-sm">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          3. Scope and Limitations of the Simulation
+        </h3>
+        <p>
+          We believe in full transparency regarding what an online lifestyle questionnaire can and cannot measure:
+        </p>
+        <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-600">
+          <li><strong>Not an Epigenetic Clock:</strong> Clinical biological age assays (Horvath Clock, PhenoAge, GrimAge) analyze DNA methylation patterns or telomere length from blood samples. BİYOYAŞ is a behavioral simulation, not a laboratory test.</li>
+          <li><strong>Excludes Genetics &amp; Clinical History:</strong> Family history of early cardiovascular disease, inherited predispositions, existing chronic conditions, blood lipid/glucose panels, and environmental exposures are outside the scope of this 10-question model.</li>
+          <li><strong>For Entertainment &amp; Personal Awareness Only:</strong> The projected date and simulated age displayed on screen are not medical prognoses or exact lifespan predictions; they are educational awareness tools illustrating how daily routines compound over time.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2.5 text-sm pt-2 border-t border-slate-100">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          4. Data Privacy &amp; Cookie Transparency
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-600">
+          Your date of birth, height, weight, and lifestyle responses are never sent to BİYOYAŞ servers; all calculations execute locally in your browser's JavaScript engine. To keep our tools free, we use <strong>Google AdSense</strong> and <strong>Cloudflare</strong> security infrastructure, which may process standard technical access logs and advertising cookies. Review our <a href="privacy-policy.html" class="font-bold text-brand-emeraldDark underline">Privacy Policy</a> for complete details.
+        </p>
+      </section>
+    </article>
+
+  </main>
+
+  <!-- Bottom Corporate & Legal Footer -->
+  <footer class="max-w-5xl w-full mx-auto px-5 py-7 border-t border-slate-200 mt-10 space-y-4 text-center">
+    <nav aria-label="Footer Tools Menu" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-bold text-brand-navy">
+      <a href="index.html" class="hover:text-brand-emeraldDark transition">Biological Age Test</a>
+      <a href="calorie-macro-calculator.html" class="hover:text-brand-emeraldDark transition">Calorie &amp; Macro</a>
+      <a href="bmi-ideal-weight-calculator.html" class="hover:text-brand-emeraldDark transition">BMI &amp; Ideal Weight</a>
+      <a href="body-fat-percentage-calculator.html" class="hover:text-brand-emeraldDark transition">Body Fat %</a>
+      <a href="daily-water-intake-calculator.html" class="hover:text-brand-emeraldDark transition">Water Intake</a>
+    </nav>
+
+    <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-bold text-slate-600">
+      <a href="about.html" class="hover:text-brand-emeraldDark underline">About &amp; Methodology</a>
+      <span class="text-slate-300">•</span>
+      <a href="privacy-policy.html" class="hover:text-brand-emeraldDark underline">Privacy &amp; Cookie Policy</a>
+      <span class="text-slate-300">•</span>
+      <a href="terms-of-use.html" class="hover:text-brand-emeraldDark underline">Terms of Use &amp; Disclaimer</a>
+      <span class="text-slate-300">•</span>
+      <a href="contact.html" class="hover:text-brand-emeraldDark underline">Contact</a>
+      <span class="text-slate-300">•</span>
+      <button id="open-legal-modal" type="button" class="hover:text-brand-emeraldDark underline cursor-pointer">
+        Quick Legal Summary
+      </button>
+    </div>
+
+    <p class="text-[11px] text-slate-500 max-w-3xl mx-auto leading-relaxed">
+      <strong>Medical Disclaimer:</strong> All simulations and calculators on BİYOYAŞ are provided strictly for entertainment, general educational information, and personal awareness. They do not constitute medical diagnosis, treatment, or exact lifespan prediction. Always consult a qualified healthcare professional before making health decisions.
+    </p>
+
+    <p class="text-[11px] text-slate-400 font-semibold">
+      © 2026 BİYOYAŞ (biyoyas.com) — All Rights Reserved.
+    </p>
+  </footer>
+
+  <!-- Quick Legal Notice & Privacy Summary Modal -->
+  <div id="legal-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base font-extrabold text-brand-navy">Disclaimer &amp; Privacy Summary</h3>
+        <button id="close-legal-modal" type="button" class="text-slate-400 hover:text-slate-700 font-extrabold text-lg cursor-pointer">✕</button>
+      </div>
+      <div class="text-xs text-slate-600 space-y-2.5 leading-relaxed max-h-80 overflow-y-auto pr-1">
+        <p><strong>1. Entertainment &amp; Awareness Simulation:</strong> Biological age and lifestyle projections on BİYOYAŞ are based on general population coefficients for entertainment and awareness; they are not clinical epigenetic tests or exact lifespan predictions.</p>
+        <p><strong>2. Not Medical Advice:</strong> Our calorie, macro, BMI, body fat, and water intake calculators apply standard scientific equations and do not replace professional medical or dietetic consultation.</p>
+        <p><strong>3. Health Inputs &amp; Cookies:</strong> Personal health and birth date inputs are processed strictly in your browser and never stored on our servers. Standard technical logs and advertising cookies may be used by Cloudflare and Google AdSense. See our <a href="privacy-policy.html" class="text-brand-emeraldDark font-bold underline">Privacy Policy</a> and <a href="terms-of-use.html" class="text-brand-emeraldDark font-bold underline">Terms of Use</a> for full details.</p>
+      </div>
+      <button id="accept-legal-modal" type="button" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-brand-navy text-white hover:bg-brand-navyLight cursor-pointer">
+        I Understand
+      </button>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-brand-navy text-white text-xs font-bold px-4 py-3 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50 border border-brand-emerald/40">
+    Result copied to clipboard!
+  </div>
+
+  <!-- Modular JS Files -->
+  <script src="../sorular-en.js"></script>
+  <script src="../motor.js"></script>
+</body>
+</html>

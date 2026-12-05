@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Body Fat Percentage Calculator (US Navy Tape Method) | BİYOYAŞ</title>
+  <meta name="description" content="Estimate your body fat percentage using the Hodgdon &amp; Beckett US Navy circumference formula with height, neck, waist, and hip measurements." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://biyoyas.com/en/body-fat-percentage-calculator.html" />
+  <link rel="alternate" hreflang="tr" href="https://biyoyas.com/vucut-yag-orani-hesaplama.html" />
+  <link rel="alternate" hreflang="en" href="https://biyoyas.com/en/body-fat-percentage-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://biyoyas.com/vucut-yag-orani-hesaplama.html" />
+
+  <!-- Open Graph & Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BİYOYAŞ" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://biyoyas.com/en/body-fat-percentage-calculator.html" />
+  <meta property="og:title" content="Body Fat Percentage Calculator (US Navy Method) | BİYOYAŞ" />
+  <meta property="og:description" content="Calculate your anthropometric body fat percentage locally in your browser using neck, waist, and hip measurements." />
+  <meta property="og:image" content="https://biyoyas.com/logo.png" />
+
+  <!-- X (Twitter) Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:url" content="https://biyoyas.com/en/body-fat-percentage-calculator.html" />
+  <meta name="twitter:title" content="Body Fat Percentage Calculator (US Navy Method) | BİYOYAŞ" />
+  <meta name="twitter:description" content="Estimate your body fat percentage using the Hodgdon &amp; Beckett US Navy circumference formula." />
+  <meta name="twitter:image" content="https://biyoyas.com/logo.png" />
+
+  <!-- Favicons & App Icons -->
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/logo.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="/logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../style.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0F172A',
+              navyLight: '#1E293B',
+              emerald: '#10B981',
+              emeraldDark: '#059669',
+              bg: '#F8FAFC',
+              border: '#E2E8F0',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "BİYOYAŞ US Navy Body Fat Percentage Calculator",
+        "url": "https://biyoyas.com/en/body-fat-percentage-calculator.html",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "All",
+        "inLanguage": "en",
+        "description": "Anthropometric body fat percentage estimator using the Hodgdon & Beckett US Navy circumference equation."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How accurate is the US Navy body fat formula?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Developed by Hodgdon and Beckett at the Naval Health Research Center, the US Navy circumference method typically correlates within 3–4 percentage points of hydrostatic weighing and DEXA scans when tape measurements are taken consistently."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where should I measure my waist for the US Navy formula?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Men should measure horizontally at the level of the navel (belly button) after a normal exhalation without sucking in the stomach. Women should measure at the narrowest point of the natural waist, along with the widest circumference of the hips."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased">
+
+  <!-- Top Corporate Header & Navigation -->
+  <header class="bg-brand-navy text-white shadow-lg sticky top-0 z-30 border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex items-center justify-between gap-3">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <img src="../logo.svg" alt="BİYOYAŞ Logo" width="40" height="40" class="w-10 h-10 rounded-xl shadow-sm shrink-0" />
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-base sm:text-lg font-extrabold tracking-tight leading-none text-white group-hover:text-emerald-300 transition">
+                BİYOYAŞ
+              </span>
+              <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30">
+                Local Engine
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1 hidden md:block">
+              Lifestyle Simulator &amp; Evidence-Based Metabolism Tools
+            </p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation & Language Switcher -->
+        <div class="hidden lg:flex items-center gap-2.5">
+          <nav aria-label="Primary Navigation" class="flex items-center bg-brand-navyLight p-1 rounded-xl border border-white/10 gap-1">
+            <a href="index.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              Biological Age
+            </a>
+            <a href="calorie-macro-calculator.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              Calorie &amp; Macro
+            </a>
+            <a href="bmi-ideal-weight-calculator.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              BMI &amp; Ideal Weight
+            </a>
+            <a href="body-fat-percentage-calculator.html" aria-current="page" class="px-3 py-2 rounded-lg text-xs font-extrabold bg-brand-emerald text-slate-950 shadow-sm">
+              Body Fat %
+            </a>
+            <a href="daily-water-intake-calculator.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              Water Intake
+            </a>
+          </nav>
+
+          <div class="flex items-center bg-brand-navyLight p-1 rounded-xl border border-white/10 text-[11px] font-extrabold" aria-label="Language Switcher">
+            <a href="../vucut-yag-orani-hesaplama.html" class="px-2 py-1.5 rounded-lg text-slate-400 hover:text-white transition">TR</a>
+            <span class="px-2 py-1.5 rounded-lg bg-white/15 text-emerald-300">EN</span>
+          </div>
+        </div>
+
+        <!-- Mobile Menu & Language Switcher -->
+        <div class="flex lg:hidden items-center gap-2">
+          <a href="../vucut-yag-orani-hesaplama.html" class="px-2.5 py-2 rounded-xl bg-brand-navyLight border border-white/15 text-[11px] font-extrabold text-emerald-300 hover:text-white">
+            TR
+          </a>
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle Menu"
+            class="px-3 py-2 rounded-xl bg-brand-navyLight border border-white/15 text-xs font-bold text-slate-200 hover:text-white flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>Tools (5)</span>
+            <svg class="w-4 h-4 text-brand-emerald" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-menu-panel" aria-label="Mobile Navigation" class="hidden lg:hidden mt-3 pt-3 border-t border-white/10 grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <a href="index.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          1. Biological Age
+        </a>
+        <a href="calorie-macro-calculator.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          2. Calorie &amp; Macro
+        </a>
+        <a href="bmi-ideal-weight-calculator.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          3. BMI &amp; Ideal Weight
+        </a>
+        <a href="body-fat-percentage-calculator.html" aria-current="page" class="px-3 py-2.5 rounded-xl text-xs font-extrabold bg-brand-emerald text-slate-950 text-center">
+          4. Body Fat %
+        </a>
+        <a href="daily-water-intake-calculator.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10 col-span-2 sm:col-span-1">
+          5. Water Intake
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Hero Banner -->
+    <div class="navy-hero-gradient text-white rounded-2xl p-5 sm:p-6 mb-6 shadow-md border border-slate-800">
+      <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-emerald text-slate-950">
+        Hodgdon &amp; Beckett US Navy Equation
+      </span>
+      <h1 class="text-xl sm:text-2xl font-extrabold mt-2.5 leading-snug">
+        Body Fat Percentage Calculator (US Navy Circumference Method)
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+        Estimate your body fat percentage without calipers or lab scans using height, neck, waist, and (for females) hip circumference measurements.
+      </p>
+    </div>
+
+    <!-- Interactive Calculator Card -->
+    <section class="bg-white rounded-2xl border border-brand-border card-elevated p-6 sm:p-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <div class="space-y-4">
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="c-bf-male" class="py-2.5 rounded-xl text-xs font-bold bg-brand-navy text-white cursor-pointer">Male</button>
+            <button type="button" id="c-bf-female" class="py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 cursor-pointer">Female</button>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+              <span>Height</span><span id="c-bf-height-val" class="text-brand-emeraldDark">175 cm</span>
+            </div>
+            <input id="c-bf-height" type="range" min="140" max="210" value="175" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+              <span>Neck Circumference</span><span id="c-bf-neck-val" class="text-brand-emeraldDark">38 cm</span>
+            </div>
+            <input id="c-bf-neck" type="range" min="25" max="55" value="38" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+              <span>Waist Circumference</span><span id="c-bf-waist-val" class="text-brand-emeraldDark">82 cm</span>
+            </div>
+            <input id="c-bf-waist" type="range" min="50" max="160" value="82" />
+          </div>
+          <div id="c-bf-hip-wrapper" class="hidden">
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+              <span>Hip Circumference</span><span id="c-bf-hip-val" class="text-brand-emeraldDark">96 cm</span>
+            </div>
+            <input id="c-bf-hip" type="range" min="60" max="170" value="96" />
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center space-y-2.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500 block">Estimated Body Fat</span>
+          <div id="c-bf-result" class="text-5xl font-extrabold text-brand-navy">15.2%</div>
+          <span id="c-bf-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+            Athletic / Fit Range
+          </span>
+          <p class="text-xs text-slate-500 pt-2 border-t border-slate-200/80">
+            Computed using the Naval Health Research Center (Hodgdon &amp; Beckett) logarithmic equation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLS-Protected Ad Container -->
+    <aside aria-label="Advertisement" class="ad-slot-wrapper">
+      <span class="ad-slot-label">Sponsored Link</span>
+      <div class="ad-slot-inner">
+        <!-- Responsive AdSense unit code goes here after approval -->
+      </div>
+    </aside>
+
+    <!-- Scientific Educational Guide -->
+    <article class="bg-white rounded-2xl border border-brand-border p-6 sm:p-9 card-elevated space-y-6 text-slate-700 leading-relaxed">
+      <header class="border-b border-slate-100 pb-5">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-brand-emeraldDark">
+          Body Composition &amp; Anthropometry Guide
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-brand-navy mt-1">
+          How Does the US Navy Body Fat Method Work? Measurement Protocol &amp; Healthy Ranges
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-2">
+          Why circumference-based body fat estimation provides sharper insight than scale weight alone.
+        </p>
+      </header>
+
+      <section class="space-y-2.5 text-sm">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          1. Why Measure Body Fat Percentage Instead of Just Weight?
+        </h3>
+        <p>
+          Two individuals of identical height and weight can have completely different metabolic health profiles depending on their ratio of <strong>fat-free mass</strong> (muscle, bone, organs, water) to <strong>adipose tissue</strong>. Central abdominal fat—captured directly by waist circumference—correlates far more strongly with cardiometabolic health than total scale weight.
+        </p>
+      </section>
+
+      <section class="space-y-3 text-sm">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          2. How to Take Accurate Tape Measurements
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <h4 class="font-extrabold text-brand-navy mb-1">1. Neck Circumference</h4>
+            <p class="text-slate-600">
+              Measure just below the larynx (Adam's apple) with the tape sloping slightly downward toward the front. Keep shoulders relaxed and do not flare neck muscles.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <h4 class="font-extrabold text-brand-navy mb-1">2. Waist Circumference</h4>
+            <p class="text-slate-600">
+              <strong>Men:</strong> Measure horizontally across the navel (belly button). <strong>Women:</strong> Measure horizontally at the narrowest natural waist indentation after a relaxed exhale.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <h4 class="font-extrabold text-brand-navy mb-1">3. Hip Circumference (Women)</h4>
+            <p class="text-slate-600">
+              Stand with feet together and wrap the tape horizontally around the widest protrusion of the glutes/hips, keeping the tape snug without compressing skin.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-2.5 text-sm pt-2 border-t border-slate-100">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          3. Reference Body Fat Categories &amp; Method Limitations
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-600">
+          In sports physiology standards (such as ACE guidelines), healthy fitness ranges generally span <strong>6–17% for men</strong> and <strong>14–24% for women</strong>, while average acceptable population ranges extend up to 24% (men) and 31% (women). Because the US Navy equation relies on external circumferences, subcutaneous water retention, post-meal bloating, or extreme upper-body muscularity can shift readings by ±3%. For clinical precision, DEXA (Dual-Energy X-ray Absorptiometry) remains the reference standard.
+        </p>
+      </section>
+    </article>
+
+  </main>
+
+  <!-- Bottom Corporate & Legal Footer -->
+  <footer class="max-w-5xl w-full mx-auto px-5 py-7 border-t border-slate-200 mt-10 space-y-4 text-center">
+    <nav aria-label="Footer Tools Menu" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-bold text-brand-navy">
+      <a href="index.html" class="hover:text-brand-emeraldDark transition">Biological Age Test</a>
+      <a href="calorie-macro-calculator.html" class="hover:text-brand-emeraldDark transition">Calorie &amp; Macro</a>
+      <a href="bmi-ideal-weight-calculator.html" class="hover:text-brand-emeraldDark transition">BMI &amp; Ideal Weight</a>
+      <a href="body-fat-percentage-calculator.html" class="hover:text-brand-emeraldDark transition">Body Fat %</a>
+      <a href="daily-water-intake-calculator.html" class="hover:text-brand-emeraldDark transition">Water Intake</a>
+    </nav>
+
+    <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-bold text-slate-600">
+      <a href="about.html" class="hover:text-brand-emeraldDark underline">About &amp; Methodology</a>
+      <span class="text-slate-300">•</span>
+      <a href="privacy-policy.html" class="hover:text-brand-emeraldDark underline">Privacy &amp; Cookie Policy</a>
+      <span class="text-slate-300">•</span>
+      <a href="terms-of-use.html" class="hover:text-brand-emeraldDark underline">Terms of Use &amp; Disclaimer</a>
+      <span class="text-slate-300">•</span>
+      <a href="contact.html" class="hover:text-brand-emeraldDark underline">Contact</a>
+    </div>
+
+    <p class="text-[11px] text-slate-500 max-w-3xl mx-auto leading-relaxed">
+      <strong>Medical Disclaimer:</strong> Anthropometric body fat estimates are for educational fitness tracking only and do not constitute clinical body composition diagnostics.
+    </p>
+
+    <p class="text-[11px] text-slate-400 font-semibold">
+      © 2026 BİYOYAŞ (biyoyas.com) — All Rights Reserved.
+    </p>
+  </footer>
+
+  <script src="../motor.js"></script>
+</body>
+</html>

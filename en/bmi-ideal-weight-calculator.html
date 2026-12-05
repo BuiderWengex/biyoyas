@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMI &amp; Ideal Weight Calculator (WHO Standard) | BİYOYAŞ</title>
+  <meta name="description" content="Calculate your Body Mass Index (BMI) and healthy weight range in kilograms based on World Health Organization (WHO) adult reference standards." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://biyoyas.com/en/bmi-ideal-weight-calculator.html" />
+  <link rel="alternate" hreflang="tr" href="https://biyoyas.com/vki-ideal-kilo-hesaplama.html" />
+  <link rel="alternate" hreflang="en" href="https://biyoyas.com/en/bmi-ideal-weight-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://biyoyas.com/vki-ideal-kilo-hesaplama.html" />
+
+  <!-- Open Graph & Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BİYOYAŞ" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://biyoyas.com/en/bmi-ideal-weight-calculator.html" />
+  <meta property="og:title" content="BMI &amp; Ideal Weight Calculator (WHO Standard) | BİYOYAŞ" />
+  <meta property="og:description" content="Instantly check your Body Mass Index category and WHO healthy weight range locally in your browser." />
+  <meta property="og:image" content="https://biyoyas.com/logo.png" />
+
+  <!-- X (Twitter) Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:url" content="https://biyoyas.com/en/bmi-ideal-weight-calculator.html" />
+  <meta name="twitter:title" content="BMI &amp; Ideal Weight Calculator (WHO Standard) | BİYOYAŞ" />
+  <meta name="twitter:description" content="Calculate your Body Mass Index (BMI) and healthy weight range based on WHO standards." />
+  <meta name="twitter:image" content="https://biyoyas.com/logo.png" />
+
+  <!-- Favicons & App Icons -->
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/logo.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="/logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../style.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0F172A',
+              navyLight: '#1E293B',
+              emerald: '#10B981',
+              emeraldDark: '#059669',
+              bg: '#F8FAFC',
+              border: '#E2E8F0',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "BİYOYAŞ BMI & Ideal Weight Calculator",
+        "url": "https://biyoyas.com/en/bmi-ideal-weight-calculator.html",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "All",
+        "inLanguage": "en",
+        "description": "Body Mass Index (BMI) and healthy weight range calculator based on World Health Organization (WHO) standards."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a healthy Body Mass Index (BMI) range according to WHO?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "According to the World Health Organization (WHO), a BMI between 18.5 and 24.9 kg/m² is classified as the normal, healthy weight range for adults."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does BMI distinguish between muscle mass and body fat?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. BMI only evaluates total body mass relative to height squared. Muscular athletes may register a BMI above 25 despite low body fat, which is why combining BMI with a body fat percentage calculator provides clearer insight."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased">
+
+  <!-- Top Corporate Header & Navigation -->
+  <header class="bg-brand-navy text-white shadow-lg sticky top-0 z-30 border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex items-center justify-between gap-3">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <img src="../logo.svg" alt="BİYOYAŞ Logo" width="40" height="40" class="w-10 h-10 rounded-xl shadow-sm shrink-0" />
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-base sm:text-lg font-extrabold tracking-tight leading-none text-white group-hover:text-emerald-300 transition">
+                BİYOYAŞ
+              </span>
+              <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30">
+                Local Engine
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1 hidden md:block">
+              Lifestyle Simulator &amp; Evidence-Based Metabolism Tools
+            </p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation & Language Switcher -->
+        <div class="hidden lg:flex items-center gap-2.5">
+          <nav aria-label="Primary Navigation" class="flex items-center bg-brand-navyLight p-1 rounded-xl border border-white/10 gap-1">
+            <a href="index.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              Biological Age
+            </a>
+            <a href="calorie-macro-calculator.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              Calorie &amp; Macro
+            </a>
+            <a href="bmi-ideal-weight-calculator.html" aria-current="page" class="px-3 py-2 rounded-lg text-xs font-extrabold bg-brand-emerald text-slate-950 shadow-sm">
+              BMI &amp; Ideal Weight
+            </a>
+            <a href="body-fat-percentage-calculator.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              Body Fat %
+            </a>
+            <a href="daily-water-intake-calculator.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              Water Intake
+            </a>
+          </nav>
+
+          <div class="flex items-center bg-brand-navyLight p-1 rounded-xl border border-white/10 text-[11px] font-extrabold" aria-label="Language Switcher">
+            <a href="../vki-ideal-kilo-hesaplama.html" class="px-2 py-1.5 rounded-lg text-slate-400 hover:text-white transition">TR</a>
+            <span class="px-2 py-1.5 rounded-lg bg-white/15 text-emerald-300">EN</span>
+          </div>
+        </div>
+
+        <!-- Mobile Menu & Language Switcher -->
+        <div class="flex lg:hidden items-center gap-2">
+          <a href="../vki-ideal-kilo-hesaplama.html" class="px-2.5 py-2 rounded-xl bg-brand-navyLight border border-white/15 text-[11px] font-extrabold text-emerald-300 hover:text-white">
+            TR
+          </a>
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle Menu"
+            class="px-3 py-2 rounded-xl bg-brand-navyLight border border-white/15 text-xs font-bold text-slate-200 hover:text-white flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>Tools (5)</span>
+            <svg class="w-4 h-4 text-brand-emerald" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-menu-panel" aria-label="Mobile Navigation" class="hidden lg:hidden mt-3 pt-3 border-t border-white/10 grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <a href="index.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          1. Biological Age
+        </a>
+        <a href="calorie-macro-calculator.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          2. Calorie &amp; Macro
+        </a>
+        <a href="bmi-ideal-weight-calculator.html" aria-current="page" class="px-3 py-2.5 rounded-xl text-xs font-extrabold bg-brand-emerald text-slate-950 text-center">
+          3. BMI &amp; Ideal Weight
+        </a>
+        <a href="body-fat-percentage-calculator.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          4. Body Fat %
+        </a>
+        <a href="daily-water-intake-calculator.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10 col-span-2 sm:col-span-1">
+          5. Water Intake
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Hero Banner -->
+    <div class="navy-hero-gradient text-white rounded-2xl p-5 sm:p-6 mb-6 shadow-md border border-slate-800">
+      <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-emerald text-slate-950">
+        World Health Organization (WHO) Standard
+      </span>
+      <h1 class="text-xl sm:text-2xl font-extrabold mt-2.5 leading-snug">
+        Body Mass Index (BMI) &amp; Healthy Weight Range Calculator
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+        Enter your height and weight to view your adult BMI classification and the exact kilogram range corresponding to WHO's healthy 18.5 – 24.9 kg/m² band.
+      </p>
+    </div>
+
+    <!-- Interactive Calculator Card -->
+    <section class="bg-white rounded-2xl border border-brand-border card-elevated p-6 sm:p-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <div class="space-y-5">
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+              <span>Height</span><span id="c-bmi-height-val" class="text-brand-emeraldDark">175 cm</span>
+            </div>
+            <input id="c-bmi-height" type="range" min="140" max="210" value="175" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+              <span>Current Weight</span><span id="c-bmi-weight-val" class="text-brand-emeraldDark">75 kg</span>
+            </div>
+            <input id="c-bmi-weight" type="range" min="40" max="160" value="75" />
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center space-y-2.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500 block">Your BMI Score</span>
+          <div id="c-bmi-result" class="text-5xl font-extrabold text-brand-navy">24.5</div>
+          <span id="c-bmi-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+            Normal Range
+          </span>
+          <p id="c-bmi-ideal-text" class="text-xs text-slate-600 pt-2 border-t border-slate-200/80">
+            WHO Healthy Weight Range: <strong>56.7 kg – 76.3 kg</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLS-Protected Ad Container -->
+    <aside aria-label="Advertisement" class="ad-slot-wrapper">
+      <span class="ad-slot-label">Sponsored Link</span>
+      <div class="ad-slot-inner">
+        <!-- Responsive AdSense unit code goes here after approval -->
+      </div>
+    </aside>
+
+    <!-- Scientific Educational Guide -->
+    <article class="bg-white rounded-2xl border border-brand-border p-6 sm:p-9 card-elevated space-y-6 text-slate-700 leading-relaxed">
+      <header class="border-b border-slate-100 pb-5">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-brand-emeraldDark">
+          Anthropometry &amp; Public Health Guide
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-brand-navy mt-1">
+          What Is Body Mass Index (BMI)? Formula, WHO Cutoffs &amp; Clinical Limitations
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-2">
+          How Quetelet's index evaluates weight-for-height risk and when body composition metrics should be used alongside it.
+        </p>
+      </header>
+
+      <section class="space-y-2.5 text-sm">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          1. Why Does BMI Matter in Population Health?
+        </h3>
+        <p>
+          <strong>Body Mass Index (BMI)</strong>—originally formulated by Belgian statistician Adolphe Quetelet—is the standard screening tool adopted by the World Health Organization (WHO) and the Centers for Disease Control and Prevention (CDC) to categorize adult weight relative to height. Large epidemiological datasets demonstrate a J-shaped relationship between BMI and metabolic risk: both severe underweight and elevated adiposity correlate with higher rates of cardiovascular strain, insulin resistance, and hypertension.
+        </p>
+      </section>
+
+      <section class="space-y-3 text-sm">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          2. Equation and WHO Adult BMI Classification
+        </h3>
+        <p>
+          BMI is computed by dividing body mass in kilograms by the square of height in meters: <strong>BMI = Weight (kg) ÷ Height (m)²</strong>.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80">
+            <span class="font-extrabold text-amber-900 block">Below 18.5 kg/m²</span>
+            <span class="text-amber-800 font-semibold">Underweight</span>
+            <p class="text-slate-600 mt-1">May indicate nutritional deficiency or low lean mass reserve.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200">
+            <span class="font-extrabold text-emerald-900 block">18.5 – 24.9 kg/m²</span>
+            <span class="text-emerald-800 font-semibold">Normal / Healthy Range</span>
+            <p class="text-slate-600 mt-1">Associated with the lowest statistical risk in general adult cohorts.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80">
+            <span class="font-extrabold text-amber-900 block">25.0 – 29.9 kg/m²</span>
+            <span class="text-amber-800 font-semibold">Overweight</span>
+            <p class="text-slate-600 mt-1">Signals elevated energy storage; evaluate waist circumference and body fat %.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200/80">
+            <span class="font-extrabold text-rose-900 block">30.0 kg/m² and above</span>
+            <span class="text-rose-800 font-semibold">Obesity (Class I–III)</span>
+            <p class="text-slate-600 mt-1">Associated with increased cardiometabolic workload.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-2.5 text-sm pt-2 border-t border-slate-100">
+        <h3 class="text-base sm:text-lg font-extrabold text-brand-navy">
+          3. Important Limitations of BMI
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-600">
+          Because BMI uses total body weight without separating adipose tissue from skeletal muscle or bone density, resistance-trained athletes often score in the "Overweight" range despite low body fat. Conversely, sedentary individuals with low muscle mass ("normal-weight obesity") may fall inside 18.5–24.9 while carrying excess visceral fat. For a clearer body composition assessment, pair this result with our <a href="body-fat-percentage-calculator.html" class="font-bold text-brand-emeraldDark underline">US Navy Body Fat Percentage Calculator</a>.
+        </p>
+      </section>
+    </article>
+
+  </main>
+
+  <!-- Bottom Corporate & Legal Footer -->
+  <footer class="max-w-5xl w-full mx-auto px-5 py-7 border-t border-slate-200 mt-10 space-y-4 text-center">
+    <nav aria-label="Footer Tools Menu" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-bold text-brand-navy">
+      <a href="index.html" class="hover:text-brand-emeraldDark transition">Biological Age Test</a>
+      <a href="calorie-macro-calculator.html" class="hover:text-brand-emeraldDark transition">Calorie &amp; Macro</a>
+      <a href="bmi-ideal-weight-calculator.html" class="hover:text-brand-emeraldDark transition">BMI &amp; Ideal Weight</a>
+      <a href="body-fat-percentage-calculator.html" class="hover:text-brand-emeraldDark transition">Body Fat %</a>
+      <a href="daily-water-intake-calculator.html" class="hover:text-brand-emeraldDark transition">Water Intake</a>
+    </nav>
+
+    <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-bold text-slate-600">
+      <a href="about.html" class="hover:text-brand-emeraldDark underline">About &amp; Methodology</a>
+      <span class="text-slate-300">•</span>
+      <a href="privacy-policy.html" class="hover:text-brand-emeraldDark underline">Privacy &amp; Cookie Policy</a>
+      <span class="text-slate-300">•</span>
+      <a href="terms-of-use.html" class="hover:text-brand-emeraldDark underline">Terms of Use &amp; Disclaimer</a>
+      <span class="text-slate-300">•</span>
+      <a href="contact.html" class="hover:text-brand-emeraldDark underline">Contact</a>
+    </div>
+
+    <p class="text-[11px] text-slate-500 max-w-3xl mx-auto leading-relaxed">
+      <strong>Medical Disclaimer:</strong> BMI is an educational screening metric and does not diagnose body fatness or clinical health status. Consult a qualified physician for individualized assessment.
+    </p>
+
+    <p class="text-[11px] text-slate-400 font-semibold">
+      © 2026 BİYOYAŞ (biyoyas.com) — All Rights Reserved.
+    </p>
+  </footer>
+
+  <script src="../motor.js"></script>
+</body>
+</html>

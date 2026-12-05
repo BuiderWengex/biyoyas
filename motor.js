@@ -1,13 +1,13 @@
 /**
- * BİYOYAŞ — Bilimsel Metabolizma Motoru, Yaşam Tarzı Simülatörü ve Çok Sayfalı Arayüz Kontrolcüsü
+ * BİYOYAŞ — Bilimsel Metabolizma Motoru, Yaşam Tarzı Simülatörü ve Çift Dilli (TR / EN) Arayüz Kontrolcüsü
  * Hesaplamalar kullanıcının tarayıcısında yerel olarak gerçekleştirilir; sağlık girdileri sunucuya kaydedilmez.
  */
-const SITE_URL = 'https://biyoyas.com';
+const IS_EN = (document.documentElement.lang || 'tr').toLowerCase().startsWith('en');
+const SITE_URL = IS_EN ? 'https://biyoyas.com/en/' : 'https://biyoyas.com';
 
-const TURKISH_MONTHS = [
-  'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
-  'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'
-];
+const MONTHS_LIST = IS_EN
+  ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+  : ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 
 const HealthEngine = {
   // 0. Doğum Tarihinden Kronolojik Yaş ve Tahmini Ölüm Tarihi Hesaplama
@@ -46,11 +46,11 @@ const HealthEngine = {
     const targetDate = new Date(info.birthDate.getTime() + totalLifespanYears * msPerYear);
 
     const day = targetDate.getDate();
-    const monthName = TURKISH_MONTHS[targetDate.getMonth()];
+    const monthName = MONTHS_LIST[targetDate.getMonth()];
     const year = targetDate.getFullYear();
 
     return {
-      fullText: `${day} ${monthName} ${year}`,
+      fullText: IS_EN ? `${monthName} ${day}, ${year}` : `${day} ${monthName} ${year}`,
       shortText: `${monthName} ${year}`,
       yearText: `${year}`
     };
@@ -63,30 +63,38 @@ const HealthEngine = {
     const idealMin = Math.round(18.5 * heightM * heightM * 10) / 10;
     const idealMax = Math.round(24.9 * heightM * heightM * 10) / 10;
 
-    let status = 'Normal Aralık';
+    let status = IS_EN ? 'Normal Range' : 'Normal Aralık';
     let badgeClass = 'bg-emerald-100 text-emerald-800';
-    let diffText = 'WHO sağlıklı aralığında';
+    let diffText = IS_EN ? 'Within WHO healthy range' : 'WHO sağlıklı aralığında';
 
     if (bmi < 18.5) {
-      status = 'Düşük Kilo';
+      status = IS_EN ? 'Underweight' : 'Düşük Kilo';
       badgeClass = 'bg-amber-100 text-amber-800';
-      diffText = `+${(idealMin - weightKg).toFixed(1)} kg alınabilir`;
+      diffText = IS_EN
+        ? `+${(idealMin - weightKg).toFixed(1)} kg to reach healthy range`
+        : `+${(idealMin - weightKg).toFixed(1)} kg alınabilir`;
     } else if (bmi <= 24.9) {
-      status = 'Normal Aralık';
+      status = IS_EN ? 'Normal Range' : 'Normal Aralık';
       badgeClass = 'bg-emerald-100 text-emerald-800';
-      diffText = 'WHO sağlıklı aralığında';
+      diffText = IS_EN ? 'Within WHO healthy range' : 'WHO sağlıklı aralığında';
     } else if (bmi <= 29.9) {
-      status = 'Fazla Kilolu';
+      status = IS_EN ? 'Overweight' : 'Fazla Kilolu';
       badgeClass = 'bg-amber-100 text-amber-800';
-      diffText = `-${(weightKg - idealMax).toFixed(1)} kg verilmeli`;
+      diffText = IS_EN
+        ? `-${(weightKg - idealMax).toFixed(1)} kg to reach healthy range`
+        : `-${(weightKg - idealMax).toFixed(1)} kg verilmeli`;
     } else if (bmi <= 34.9) {
-      status = '1. Derece Obezite';
+      status = IS_EN ? 'Obesity Class I' : '1. Derece Obezite';
       badgeClass = 'bg-rose-100 text-rose-800';
-      diffText = `-${(weightKg - idealMax).toFixed(1)} kg verilmeli`;
+      diffText = IS_EN
+        ? `-${(weightKg - idealMax).toFixed(1)} kg to reach healthy range`
+        : `-${(weightKg - idealMax).toFixed(1)} kg verilmeli`;
     } else {
-      status = 'İleri Derece Obezite';
+      status = IS_EN ? 'Severe Obesity' : 'İleri Derece Obezite';
       badgeClass = 'bg-rose-100 text-rose-800';
-      diffText = `-${(weightKg - idealMax).toFixed(1)} kg verilmeli`;
+      diffText = IS_EN
+        ? `-${(weightKg - idealMax).toFixed(1)} kg to reach healthy range`
+        : `-${(weightKg - idealMax).toFixed(1)} kg verilmeli`;
     }
 
     return {
@@ -116,39 +124,53 @@ const HealthEngine = {
     const tdee = Math.round(bmr * multiplier);
 
     let targetCalories = tdee;
-    let goalTitle = 'Form Koruma';
+    let goalTitle = IS_EN ? 'Maintenance' : 'Form Koruma';
     if (goal === 'cut') {
       const minSafe = gender === 'kadin' ? 1250 : 1500;
       targetCalories = Math.max(minSafe, tdee - 450);
-      goalTitle = 'Yağ Yakımı';
+      goalTitle = IS_EN ? 'Fat Loss' : 'Yağ Yakımı';
     } else if (goal === 'bulk') {
       targetCalories = tdee + 300;
-      goalTitle = 'Kas Kazanımı';
+      goalTitle = IS_EN ? 'Muscle Gain' : 'Kas Kazanımı';
     }
 
     // Bilimsel Protein Çarpanı (EFSA 0.83 g/kg temel referansı & ISSN 1.4-2.0 g/kg egzersiz rehberi)
     let proteinMultiplier = 0.9;
-    let proteinSourceNote = 'EFSA Temel Yetişkin Referansı (Hareketsiz Yaşam)';
+    let proteinSourceNote = IS_EN
+      ? 'EFSA Baseline Adult Reference (Sedentary)'
+      : 'EFSA Temel Yetişkin Referansı (Hareketsiz Yaşam)';
 
     if (goal === 'cut') {
       proteinMultiplier = exerciseDays >= 3 ? 1.8 : 1.6;
-      proteinSourceNote = 'ISSN Kalori Açığı Kas Koruma Standardı';
+      proteinSourceNote = IS_EN
+        ? 'ISSN Caloric Deficit Muscle Retention Standard'
+        : 'ISSN Kalori Açığı Kas Koruma Standardı';
     } else if (goal === 'bulk') {
       proteinMultiplier = exerciseDays >= 3 ? 1.8 : 1.6;
-      proteinSourceNote = 'ISSN Kas Protein Sentezi (Hipertrofi) Standardı';
+      proteinSourceNote = IS_EN
+        ? 'ISSN Muscle Protein Synthesis (Hypertrophy) Standard'
+        : 'ISSN Kas Protein Sentezi (Hipertrofi) Standardı';
     } else {
       if (exerciseDays === 0) {
         proteinMultiplier = 0.9;
-        proteinSourceNote = 'EFSA Temel Yetişkin Referansı (~0.83–0.9 g/kg)';
+        proteinSourceNote = IS_EN
+          ? 'EFSA Baseline Adult Reference (~0.83–0.9 g/kg)'
+          : 'EFSA Temel Yetişkin Referansı (~0.83–0.9 g/kg)';
       } else if (exerciseDays <= 2) {
         proteinMultiplier = 1.2;
-        proteinSourceNote = 'Hafif Aktivite Dengeli Protein Aralığı';
+        proteinSourceNote = IS_EN
+          ? 'Light Activity Balanced Protein Range'
+          : 'Hafif Aktivite Dengeli Protein Aralığı';
       } else if (exerciseDays <= 4) {
         proteinMultiplier = 1.4;
-        proteinSourceNote = 'ISSN Orta Düzey Egzersiz Standardı (1.4 g/kg)';
+        proteinSourceNote = IS_EN
+          ? 'ISSN Moderate Exercise Standard (1.4 g/kg)'
+          : 'ISSN Orta Düzey Egzersiz Standardı (1.4 g/kg)';
       } else {
         proteinMultiplier = 1.6;
-        proteinSourceNote = 'ISSN Yoğun Antrenman Standardı (1.6 g/kg)';
+        proteinSourceNote = IS_EN
+          ? 'ISSN High-Frequency Training Standard (1.6 g/kg)'
+          : 'ISSN Yoğun Antrenman Standardı (1.6 g/kg)';
       }
     }
 
@@ -206,19 +228,37 @@ const HealthEngine = {
 
     bf = Math.max(3, Math.min(60, Math.round(bf * 10) / 10));
 
-    let category = 'Normal / Dengeli';
+    let category = IS_EN ? 'Normal / Balanced' : 'Normal / Dengeli';
     let badgeClass = 'bg-emerald-100 text-emerald-800';
 
     if (gender === 'erkek') {
-      if (bf < 6) { category = 'Temel Yağ (Çok Düşük)'; badgeClass = 'bg-amber-100 text-amber-800'; }
-      else if (bf <= 17) { category = 'Atletik / Fit Aralık'; badgeClass = 'bg-emerald-100 text-emerald-800'; }
-      else if (bf <= 24) { category = 'Ortalama / Kabul Edilebilir'; badgeClass = 'bg-sky-100 text-sky-800'; }
-      else { category = 'Yüksek Yağ Oranı'; badgeClass = 'bg-rose-100 text-rose-800'; }
+      if (bf < 6) {
+        category = IS_EN ? 'Essential Fat (Very Low)' : 'Temel Yağ (Çok Düşük)';
+        badgeClass = 'bg-amber-100 text-amber-800';
+      } else if (bf <= 17) {
+        category = IS_EN ? 'Athletic / Fit Range' : 'Atletik / Fit Aralık';
+        badgeClass = 'bg-emerald-100 text-emerald-800';
+      } else if (bf <= 24) {
+        category = IS_EN ? 'Average / Acceptable' : 'Ortalama / Kabul Edilebilir';
+        badgeClass = 'bg-sky-100 text-sky-800';
+      } else {
+        category = IS_EN ? 'High Body Fat' : 'Yüksek Yağ Oranı';
+        badgeClass = 'bg-rose-100 text-rose-800';
+      }
     } else {
-      if (bf < 14) { category = 'Temel Yağ (Çok Düşük)'; badgeClass = 'bg-amber-100 text-amber-800'; }
-      else if (bf <= 24) { category = 'Atletik / Fit Aralık'; badgeClass = 'bg-emerald-100 text-emerald-800'; }
-      else if (bf <= 31) { category = 'Ortalama / Kabul Edilebilir'; badgeClass = 'bg-sky-100 text-sky-800'; }
-      else { category = 'Yüksek Yağ Oranı'; badgeClass = 'bg-rose-100 text-rose-800'; }
+      if (bf < 14) {
+        category = IS_EN ? 'Essential Fat (Very Low)' : 'Temel Yağ (Çok Düşük)';
+        badgeClass = 'bg-amber-100 text-amber-800';
+      } else if (bf <= 24) {
+        category = IS_EN ? 'Athletic / Fit Range' : 'Atletik / Fit Aralık';
+        badgeClass = 'bg-emerald-100 text-emerald-800';
+      } else if (bf <= 31) {
+        category = IS_EN ? 'Average / Acceptable' : 'Ortalama / Kabul Edilebilir';
+        badgeClass = 'bg-sky-100 text-sky-800';
+      } else {
+        category = IS_EN ? 'High Body Fat' : 'Yüksek Yağ Oranı';
+        badgeClass = 'bg-rose-100 text-rose-800';
+      }
     }
 
     return { percentage: bf.toFixed(1), category, badgeClass };
@@ -229,7 +269,7 @@ const HealthEngine = {
     const ageInfo = this.calculateAgeInfo(data.dogumTarihi);
     const yas = ageInfo.ageYears;
 
-    // TÜİK & WHO Türkiye yaşam beklentisi referans ortalamaları
+    // WHO / Popülasyon yaşam beklentisi referans ortalamaları
     const baseExpectancy = data.cinsiyet === 'kadin' ? 81.2 : 76.5;
     let omur = baseExpectancy;
     let skor = 75.0;
@@ -241,35 +281,56 @@ const HealthEngine = {
     if (vki >= 18.5 && vki <= 24.9) {
       omur += 2.2;
       skor += 7;
-      factors.push({ text: '+2.2 Yıl: İdeal VKİ Aralığı', positive: true });
+      factors.push({
+        text: IS_EN ? '+2.2 Yrs: Optimal BMI Range' : '+2.2 Yıl: İdeal VKİ Aralığı',
+        positive: true
+      });
     } else if (vki >= 25.0 && vki <= 29.9) {
       omur -= 1.4;
       skor -= 5;
-      factors.push({ text: '-1.4 Yıl: Fazla Kilo', positive: false });
+      factors.push({
+        text: IS_EN ? '-1.4 Yrs: Overweight' : '-1.4 Yıl: Fazla Kilo',
+        positive: false
+      });
     } else if (vki >= 30.0 && vki <= 34.9) {
       omur -= 3.8;
       skor -= 13;
-      factors.push({ text: '-3.8 Yıl: 1. Derece Obezite', positive: false });
+      factors.push({
+        text: IS_EN ? '-3.8 Yrs: Obesity Class I' : '-3.8 Yıl: 1. Derece Obezite',
+        positive: false
+      });
     } else if (vki >= 35.0) {
       omur -= 7.0;
       skor -= 22;
-      factors.push({ text: '-7.0 Yıl: İleri Obezite Riski', positive: false });
+      factors.push({
+        text: IS_EN ? '-7.0 Yrs: Severe Obesity Risk' : '-7.0 Yıl: İleri Obezite Riski',
+        positive: false
+      });
     } else {
       omur -= 1.8;
       skor -= 7;
-      factors.push({ text: '-1.8 Yıl: Düşük Kilo', positive: false });
+      factors.push({
+        text: IS_EN ? '-1.8 Yrs: Underweight' : '-1.8 Yıl: Düşük Kilo',
+        positive: false
+      });
     }
 
     // Sigara Etkisi
     if (data.sigara === 0) {
       omur += 1.5;
       skor += 5;
-      factors.push({ text: '+1.5 Yıl: Sigarasız Yaşam', positive: true });
+      factors.push({
+        text: IS_EN ? '+1.5 Yrs: Smoke-Free Lifestyle' : '+1.5 Yıl: Sigarasız Yaşam',
+        positive: true
+      });
     } else {
       const sigaraLoss = Math.round((1.5 + data.sigara * 0.24) * 10) / 10;
       omur -= sigaraLoss;
       skor -= 5 + data.sigara * 1.05;
-      factors.push({ text: `-${sigaraLoss} Yıl: Sigara Tüketimi`, positive: false });
+      factors.push({
+        text: IS_EN ? `-${sigaraLoss} Yrs: Smoking Habit` : `-${sigaraLoss} Yıl: Sigara Tüketimi`,
+        positive: false
+      });
     }
 
     // Spor Etkisi
@@ -277,11 +338,17 @@ const HealthEngine = {
       const sporGain = Math.round(data.spor * 0.65 * 10) / 10;
       omur += sporGain;
       skor += data.spor * 2.2;
-      factors.push({ text: `+${sporGain} Yıl: Düzenli Egzersiz`, positive: true });
+      factors.push({
+        text: IS_EN ? `+${sporGain} Yrs: Regular Exercise` : `+${sporGain} Yıl: Düzenli Egzersiz`,
+        positive: true
+      });
     } else if (data.spor === 0) {
       omur -= 1.5;
       skor -= 6;
-      factors.push({ text: '-1.5 Yıl: Hareketsiz Yaşam', positive: false });
+      factors.push({
+        text: IS_EN ? '-1.5 Yrs: Sedentary Lifestyle' : '-1.5 Yıl: Hareketsiz Yaşam',
+        positive: false
+      });
     } else {
       omur += data.spor * 0.5;
       skor += data.spor * 1.8;
@@ -291,22 +358,34 @@ const HealthEngine = {
     if (data.beslenme >= 8) {
       omur += 1.8;
       skor += 6;
-      factors.push({ text: '+1.8 Yıl: Dengeli Beslenme', positive: true });
+      factors.push({
+        text: IS_EN ? '+1.8 Yrs: Balanced Nutrition' : '+1.8 Yıl: Dengeli Beslenme',
+        positive: true
+      });
     } else if (data.beslenme <= 3) {
       omur -= 2.2;
       skor -= 8;
-      factors.push({ text: '-2.2 Yıl: İşlenmiş Gıda Ağırlığı', positive: false });
+      factors.push({
+        text: IS_EN ? '-2.2 Yrs: High Processed Food Intake' : '-2.2 Yıl: İşlenmiş Gıda Ağırlığı',
+        positive: false
+      });
     }
 
     // Uyku Etkisi
     if (data.uyku >= 7.0 && data.uyku <= 8.5) {
       omur += 1.3;
       skor += 4;
-      factors.push({ text: '+1.3 Yıl: Optimal Uyku Süresi', positive: true });
+      factors.push({
+        text: IS_EN ? '+1.3 Yrs: Optimal Sleep Duration' : '+1.3 Yıl: Optimal Uyku Süresi',
+        positive: true
+      });
     } else if (data.uyku < 6.0 || data.uyku > 10.0) {
       omur -= 2.2;
       skor -= 9;
-      factors.push({ text: '-2.2 Yıl: Düzensiz Uyku Süresi', positive: false });
+      factors.push({
+        text: IS_EN ? '-2.2 Yrs: Irregular Sleep Duration' : '-2.2 Yıl: Düzensiz Uyku Süresi',
+        positive: false
+      });
     }
 
     // Alkol Etkisi
@@ -314,7 +393,10 @@ const HealthEngine = {
       const alkolLoss = Math.round((data.alkol - 4) * 0.32 * 10) / 10;
       omur -= alkolLoss;
       skor -= (data.alkol - 4) * 1.1;
-      factors.push({ text: `-${alkolLoss} Yıl: Yüksek Alkol Tüketimi`, positive: false });
+      factors.push({
+        text: IS_EN ? `-${alkolLoss} Yrs: High Alcohol Intake` : `-${alkolLoss} Yıl: Yüksek Alkol Tüketimi`,
+        positive: false
+      });
     }
 
     // Stres Etkisi
@@ -322,11 +404,17 @@ const HealthEngine = {
       const stresLoss = Math.round((data.stres - 5) * 0.55 * 10) / 10;
       omur -= stresLoss;
       skor -= (data.stres - 5) * 2.8;
-      factors.push({ text: `-${stresLoss} Yıl: Kronik Stres Yükü`, positive: false });
+      factors.push({
+        text: IS_EN ? `-${stresLoss} Yrs: Chronic Stress Load` : `-${stresLoss} Yıl: Kronik Stres Yükü`,
+        positive: false
+      });
     } else if (data.stres <= 3) {
       omur += 1.0;
       skor += 4;
-      factors.push({ text: '+1.0 Yıl: Düşük Stres Yükü', positive: true });
+      factors.push({
+        text: IS_EN ? '+1.0 Yrs: Low Stress Load' : '+1.0 Yıl: Düşük Stres Yükü',
+        positive: true
+      });
     }
 
     skor = Math.max(5, Math.min(100, Math.round(skor)));
@@ -339,15 +427,26 @@ const HealthEngine = {
     const yasFarki = Math.round((yas - biyolojikYas) * 10) / 10;
     const agingSpeed = (biyolojikYas / yas).toFixed(2);
 
-    let archetype = { title: 'Dengeli Potansiyel', tag: 'SAĞLIKLI RİTİM', shortTag: 'DENGELİ PROFİL' };
+    let archetype = IS_EN
+      ? { title: 'Balanced Potential', tag: 'HEALTHY RHYTHM', shortTag: 'BALANCED PROFILE' }
+      : { title: 'Dengeli Potansiyel', tag: 'SAĞLIKLI RİTİM', shortTag: 'DENGELİ PROFİL' };
+
     if (skor >= 82) {
-      archetype = { title: 'Düşük Riskli Yaşam Profili', tag: 'ÜST %10 RİTİM', shortTag: 'ELİT RİTİM' };
+      archetype = IS_EN
+        ? { title: 'Low-Risk Lifestyle Profile', tag: 'TOP 10% RHYTHM', shortTag: 'ELITE RHYTHM' }
+        : { title: 'Düşük Riskli Yaşam Profili', tag: 'ÜST %10 RİTİM', shortTag: 'ELİT RİTİM' };
     } else if (skor >= 62) {
-      archetype = { title: 'Dengeli Potansiyel', tag: 'SAĞLIKLI RİTİM', shortTag: 'DENGELİ PROFİL' };
+      archetype = IS_EN
+        ? { title: 'Balanced Potential', tag: 'HEALTHY RHYTHM', shortTag: 'BALANCED PROFILE' }
+        : { title: 'Dengeli Potansiyel', tag: 'SAĞLIKLI RİTİM', shortTag: 'DENGELİ PROFİL' };
     } else if (skor >= 42) {
-      archetype = { title: 'Gelişime Açık Profil', tag: 'OPTİMİZASYON GEREKLİ', shortTag: 'GELİŞİM MODU' };
+      archetype = IS_EN
+        ? { title: 'Room for Optimization', tag: 'OPTIMIZATION NEEDED', shortTag: 'GROWTH MODE' }
+        : { title: 'Gelişime Açık Profil', tag: 'OPTİMİZASYON GEREKLİ', shortTag: 'GELİŞİM MODU' };
     } else {
-      archetype = { title: 'Yüksek Alışkanlık Stresi', tag: 'DEĞİŞİM SİNYALİ', shortTag: 'RİSK SİNYALİ' };
+      archetype = IS_EN
+        ? { title: 'High Habit Load', tag: 'CHANGE SIGNAL', shortTag: 'RISK SIGNAL' }
+        : { title: 'Yüksek Alışkanlık Stresi', tag: 'DEĞİŞİM SİNYALİ', shortTag: 'RİSK SİNYALİ' };
     }
 
     return {
@@ -379,7 +478,7 @@ function updateSliderFill(slider) {
 }
 
 /**
- * Sosyal Paylaşım Kartı (1080x1350 PNG) Üretici
+ * Sosyal Paylaşım Kartı (1080x1350 PNG) Üretici (TR & EN)
  */
 function downloadStoryCardPNG(report) {
   const canvas = document.createElement('canvas');
@@ -412,12 +511,16 @@ function downloadStoryCardPNG(report) {
 
   ctx.fillStyle = '#6EE7B7';
   ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('YAŞAM TARZI VE BİYOLOJİK YAŞ SİMÜLASYONU', 80, 152);
+  ctx.fillText(
+    IS_EN ? 'LIFESTYLE & BIOLOGICAL AGE SIMULATION' : 'YAŞAM TARZI VE BİYOLOJİK YAŞ SİMÜLASYONU',
+    80,
+    152
+  );
 
   // Arketip Rozeti
   ctx.fillStyle = '#10B981';
   ctx.beginPath();
-  ctx.roundRect(80, 200, 380, 52, 26);
+  ctx.roundRect(80, 200, 390, 52, 26);
   ctx.fill();
 
   ctx.fillStyle = '#0F172A';
@@ -429,7 +532,7 @@ function downloadStoryCardPNG(report) {
   ctx.font = '800 48px "Plus Jakarta Sans", sans-serif';
   ctx.fillText(report.archetype.title, 80, 325);
 
-  // Kimlik vs Tahmini Yaşam Tarzı Yaşı Kartı
+  // Kimlik vs Simüle Biyolojik Yaş Kartı
   ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
   ctx.beginPath();
   ctx.roundRect(80, 380, 920, 355, 32);
@@ -440,8 +543,8 @@ function downloadStoryCardPNG(report) {
 
   // Sol: Kimlik Yaşı
   ctx.fillStyle = '#CBD5E1';
-  ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('KİMLİK YAŞI', 140, 455);
+  ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText(IS_EN ? 'CHRONOLOGICAL AGE' : 'KİMLİK YAŞI', 140, 455);
 
   ctx.fillStyle = '#FFFFFF';
   ctx.font = '800 108px "Plus Jakarta Sans", sans-serif';
@@ -455,27 +558,42 @@ function downloadStoryCardPNG(report) {
   // Sağ: Simüle Biyolojik Yaş
   ctx.fillStyle = '#6EE7B7';
   ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('SİMÜLE BİYOLOJİK YAŞ', 585, 455);
+  ctx.fillText(IS_EN ? 'SIMULATED BIO AGE' : 'SİMÜLE BİYOLOJİK YAŞ', 585, 455);
 
   ctx.fillStyle = report.yasFarki >= 0 ? '#34D399' : '#FDA4AF';
   ctx.font = '800 112px "Plus Jakarta Sans", sans-serif';
   ctx.fillText(`${report.biyolojikYas}`, 585, 585);
 
   // Fark Alt Yazısı
-  let diffHeadline = 'Kronolojik yaşınla uyumlu yaşam tarzı profili';
-  if (report.yasFarki > 0.3) diffHeadline = `Alışkanlık skoru gerçek yaşından ${report.yasFarki} yıl daha genç!`;
-  else if (report.yasFarki < -0.3) diffHeadline = `Alışkanlık yükü gerçek yaşından ${Math.abs(report.yasFarki)} yıl daha yüksek!`;
+  let diffHeadline = IS_EN
+    ? 'Lifestyle profile aligns with your chronological age'
+    : 'Kronolojik yaşınla uyumlu yaşam tarzı profili';
+  if (report.yasFarki > 0.3) {
+    diffHeadline = IS_EN
+      ? `Habit score is ${report.yasFarki} years younger than chronological age!`
+      : `Alışkanlık skoru gerçek yaşından ${report.yasFarki} yıl daha genç!`;
+  } else if (report.yasFarki < -0.3) {
+    diffHeadline = IS_EN
+      ? `Habit load is ${Math.abs(report.yasFarki)} years higher than chronological age!`
+      : `Alışkanlık yükü gerçek yaşından ${Math.abs(report.yasFarki)} yıl daha yüksek!`;
+  }
 
   ctx.fillStyle = '#E2E8F0';
-  ctx.font = '700 25px "Plus Jakarta Sans", sans-serif';
+  ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
   ctx.fillText(diffHeadline, 140, 682);
 
   // 3 Alt Metrik Kutusu
-  const metrics = [
-    { label: 'YAŞAM SKORU', val: `${report.skor} / 100`, color: '#34D399' },
-    { label: 'TAHMİNİ TARİH', val: `${report.horizonDate.shortText}`, color: '#FFFFFF' },
-    { label: 'YAŞLANMA HIZI', val: `${report.agingSpeed}x`, color: '#6EE7B7' }
-  ];
+  const metrics = IS_EN
+    ? [
+        { label: 'HABIT SCORE', val: `${report.skor} / 100`, color: '#34D399' },
+        { label: 'PROJECTED DATE', val: `${report.horizonDate.shortText}`, color: '#FFFFFF' },
+        { label: 'AGING PACE', val: `${report.agingSpeed}x`, color: '#6EE7B7' }
+      ]
+    : [
+        { label: 'YAŞAM SKORU', val: `${report.skor} / 100`, color: '#34D399' },
+        { label: 'TAHMİNİ TARİH', val: `${report.horizonDate.shortText}`, color: '#FFFFFF' },
+        { label: 'YAŞLANMA HIZI', val: `${report.agingSpeed}x`, color: '#6EE7B7' }
+      ];
 
   metrics.forEach((m, idx) => {
     const x = 80 + idx * 315;
@@ -489,7 +607,7 @@ function downloadStoryCardPNG(report) {
     ctx.fillText(m.label, x + 24, 840);
 
     ctx.fillStyle = m.color;
-    ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
+    ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
     ctx.fillText(m.val, x + 24, 918);
   });
 
@@ -501,28 +619,96 @@ function downloadStoryCardPNG(report) {
 
   ctx.fillStyle = '#0F172A';
   ctx.font = '800 34px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('Senin yaşam tarzı yaşın kaç?', 130, 1105);
+  ctx.fillText(
+    IS_EN ? 'What is your simulated lifestyle age?' : 'Senin yaşam tarzı yaşın kaç?',
+    130,
+    1105
+  );
 
   ctx.fillStyle = '#064E3B';
   ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('Ücretsiz test et: biyoyas.com • 60 saniyede analizini gör', 130, 1148);
+  ctx.fillText(
+    IS_EN
+      ? 'Free test at biyoyas.com/en • See your 60-second analysis'
+      : 'Ücretsiz test et: biyoyas.com • 60 saniyede analizini gör',
+    130,
+    1148
+  );
 
   // Eğlence & Farkındalık Uyarı Notu
   ctx.fillStyle = '#94A3B8';
   ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('Eğlence ve kişisel farkındalık amaçlı simülasyondur; gerçek tıbbi öngörü değildir.', 135, 1255);
+  ctx.fillText(
+    IS_EN
+      ? 'For entertainment & personal awareness only; not a clinical medical prediction.'
+      : 'Eğlence ve kişisel farkındalık amaçlı simülasyondur; gerçek tıbbi öngörü değildir.',
+    135,
+    1255
+  );
 
   const link = document.createElement('a');
-  link.download = `biyoyas-analiz-${report.biyolojikYas}.png`;
+  link.download = IS_EN
+    ? `biyoyas-analysis-${report.biyolojikYas}.png`
+    : `biyoyas-analiz-${report.biyolojikYas}.png`;
   link.href = canvas.toDataURL('image/png');
   link.click();
+}
+
+/**
+ * Yabancı Tarayıcılar İçin SEO Dostu Akıllı Dil Öneri Şeridi (Zorunlu Yönlendirme Yapmaz)
+ */
+function initSmartLanguageBanner() {
+  if (IS_EN) return;
+  const userLang = (navigator.language || navigator.userLanguage || 'tr').toLowerCase();
+  if (userLang.startsWith('tr')) return;
+  if (sessionStorage.getItem('biyoyas_lang_banner_dismissed') === '1') return;
+
+  const routeMap = {
+    '': 'en/index.html',
+    'index.html': 'en/index.html',
+    'kalori-makro-hesaplama.html': 'en/calorie-macro-calculator.html',
+    'vki-ideal-kilo-hesaplama.html': 'en/bmi-ideal-weight-calculator.html',
+    'vucut-yag-orani-hesaplama.html': 'en/body-fat-percentage-calculator.html',
+    'gunluk-su-ihtiyaci-hesaplama.html': 'en/daily-water-intake-calculator.html',
+    'hakkimizda.html': 'en/about.html',
+    'gizlilik-politikasi.html': 'en/privacy-policy.html',
+    'kullanim-kosullari.html': 'en/terms-of-use.html',
+    'iletisim.html': 'en/contact.html'
+  };
+
+  const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+  const targetEnPath = routeMap[currentFile] || 'en/index.html';
+
+  const banner = document.createElement('div');
+  banner.className = 'bg-slate-900 text-slate-200 border-b border-emerald-500/30 px-4 py-2 text-xs';
+  banner.innerHTML = `
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-brand-emerald"></span>
+        <span>Viewing in Turkish.</span>
+        <a href="${targetEnPath}" class="font-extrabold text-emerald-300 hover:text-white underline">
+          Switch to English version →
+        </a>
+      </div>
+      <button type="button" aria-label="Close language notice" class="text-slate-400 hover:text-white font-bold px-1.5 cursor-pointer">✕</button>
+    </div>
+  `;
+
+  banner.querySelector('button').addEventListener('click', () => {
+    sessionStorage.setItem('biyoyas_lang_banner_dismissed', '1');
+    banner.remove();
+  });
+
+  document.body.insertBefore(banner, document.body.firstChild);
 }
 
 /**
  * Çok Sayfalı (MPA) Uygulama Başlatıcısı
  */
 document.addEventListener('DOMContentLoaded', () => {
+  initSmartLanguageBanner();
   const urlParams = new URLSearchParams(window.location.search);
+  const numLocale = IS_EN ? 'en-US' : 'tr-TR';
 
   function showToast(msg) {
     const toast = document.getElementById('toast');
@@ -601,7 +787,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       const info = HealthEngine.calculateAgeInfo(q.value);
       if (calculatedAgeBadge) {
-        calculatedAgeBadge.textContent = `${info.ageYears} Yaş`;
+        calculatedAgeBadge.textContent = IS_EN ? `${info.ageYears} Yrs` : `${info.ageYears} Yaş`;
       }
     }
 
@@ -621,8 +807,8 @@ document.addEventListener('DOMContentLoaded', () => {
       questionCard.classList.add('fade-slide');
 
       questionCategory.textContent = q.category;
-      stepIndicator.textContent = `ADIM ${stepNum} / ${total}`;
-      percentIndicator.textContent = `Tamamlanma: %${percent}`;
+      stepIndicator.textContent = IS_EN ? `STEP ${stepNum} / ${total}` : `ADIM ${stepNum} / ${total}`;
+      percentIndicator.textContent = IS_EN ? `Progress: ${percent}%` : `Tamamlanma: %${percent}`;
       progressBar.style.width = `${(stepNum / total) * 100}%`;
 
       questionTitle.textContent = q.title;
@@ -692,17 +878,19 @@ document.addEventListener('DOMContentLoaded', () => {
         manualInput.step = q.step;
         manualInput.value = q.value;
 
-        minLabel.textContent = `En az: ${q.min} ${q.unit}`;
-        maxLabel.textContent = `En fazla: ${q.max} ${q.unit}`;
+        minLabel.textContent = IS_EN ? `Min: ${q.min} ${q.unit}` : `En az: ${q.min} ${q.unit}`;
+        maxLabel.textContent = IS_EN ? `Max: ${q.max} ${q.unit}` : `En fazla: ${q.max} ${q.unit}`;
       }
 
       prevBtn.classList.toggle('hidden', currentStep === 0);
 
       if (currentStep === total - 1) {
-        nextBtn.textContent = 'Analizi Tamamla ve Sonucu Gör ✓';
+        nextBtn.textContent = IS_EN
+          ? 'Complete Analysis & View Results ✓'
+          : 'Analizi Tamamla ve Sonucu Gör ✓';
         nextBtn.className = 'px-7 py-3.5 rounded-xl text-sm font-extrabold text-slate-950 bg-brand-emerald hover:bg-brand-emeraldDark hover:text-white shadow-md transition cursor-pointer';
       } else {
-        nextBtn.textContent = 'Sonraki Soru →';
+        nextBtn.textContent = IS_EN ? 'Next Question →' : 'Sonraki Soru →';
         nextBtn.className = 'px-7 py-3.5 rounded-xl text-sm font-bold text-white bg-brand-navy hover:bg-brand-navyLight shadow-md transition cursor-pointer';
       }
     }
@@ -774,8 +962,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
       document.getElementById('res-archetype-tag').textContent = baseReport.archetype.tag;
       document.getElementById('res-archetype-title').textContent = baseReport.archetype.title;
-      document.getElementById('res-real-age').textContent = `${baseReport.yas} Yaş`;
-      document.getElementById('res-bio-age-inline').textContent = `${baseReport.biyolojikYas} Yaş`;
+      document.getElementById('res-real-age').textContent = IS_EN
+        ? `${baseReport.yas} Yrs`
+        : `${baseReport.yas} Yaş`;
+      document.getElementById('res-bio-age-inline').textContent = IS_EN
+        ? `${baseReport.biyolojikYas} Yrs`
+        : `${baseReport.biyolojikYas} Yaş`;
 
       const maxBarAge = Math.max(baseReport.yas, baseReport.biyolojikYas, 60);
       document.getElementById('res-age-bar-real').style.width = `${Math.min(100, (baseReport.yas / maxBarAge) * 100)}%`;
@@ -789,17 +981,23 @@ document.addEventListener('DOMContentLoaded', () => {
       if (baseReport.yasFarki > 0.3) {
         bioAgeEl.className = 'text-5xl sm:text-6xl font-extrabold text-emerald-400 mt-2 tracking-tight';
         bioDiffEl.className = 'text-sm sm:text-base font-bold text-emerald-400 mt-1.5';
-        bioDiffEl.textContent = `Yaşam tarzı skorunuz kimlik yaşınızdan ${baseReport.yasFarki} yıl daha genç!`;
+        bioDiffEl.textContent = IS_EN
+          ? `Your lifestyle score is ${baseReport.yasFarki} years younger than your chronological age!`
+          : `Yaşam tarzı skorunuz kimlik yaşınızdan ${baseReport.yasFarki} yıl daha genç!`;
         bioBarEl.className = 'h-full bg-brand-emerald rounded-full transition-all duration-500';
       } else if (baseReport.yasFarki < -0.3) {
         bioAgeEl.className = 'text-5xl sm:text-6xl font-extrabold text-amber-300 mt-2 tracking-tight';
         bioDiffEl.className = 'text-sm sm:text-base font-bold text-amber-300 mt-1.5';
-        bioDiffEl.textContent = `Alışkanlık yükünüz kimlik yaşınızdan ${Math.abs(baseReport.yasFarki)} yıl daha yüksek`;
+        bioDiffEl.textContent = IS_EN
+          ? `Your habit load is ${Math.abs(baseReport.yasFarki)} years higher than your chronological age`
+          : `Alışkanlık yükünüz kimlik yaşınızdan ${Math.abs(baseReport.yasFarki)} yıl daha yüksek`;
         bioBarEl.className = 'h-full bg-amber-400 rounded-full transition-all duration-500';
       } else {
         bioAgeEl.className = 'text-5xl sm:text-6xl font-extrabold text-sky-300 mt-2 tracking-tight';
         bioDiffEl.className = 'text-sm sm:text-base font-bold text-sky-200 mt-1.5';
-        bioDiffEl.textContent = 'Yaşam tarzı profiliniz kronolojik yaşınızla uyumlu';
+        bioDiffEl.textContent = IS_EN
+          ? 'Your lifestyle profile aligns with your chronological age'
+          : 'Yaşam tarzı profiliniz kronolojik yaşınızla uyumlu';
         bioBarEl.className = 'h-full bg-sky-400 rounded-full transition-all duration-500';
       }
 
@@ -814,7 +1012,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       const remainingEl = document.getElementById('res-remaining');
       if (remainingEl) {
-        remainingEl.textContent = `Simüle yaşam süresi: ${baseReport.tahminiOmur} yaş (~${baseReport.kalanYil} yıl)`;
+        remainingEl.textContent = IS_EN
+          ? `Simulated lifespan: ${baseReport.tahminiOmur} yrs (~${baseReport.kalanYil} yrs remaining)`
+          : `Simüle yaşam süresi: ${baseReport.tahminiOmur} yaş (~${baseReport.kalanYil} yıl)`;
       }
 
       // Yaşam Skoru
@@ -828,23 +1028,25 @@ document.addEventListener('DOMContentLoaded', () => {
       if (baseReport.skor >= 80) {
         scoreEl.classList.add('text-brand-emeraldDark');
         scoreBar.className = 'h-full bg-brand-emerald rounded-full transition-all duration-500';
-        badgeEl.textContent = 'Düşük Riskli Profil';
+        badgeEl.textContent = IS_EN ? 'Low-Risk Profile' : 'Düşük Riskli Profil';
       } else if (baseReport.skor >= 60) {
         scoreEl.classList.add('text-brand-navy');
         scoreBar.className = 'h-full bg-brand-navy rounded-full transition-all duration-500';
-        badgeEl.textContent = 'Dengeli Profil';
+        badgeEl.textContent = IS_EN ? 'Balanced Profile' : 'Dengeli Profil';
       } else if (baseReport.skor >= 40) {
         scoreEl.classList.add('text-amber-600');
         scoreBar.className = 'h-full bg-amber-500 rounded-full transition-all duration-500';
-        badgeEl.textContent = 'Geliştirilebilir';
+        badgeEl.textContent = IS_EN ? 'Needs Improvement' : 'Geliştirilebilir';
       } else {
         scoreEl.classList.add('text-rose-600');
         scoreBar.className = 'h-full bg-rose-500 rounded-full transition-all duration-500';
-        badgeEl.textContent = 'Yüksek Riskli Alışkanlıklar';
+        badgeEl.textContent = IS_EN ? 'High-Risk Habits' : 'Yüksek Riskli Alışkanlıklar';
       }
 
       // Simüle Yaşam Süresi & Yaşlanma Hızı
-      document.getElementById('res-lifespan').textContent = `${baseReport.tahminiOmur} Yıl`;
+      document.getElementById('res-lifespan').textContent = IS_EN
+        ? `${baseReport.tahminiOmur} Years`
+        : `${baseReport.tahminiOmur} Yıl`;
 
       const speedNum = parseFloat(baseReport.agingSpeed);
       const speedEl = document.getElementById('res-aging-speed');
@@ -853,14 +1055,18 @@ document.addEventListener('DOMContentLoaded', () => {
       if (speedNum < 0.98) {
         const pct = Math.round((1 - speedNum) * 100);
         speedDescEl.className = 'text-xs font-bold text-brand-emeraldDark mt-2';
-        speedDescEl.textContent = `Referanstan %${pct} daha yavaş`;
+        speedDescEl.textContent = IS_EN
+          ? `${pct}% slower than reference`
+          : `Referanstan %${pct} daha yavaş`;
       } else if (speedNum > 1.02) {
         const pct = Math.round((speedNum - 1) * 100);
         speedDescEl.className = 'text-xs font-bold text-amber-600 mt-2';
-        speedDescEl.textContent = `Referanstan %${pct} daha hızlı`;
+        speedDescEl.textContent = IS_EN
+          ? `${pct}% faster than reference`
+          : `Referanstan %${pct} daha hızlı`;
       } else {
         speedDescEl.className = 'text-xs font-semibold text-slate-500 mt-2';
-        speedDescEl.textContent = 'Standart referans hızı';
+        speedDescEl.textContent = IS_EN ? 'Standard reference pace' : 'Standart referans hızı';
       }
 
       // VKİ Özeti
@@ -872,17 +1078,28 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('social-card-bio').textContent = `${baseReport.biyolojikYas}`;
       document.getElementById('social-card-score').textContent = `${baseReport.skor}/100`;
       document.getElementById('social-card-lifespan').textContent = `${baseReport.horizonDate.shortText}`;
-      document.getElementById('social-card-headline').textContent =
-        `"Kimliğimde ${baseReport.yas} yazıyor ama BİYOYAŞ simülasyonunda yaşam tarzı yaşım ${baseReport.biyolojikYas} çıktı!"`;
+      document.getElementById('social-card-headline').textContent = IS_EN
+        ? `"My ID says ${baseReport.yas}, but my simulated lifestyle age on BİYOYAŞ is ${baseReport.biyolojikYas}!"`
+        : `"Kimliğimde ${baseReport.yas} yazıyor ama BİYOYAŞ simülasyonunda yaşam tarzı yaşım ${baseReport.biyolojikYas} çıktı!"`;
 
       // Değerlendirme Yorumu
       const commentEl = document.getElementById('res-comment');
-      if (baseReport.skor >= 80) {
-        commentEl.innerHTML = `<strong>Güçlü Alışkanlık Profili:</strong> Bildirdiğiniz yaşam tarzı alışkanlıkları risk katsayılarını aşağı çekiyor. Kronolojik yaşınız <strong>${baseReport.yas}</strong> iken simüle edilen yaşam tarzı yaşınız <strong>${baseReport.biyolojikYas}</strong> olarak hesaplandı. <em>Not: Bu sonuç eğlence ve kişisel farkındalık amaçlı bir simülasyondur; gerçek tıbbi tanı veya kesin ömür tahmini yerine geçmez.</em>`;
-      } else if (baseReport.skor >= 60) {
-        commentEl.innerHTML = `<strong>Dengeli Profil:</strong> Temel yaşam tarzı göstergeleriniz stabil; ancak aşağıdaki canlı simülatörden uyku, beslenme veya egzersiz alışkanlıklarınızı optimize ederek skorunuzu yukarı çekebilirsiniz. <em>Not: Bu sonuç eğlence ve kişisel farkındalık amaçlı bir simülasyondur; tıbbi öngörü niteliği taşımaz.</em>`;
+      if (IS_EN) {
+        if (baseReport.skor >= 80) {
+          commentEl.innerHTML = `<strong>Strong Habit Profile:</strong> Your reported daily habits actively reduce epidemiological risk weights. While your chronological age is <strong>${baseReport.yas}</strong>, your simulated lifestyle age is <strong>${baseReport.biyolojikYas}</strong>. <em>Note: This simulation is for entertainment and personal awareness only and does not constitute a clinical diagnosis or exact lifespan prediction.</em>`;
+        } else if (baseReport.skor >= 60) {
+          commentEl.innerHTML = `<strong>Balanced Profile:</strong> Your baseline lifestyle indicators are steady, though adjusting sleep, nutrition, or weekly exercise in the live simulator below can push your score even higher. <em>Note: This simulation is for entertainment and personal awareness only and does not replace medical advice.</em>`;
+        } else {
+          commentEl.innerHTML = `<strong>High Optimization Potential:</strong> Current habit weights are accelerating your simulated aging pace. Use the interactive simulator below to see how small daily adjustments change your projection. <em>Note: For entertainment and personal awareness only; consult a physician for personal health decisions.</em>`;
+        }
       } else {
-        commentEl.innerHTML = `<strong>Yüksek İyileştirme Potansiyeli:</strong> Günlük alışkanlıklarınız simüle edilen yaşlanma hızınızı yukarı çekiyor. Aşağıdaki simülatörle küçük değişikliklerin skorunuzu nasıl etkilediğini test edebilirsiniz. <em>Not: Bu analiz eğlence ve farkındalık amaçlıdır; sağlık kararları için hekime danışın.</em>`;
+        if (baseReport.skor >= 80) {
+          commentEl.innerHTML = `<strong>Güçlü Alışkanlık Profili:</strong> Bildirdiğiniz yaşam tarzı alışkanlıkları risk katsayılarını aşağı çekiyor. Kronolojik yaşınız <strong>${baseReport.yas}</strong> iken simüle edilen yaşam tarzı yaşınız <strong>${baseReport.biyolojikYas}</strong> olarak hesaplandı. <em>Not: Bu sonuç eğlence ve kişisel farkındalık amaçlı bir simülasyondur; gerçek tıbbi tanı veya kesin ömür tahmini yerine geçmez.</em>`;
+        } else if (baseReport.skor >= 60) {
+          commentEl.innerHTML = `<strong>Dengeli Profil:</strong> Temel yaşam tarzı göstergeleriniz stabil; ancak aşağıdaki canlı simülatörden uyku, beslenme veya egzersiz alışkanlıklarınızı optimize ederek skorunuzu yukarı çekebilirsiniz. <em>Not: Bu sonuç eğlence ve kişisel farkındalık amaçlı bir simülasyondur; tıbbi öngörü niteliği taşımaz.</em>`;
+        } else {
+          commentEl.innerHTML = `<strong>Yüksek İyileştirme Potansiyeli:</strong> Günlük alışkanlıklarınız simüle edilen yaşlanma hızınızı yukarı çekiyor. Aşağıdaki simülatörle küçük değişikliklerin skorunuzu nasıl etkilediğini test edebilirsiniz. <em>Not: Bu analiz eğlence ve farkındalık amaçlıdır; sağlık kararları için hekime danışın.</em>`;
+        }
       }
 
       // Etki Faktörleri Rozetleri
@@ -961,13 +1178,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (diff > 0) {
         diffBadge.classList.add('bg-emerald-100', 'text-emerald-800');
-        diffBadge.textContent = `+${diff} Yıl Simüle Kazanç`;
+        diffBadge.textContent = IS_EN
+          ? `+${diff} Yrs Simulated Gain`
+          : `+${diff} Yıl Simüle Kazanç`;
       } else if (diff < 0) {
         diffBadge.classList.add('bg-amber-100', 'text-amber-800');
-        diffBadge.textContent = `${diff} Yıl Simüle Fark`;
+        diffBadge.textContent = IS_EN
+          ? `${diff} Yrs Simulated Diff`
+          : `${diff} Yıl Simüle Fark`;
       } else {
         diffBadge.classList.add('bg-slate-100', 'text-slate-600');
-        diffBadge.textContent = 'Mevcut Durum: 0.0 Yıl Fark';
+        diffBadge.textContent = IS_EN
+          ? 'Current Baseline: 0.0 Yrs Diff'
+          : 'Mevcut Durum: 0.0 Yıl Fark';
       }
     }
 
@@ -994,13 +1217,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     function getViralShareText() {
-      return `Kimliğimde ${baseReport.yas} yazıyor ama BİYOYAŞ simülasyonunda yaşam tarzı yaşım ${baseReport.biyolojikYas} çıktı! (Yaşam Skorum: ${baseReport.skor}/100) Senin skorun kaç? Kendini test et: ${SITE_URL}`;
+      return IS_EN
+        ? `My ID says ${baseReport.yas}, but my simulated lifestyle age on BİYOYAŞ is ${baseReport.biyolojikYas}! (Habit Score: ${baseReport.skor}/100) What's yours? Take the test: ${SITE_URL}`
+        : `Kimliğimde ${baseReport.yas} yazıyor ama BİYOYAŞ simülasyonunda yaşam tarzı yaşım ${baseReport.biyolojikYas} çıktı! (Yaşam Skorum: ${baseReport.skor}/100) Senin skorun kaç? Kendini test et: ${SITE_URL}`;
     }
 
     document.getElementById('download-card-btn').addEventListener('click', () => {
       if (!baseReport) return;
       downloadStoryCardPNG(baseReport);
-      showToast('Analiz kartı PNG olarak indirildi!');
+      showToast(IS_EN ? 'Analysis card downloaded as PNG!' : 'Analiz kartı PNG olarak indirildi!');
     });
 
     document.getElementById('whatsapp-share-btn').addEventListener('click', () => {
@@ -1012,7 +1237,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('share-btn').addEventListener('click', () => {
       if (!baseReport) return;
       navigator.clipboard.writeText(getViralShareText()).then(() => {
-        showToast('Sonuç ve site bağlantısı panoya kopyalandı!');
+        showToast(IS_EN ? 'Result and link copied to clipboard!' : 'Sonuç ve site bağlantısı panoya kopyalandı!');
       });
     });
 
@@ -1056,36 +1281,53 @@ document.addEventListener('DOMContentLoaded', () => {
       const sport = parseFloat(cCalSport.value);
       [cCalAge, cCalHeight, cCalWeight, cCalSport].forEach(updateSliderFill);
 
-      document.getElementById('c-cal-age-val').textContent = `${age} yıl`;
+      document.getElementById('c-cal-age-val').textContent = IS_EN ? `${age} yrs` : `${age} yıl`;
       document.getElementById('c-cal-height-val').textContent = `${h} cm`;
       document.getElementById('c-cal-weight-val').textContent = `${w} kg`;
-      document.getElementById('c-cal-sport-val').textContent = `${sport} gün/hafta`;
+      document.getElementById('c-cal-sport-val').textContent = IS_EN
+        ? `${sport} days/wk`
+        : `${sport} gün/hafta`;
 
       const res = HealthEngine.calculateMetabolic(calGender, w, h, age, sport, calGoal);
-      document.getElementById('c-cal-goal-label').textContent = `Hedef Günlük Kalori (${res.goalTitle})`;
-      document.getElementById('c-cal-target').textContent = `${res.targetCalories.toLocaleString('tr-TR')} kcal`;
-      document.getElementById('c-cal-tdee-sub').textContent =
-        `Denge Kalorisi (TDEE): ${res.tdee.toLocaleString('tr-TR')} kcal • BMH: ${res.bmr.toLocaleString('tr-TR')} kcal`;
+      document.getElementById('c-cal-goal-label').textContent = IS_EN
+        ? `Target Daily Calories (${res.goalTitle})`
+        : `Hedef Günlük Kalori (${res.goalTitle})`;
+      document.getElementById('c-cal-target').textContent = `${res.targetCalories.toLocaleString(numLocale)} kcal`;
+      document.getElementById('c-cal-tdee-sub').textContent = IS_EN
+        ? `Maintenance (TDEE): ${res.tdee.toLocaleString(numLocale)} kcal • BMR: ${res.bmr.toLocaleString(numLocale)} kcal`
+        : `Denge Kalorisi (TDEE): ${res.tdee.toLocaleString(numLocale)} kcal • BMH: ${res.bmr.toLocaleString(numLocale)} kcal`;
 
       const protLabelEl = document.getElementById('c-cal-protein-label');
       if (protLabelEl) {
-        protLabelEl.textContent = `PROTEİN (${res.proteinMultiplier}g/kg)`;
+        protLabelEl.textContent = IS_EN
+          ? `PROTEIN (${res.proteinMultiplier}g/kg)`
+          : `PROTEİN (${res.proteinMultiplier}g/kg)`;
       }
 
       document.getElementById('c-cal-protein').textContent = `${res.macros.protein} g`;
       document.getElementById('c-cal-protein-kcal').textContent = `${res.macros.proteinKcal} kcal`;
       document.getElementById('c-cal-carbs').textContent = `${res.macros.carbs} g`;
-      document.getElementById('c-cal-carbs-kcal').textContent = `${res.macros.carbsKcal.toLocaleString('tr-TR')} kcal`;
+      document.getElementById('c-cal-carbs-kcal').textContent = `${res.macros.carbsKcal.toLocaleString(numLocale)} kcal`;
       document.getElementById('c-cal-fat').textContent = `${res.macros.fat} g`;
       document.getElementById('c-cal-fat-kcal').textContent = `${res.macros.fatKcal} kcal`;
 
       const adviceEl = document.getElementById('c-cal-advice');
-      if (calGoal === 'cut') {
-        adviceEl.innerHTML = `<strong>Yağ Yakımı Planı (${res.proteinSourceNote}):</strong> Denge kalorinizden 450 kcal açık oluşturuldu. Kalori açığında yağsız kas dokusunu korumak amacıyla protein katsayınız <strong>${res.proteinMultiplier} g/kg</strong> (${w} kg × ${res.proteinMultiplier} = <strong>${res.macros.protein} g</strong>) olarak belirlendi.`;
-      } else if (calGoal === 'bulk') {
-        adviceEl.innerHTML = `<strong>Temiz Kas Kazanımı Planı (${res.proteinSourceNote}):</strong> Kas protein sentezini desteklemek için +300 kcal eklendi. Protein ihtiyacınız <strong>${res.proteinMultiplier} g/kg</strong> (${w} kg × ${res.proteinMultiplier} = <strong>${res.macros.protein} g</strong>) olarak hesaplandı.`;
+      if (IS_EN) {
+        if (calGoal === 'cut') {
+          adviceEl.innerHTML = `<strong>Fat Loss Plan (${res.proteinSourceNote}):</strong> A 450 kcal daily deficit has been applied below maintenance. To preserve lean muscle tissue during a deficit, protein is set to <strong>${res.proteinMultiplier} g/kg</strong> (${w} kg × ${res.proteinMultiplier} = <strong>${res.macros.protein} g</strong>).`;
+        } else if (calGoal === 'bulk') {
+          adviceEl.innerHTML = `<strong>Lean Muscle Gain Plan (${res.proteinSourceNote}):</strong> +300 kcal added to support muscle protein synthesis. Daily protein target is set to <strong>${res.proteinMultiplier} g/kg</strong> (${w} kg × ${res.proteinMultiplier} = <strong>${res.macros.protein} g</strong>).`;
+        } else {
+          adviceEl.innerHTML = `<strong>Maintenance Plan (${res.proteinSourceNote}):</strong> Based on <strong>${sport} days/week</strong> of exercise, your protein multiplier is dynamically calibrated to <strong>${res.proteinMultiplier} g/kg</strong> (${w} kg × ${res.proteinMultiplier} = <strong>${res.macros.protein} g</strong>).`;
+        }
       } else {
-        adviceEl.innerHTML = `<strong>Form Koruma Planı (${res.proteinSourceNote}):</strong> Haftalık <strong>${sport} gün</strong> aktivite düzeyinize göre protein çarpanınız <strong>${res.proteinMultiplier} g/kg</strong> (${w} kg × ${res.proteinMultiplier} = <strong>${res.macros.protein} g</strong>) olarak planlandı.`;
+        if (calGoal === 'cut') {
+          adviceEl.innerHTML = `<strong>Yağ Yakımı Planı (${res.proteinSourceNote}):</strong> Denge kalorinizden 450 kcal açık oluşturuldu. Kalori açığında yağsız kas dokusunu korumak amacıyla protein katsayınız <strong>${res.proteinMultiplier} g/kg</strong> (${w} kg × ${res.proteinMultiplier} = <strong>${res.macros.protein} g</strong>) olarak belirlendi.`;
+        } else if (calGoal === 'bulk') {
+          adviceEl.innerHTML = `<strong>Temiz Kas Kazanımı Planı (${res.proteinSourceNote}):</strong> Kas protein sentezini desteklemek için +300 kcal eklendi. Protein ihtiyacınız <strong>${res.proteinMultiplier} g/kg</strong> (${w} kg × ${res.proteinMultiplier} = <strong>${res.macros.protein} g</strong>) olarak hesaplandı.`;
+        } else {
+          adviceEl.innerHTML = `<strong>Form Koruma Planı (${res.proteinSourceNote}):</strong> Haftalık <strong>${sport} gün</strong> aktivite düzeyinize göre protein çarpanınız <strong>${res.proteinMultiplier} g/kg</strong> (${w} kg × ${res.proteinMultiplier} = <strong>${res.macros.protein} g</strong>) olarak planlandı.`;
+        }
       }
     }
 
@@ -1138,8 +1380,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const badge = document.getElementById('c-bmi-badge');
       badge.textContent = res.status;
       badge.className = `inline-block px-3 py-1 rounded-full text-xs font-bold ${res.badgeClass}`;
-      document.getElementById('c-bmi-ideal-text').innerHTML =
-        `WHO Sağlıklı Kilo Aralığınız: <strong>${res.idealMin} kg – ${res.idealMax} kg</strong> (${res.diffText})`;
+      document.getElementById('c-bmi-ideal-text').innerHTML = IS_EN
+        ? `WHO Healthy Weight Range: <strong>${res.idealMin} kg – ${res.idealMax} kg</strong> (${res.diffText})`
+        : `WHO Sağlıklı Kilo Aralığınız: <strong>${res.idealMin} kg – ${res.idealMax} kg</strong> (${res.diffText})`;
     }
 
     cBmiHeight.addEventListener('input', updateStandaloneBMI);
@@ -1187,7 +1430,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('c-bf-hip-val').textContent = `${hip} cm`;
 
       const res = HealthEngine.calculateBodyFatNavy(bfGender, h, neck, waist, hip);
-      document.getElementById('c-bf-result').textContent = `%${res.percentage}`;
+      document.getElementById('c-bf-result').textContent = IS_EN ? `${res.percentage}%` : `%${res.percentage}`;
       const badge = document.getElementById('c-bf-badge');
       badge.textContent = res.category;
       badge.className = `inline-block px-3 py-1 rounded-full text-xs font-bold ${res.badgeClass}`;
@@ -1227,11 +1470,15 @@ document.addEventListener('DOMContentLoaded', () => {
       updateSliderFill(cWaterWeight);
       updateSliderFill(cWaterMins);
       document.getElementById('c-water-weight-val').textContent = `${w} kg`;
-      document.getElementById('c-water-mins-val').textContent = `${mins} dk/gün`;
+      document.getElementById('c-water-mins-val').textContent = IS_EN ? `${mins} min/day` : `${mins} dk/gün`;
 
       const res = HealthEngine.calculateWater(w, mins);
-      document.getElementById('c-water-result').textContent = `${res.liters} Litre`;
-      document.getElementById('c-water-glasses').textContent = `Yaklaşık ${res.glasses} Standart Su Bardağı (200 ml)`;
+      document.getElementById('c-water-result').textContent = IS_EN
+        ? `${res.liters} Liters`
+        : `${res.liters} Litre`;
+      document.getElementById('c-water-glasses').textContent = IS_EN
+        ? `Approx. ${res.glasses} Standard Glasses (200 ml)`
+        : `Yaklaşık ${res.glasses} Standart Su Bardağı (200 ml)`;
     }
 
     cWaterWeight.addEventListener('input', updateStandaloneWater);

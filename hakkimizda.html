@@ -4,9 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hakkımızda ve Bilimsel Metodoloji | BİYOYAŞ</title>
-  <meta name="description" content="BİYOYAŞ platformunun misyonu, hesaplama altyapısında kullanılan bilimsel denklemler (Mifflin-St Jeor, WHO, US Navy, EFSA/ISSN) ve veri şeffaflığı ilkeleri." />
+  <meta name="description" content="BİYOYAŞ projesinin misyonu, tarayıcı içi gizlilik odaklı hesaplama mimarisi ve kullandığı bilimsel referans kaynakları hakkında bilgi edinin." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://biyoyas.com/hakkimizda.html" />
+  <link rel="alternate" hreflang="tr" href="https://biyoyas.com/hakkimizda.html" />
+  <link rel="alternate" hreflang="en" href="https://biyoyas.com/en/about.html" />
+  <link rel="alternate" hreflang="x-default" href="https://biyoyas.com/hakkimizda.html" />
 
   <!-- Open Graph & Sosyal Medya -->
   <meta property="og:type" content="website" />
@@ -14,14 +17,14 @@
   <meta property="og:locale" content="tr_TR" />
   <meta property="og:url" content="https://biyoyas.com/hakkimizda.html" />
   <meta property="og:title" content="Hakkımızda ve Bilimsel Metodoloji | BİYOYAŞ" />
-  <meta property="og:description" content="BİYOYAŞ platformunun misyonu, hesaplama altyapısında kullanılan bilimsel denklemler ve veri şeffaflığı ilkeleri." />
+  <meta property="og:description" content="Sunucuya veri kaydetmeden çalışan yaşam tarzı simülatörü ve bilimsel metabolizma hesaplayıcıları." />
   <meta property="og:image" content="https://biyoyas.com/logo.png" />
 
   <!-- X (Twitter) Card -->
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:url" content="https://biyoyas.com/hakkimizda.html" />
   <meta name="twitter:title" content="Hakkımızda ve Bilimsel Metodoloji | BİYOYAŞ" />
-  <meta name="twitter:description" content="BİYOYAŞ platformunun misyonu, hesaplama altyapısında kullanılan bilimsel denklemler ve veri şeffaflığı ilkeleri." />
+  <meta name="twitter:description" content="BİYOYAŞ projesinin hesaplama altyapısı, gizlilik yaklaşımı ve bilimsel referansları." />
   <meta name="twitter:image" content="https://biyoyas.com/logo.png" />
 
   <!-- Google Arama Sonuçları ve Tarayıcı İkonları -->
@@ -32,13 +35,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
           colors: {
             brand: {
               navy: '#0F172A',
@@ -56,80 +62,203 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased">
 
+  <!-- Üst Kurumsal Header & Navigasyon -->
   <header class="bg-brand-navy text-white shadow-lg sticky top-0 z-30 border-b border-white/10">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-3 group">
-        <img src="logo.svg" alt="BİYOYAŞ Logo" width="40" height="40" class="w-10 h-10 rounded-xl shadow-sm shrink-0" />
-        <div>
-          <span class="text-base sm:text-lg font-extrabold tracking-tight leading-none text-white group-hover:text-emerald-300 transition block">
-            BİYOYAŞ
-          </span>
-          <p class="text-[11px] text-slate-400 mt-1 hidden md:block">Yaşam Tarzı Simülatörü & Bilimsel Metabolizma Araçları</p>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <img src="logo.svg" alt="BİYOYAŞ Logo" width="40" height="40" class="w-10 h-10 rounded-xl shadow-sm shrink-0" />
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-base sm:text-lg font-extrabold tracking-tight leading-none text-white group-hover:text-emerald-300 transition">
+                BİYOYAŞ
+              </span>
+              <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30">
+                Yerel Hesaplama
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1 hidden md:block">
+              Yaşam Tarzı Simülatörü & Bilimsel Metabolizma Araçları
+            </p>
+          </div>
+        </a>
+
+        <!-- Masaüstü Menü ve Dil Seçici -->
+        <div class="hidden lg:flex items-center gap-2.5">
+          <nav aria-label="Ana Navigasyon" class="flex items-center bg-brand-navyLight p-1 rounded-xl border border-white/10 gap-1">
+            <a href="index.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              Biyolojik Yaş
+            </a>
+            <a href="kalori-makro-hesaplama.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              Kalori & Makro
+            </a>
+            <a href="vki-ideal-kilo-hesaplama.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              VKİ & İdeal Kilo
+            </a>
+            <a href="vucut-yag-orani-hesaplama.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              Vücut Yağ Oranı
+            </a>
+            <a href="gunluk-su-ihtiyaci-hesaplama.html" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+              Su İhtiyacı
+            </a>
+          </nav>
+
+          <div class="flex items-center bg-brand-navyLight p-1 rounded-xl border border-white/10 text-[11px] font-extrabold" aria-label="Dil Seçici">
+            <span class="px-2 py-1.5 rounded-lg bg-white/15 text-emerald-300">TR</span>
+            <a href="en/about.html" class="px-2 py-1.5 rounded-lg text-slate-400 hover:text-white transition">EN</a>
+          </div>
         </div>
-      </a>
-      <a href="index.html" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-brand-emerald text-slate-950 hover:bg-brand-emeraldDark hover:text-white transition">
-        ← Ana Sayfaya Dön
-      </a>
+
+        <!-- Mobil Dil Seçici ve Menü Butonu -->
+        <div class="flex lg:hidden items-center gap-2">
+          <a href="en/about.html" class="px-2.5 py-2 rounded-xl bg-brand-navyLight border border-white/15 text-[11px] font-extrabold text-emerald-300 hover:text-white">
+            EN
+          </a>
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Menüyü Aç veya Kapat"
+            class="px-3 py-2 rounded-xl bg-brand-navyLight border border-white/15 text-xs font-bold text-slate-200 hover:text-white flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>Araçlar (5)</span>
+            <svg class="w-4 h-4 text-brand-emerald" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-menu-panel" aria-label="Mobil Navigasyon" class="hidden lg:hidden mt-3 pt-3 border-t border-white/10 grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <a href="index.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          1. Biyolojik Yaş
+        </a>
+        <a href="kalori-makro-hesaplama.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          2. Kalori & Makro
+        </a>
+        <a href="vki-ideal-kilo-hesaplama.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          3. VKİ & İdeal Kilo
+        </a>
+        <a href="vucut-yag-orani-hesaplama.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10">
+          4. Vücut Yağ Oranı
+        </a>
+        <a href="gunluk-su-ihtiyaci-hesaplama.html" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-navyLight text-slate-200 hover:text-white text-center border border-white/10 col-span-2 sm:col-span-1">
+          5. Su İhtiyacı
+        </a>
+      </nav>
     </div>
   </header>
 
-  <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-8">
-    <article class="bg-white rounded-2xl border border-brand-border p-6 sm:p-10 card-elevated space-y-6 text-slate-700 leading-relaxed">
-      <header class="border-b border-slate-100 pb-5">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-brand-emeraldDark">Kurumsal & Bilimsel Çerçeve</span>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-brand-navy mt-1">Hakkımızda ve Hesaplama Metodolojimiz</h1>
-        <p class="text-xs sm:text-sm text-slate-500 mt-2">
-          BİYOYAŞ (biyoyas.com), günlük alışkanlıkların uzun vadeli sağlık üzerindeki etkisini anlaşılır verilerle görselleştirmek amacıyla geliştirilmiş bağımsız bir dijital sağlık ve farkındalık platformudur.
-        </p>
-      </header>
+  <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
-      <section class="space-y-2.5 text-sm">
-        <h2 class="text-lg font-extrabold text-brand-navy">1. Amacımız ve Yaklaşımımız</h2>
+    <!-- Üst Kurumsal Başlık -->
+    <div class="navy-hero-gradient text-white rounded-2xl p-6 sm:p-8 mb-6 shadow-md border border-slate-800">
+      <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-emerald text-slate-950">
+        Kurumsal Profil & Metodoloji
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-extrabold mt-2.5 leading-snug">
+        BİYOYAŞ Hakkında
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed max-w-2xl">
+        Günlük yaşam alışkanlıklarının uzun vadeli etkilerini anlaşılır simülasyonlarla görselleştiren ve bilimsel metabolizma hesaplamalarını gizlilik odaklı mimariyle sunan dijital sağlık farkındalık platformu.
+      </p>
+    </div>
+
+    <article class="bg-white rounded-2xl border border-brand-border p-6 sm:p-9 card-elevated space-y-6 text-slate-700 leading-relaxed text-sm">
+
+      <section class="space-y-2.5">
+        <h2 class="text-lg sm:text-xl font-extrabold text-brand-navy">
+          1. Misyonumuz ve Yaklaşımımız
+        </h2>
         <p>
-          Modern yaşamda sigara tüketimi, düzensiz uyku, hareketsizlik, yüksek işlenmiş gıda tüketimi ve kronik stres gibi faktörlerin sağlık üzerindeki etkileri çoğu zaman soyut kalmaktadır. BİYOYAŞ, bu alışkanlıkları epidemiyolojik risk katsayıları ve kabul görmüş fizyolojik formüller aracılığıyla somut göstergelere dönüştürerek kullanıcıların kendi yaşam tarzları üzerinde bilinçli farkındalık kazanmalarını hedefler.
+          <strong>BİYOYAŞ (biyoyas.com)</strong>, bilimsel beslenme ve halk sağlığı literatüründe yer alan temel denklemleri herkesin saniyeler içinde kullanabileceği sade, reklama boğulmamış ve şeffaf web araçlarına dönüştürmek amacıyla geliştirilmiştir.
         </p>
-      </section>
-
-      <section class="space-y-2.5 text-sm">
-        <h2 class="text-lg font-extrabold text-brand-navy">2. Kullandığımız Bilimsel Kaynaklar ve Denklemler</h2>
-        <ul class="list-disc pl-5 space-y-2 text-xs sm:text-sm text-slate-600">
-          <li><strong>Biyolojik Yaş & Yaşam Tarzı Simülasyonu:</strong> Türkiye İstatistik Kurumu (TÜİK) ve Dünya Sağlık Örgütü (WHO) cinsiyet bazlı ortalama yaşam beklentisi referansları temel alınarak oluşturulan çok değişkenli alışkanlık simülasyon modelidir.</li>
-          <li><strong>Enerji ve Makro Besin Hesaplamaları:</strong> Dinlenme metabolizma hızı için <em>Mifflin-St Jeor (1990)</em> denklemi, protein aralıkları için ise <em>Avrupa Gıda Güvenliği Otoritesi (EFSA)</em> temel referansları ve <em>Uluslararası Spor Beslenmesi Derneği (ISSN)</em> kılavuzları esas alınır.</li>
-          <li><strong>Vücut Kitle İndeksi (VKİ):</strong> Dünya Sağlık Örgütü (WHO) yetişkin sınıflandırma standartları uygulanır.</li>
-          <li><strong>Vücut Yağ Oranı:</strong> Hodgdon & Beckett tarafından geliştirilen <em>ABD Donanması (US Navy)</em> antropometrik çevre ölçümü denklemleri ve Amerikan Egzersiz Konseyi (ACE) aralıkları kullanılır.</li>
-          <li><strong>Günlük Su İhtiyacı:</strong> EFSA ve Ulusal Tıp Akademisi (IOM) hidrasyon yaklaşımlarına dayalı vücut kütlesi ve aktif egzersiz süresi modeli uygulanır.</li>
-        </ul>
-      </section>
-
-      <section class="space-y-2.5 text-sm">
-        <h2 class="text-lg font-extrabold text-brand-navy">3. Gizlilik Öncelikli Tarayıcı Mimarisi</h2>
         <p>
-          Kullanıcı mahremiyetine verdiğimiz önem gereği BİYOYAŞ hesaplama araçları tamamen <strong>istemci tarafında (tarayıcı içinde)</strong> çalışır. Testlere girdiğiniz doğum tarihi, boy, kilo, çevre ölçümleri veya alışkanlık yanıtları BİYOYAŞ sunucularına aktarılmaz ve hiçbir veritabanında depolanmaz.
+          Pek çok kullanıcı günlük kalori ihtiyacını, vücut kitle indeksini veya yaşam tarzı alışkanlıklarının birikimli etkisini öğrenmek isterken karmaşık tablolar, üyelik zorunlulukları veya veri toplayan formlarla karşılaşmaktadır. BİYOYAŞ, kayıt gerektirmeden ve kişisel sağlık bilgilerini sunuculara aktarmadan çalışan modern bir tarayıcı deneyimi sunar.
         </p>
       </section>
 
-      <section class="space-y-2.5 text-sm pt-2 border-t border-slate-100">
-        <h2 class="text-lg font-extrabold text-brand-navy">4. İletişim ve Geri Bildirim</h2>
-        <p class="text-xs sm:text-sm text-slate-600">
-          Hesaplama metodolojimiz, teknik önerileriniz veya düzeltme talepleriniz için <a href="iletisim.html" class="font-bold text-brand-emeraldDark underline">İletişim</a> sayfamız üzerinden bize ulaşabilirsiniz.
+      <section class="space-y-2.5">
+        <h2 class="text-lg sm:text-xl font-extrabold text-brand-navy">
+          2. Gizlilik Odaklı Yerel Hesaplama Mimarisi
+        </h2>
+        <p>
+          Platformumuzdaki 5 etkileşimli aracın tamamı <strong>istemci taraflı (client-side)</strong> olarak tasarlanmıştır. Doğum tarihiniz, boyunuz, kilonuz, çevre ölçüleriniz veya anket yanıtlarınız herhangi bir arka uç veritabanına gönderilmez; tüm matematiksel işlemler doğrudan kendi cihazınızın tarayıcısında gerçekleşir ve sekmeyi kapattığınızda sıfırlanır.
         </p>
       </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg sm:text-xl font-extrabold text-brand-navy">
+          3. Araçlarımızda Kullanılan Bilimsel Kaynaklar
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <h3 class="font-extrabold text-brand-navy mb-1">Biyolojik Yaş & Yaşam Tarzı Simülatörü</h3>
+            <p class="text-slate-600">
+              Türkiye İstatistik Kurumu (TÜİK) ve Dünya Sağlık Örgütü (WHO) ortalama yaşam beklentisi referansları üzerine kurulu, tütün, uyku, fiziksel aktivite, VKİ, alkol ve stres katsayılarını birleştiren eğlence ve kişisel farkındalık amaçlı istatistiksel model.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <h3 class="font-extrabold text-brand-navy mb-1">Kalori & Dinamik Makro Hesaplayıcı</h3>
+            <p class="text-slate-600">
+              Bazal metabolizma hızı için <strong>Mifflin-St Jeor (1990)</strong> denklemi; protein gereksinimi için Avrupa Gıda Güvenliği Otoritesi (<strong>EFSA</strong>) ve Uluslararası Spor Beslenmesi Derneği (<strong>ISSN</strong>) kılavuzları.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <h3 class="font-extrabold text-brand-navy mb-1">VKİ & Sağlıklı Kilo Aralığı</h3>
+            <p class="text-slate-600">
+              Dünya Sağlık Örgütü (<strong>WHO</strong>) yetişkin popülasyonu için standart 18.5 – 24.9 kg/m² normal ağırlık eşikleri.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <h3 class="font-extrabold text-brand-navy mb-1">Vücut Yağ Oranı & Günlük Su İhtiyacı</h3>
+            <p class="text-slate-600">
+              Vücut yağ yüzdesi için <strong>Hodgdon & Beckett (US Navy)</strong> antropometrik logaritmik denklemleri ile <strong>ACE</strong> kategorileri; hidrasyon için <strong>EFSA / IOM</strong> ağırlık ve egzersiz bazlı sıvı yaklaşımı.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-2.5 pt-2 border-t border-slate-100">
+        <h2 class="text-lg sm:text-xl font-extrabold text-brand-navy">
+          4. Editoryal İlke ve Tıbbi Sınırlar
+        </h2>
+        <p class="text-slate-600">
+          BİYOYAŞ bir sağlık kuruluşu veya tıbbi tanı merkezi değildir. Sitede sunulan içerikler ve hesaplayıcılar genel bilgilendirme, eğitim ve sağlıklı yaşam alışkanlıkları konusunda farkındalık oluşturma amacı taşır. Kişisel tanı, tedavi veya beslenme reçetesi için her zaman yetkili bir hekime veya uzman diyetisyene başvurulmalıdır.
+        </p>
+        <p class="text-xs text-slate-500 pt-1">
+          Görüş, öneri ve iş birliği talepleriniz için <a href="iletisim.html" class="font-bold text-brand-emeraldDark underline">İletişim</a> sayfamız üzerinden veya doğrudan <strong>iletisim@biyoyas.com</strong> adresinden bize ulaşabilirsiniz.
+        </p>
+      </section>
+
     </article>
+
   </main>
 
-  <footer class="max-w-5xl w-full mx-auto px-5 py-7 border-t border-slate-200 mt-10 space-y-3 text-center">
+  <!-- Alt Kurumsal & Yasal Footer -->
+  <footer class="max-w-5xl w-full mx-auto px-5 py-7 border-t border-slate-200 mt-10 space-y-4 text-center">
+    <nav aria-label="Alt Menü" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-bold text-brand-navy">
+      <a href="index.html" class="hover:text-brand-emeraldDark transition">Biyolojik Yaş Testi</a>
+      <a href="kalori-makro-hesaplama.html" class="hover:text-brand-emeraldDark transition">Kalori & Makro</a>
+      <a href="vki-ideal-kilo-hesaplama.html" class="hover:text-brand-emeraldDark transition">VKİ & İdeal Kilo</a>
+      <a href="vucut-yag-orani-hesaplama.html" class="hover:text-brand-emeraldDark transition">Vücut Yağ Oranı</a>
+      <a href="gunluk-su-ihtiyaci-hesaplama.html" class="hover:text-brand-emeraldDark transition">Su İhtiyacı</a>
+    </nav>
+
     <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-bold text-slate-600">
-      <a href="index.html" class="hover:text-brand-emeraldDark underline">Ana Sayfa</a>
+      <a href="hakkimizda.html" class="hover:text-brand-emeraldDark underline">Hakkımızda & Metodoloji</a>
       <span class="text-slate-300">•</span>
-      <a href="hakkimizda.html" class="hover:text-brand-emeraldDark underline">Hakkımızda</a>
+      <a href="gizlilik-politikasi.html" class="hover:text-brand-emeraldDark underline">Gizlilik & Çerez Politikası</a>
       <span class="text-slate-300">•</span>
-      <a href="gizlilik-politikasi.html" class="hover:text-brand-emeraldDark underline">Gizlilik Politikası</a>
-      <span class="text-slate-300">•</span>
-      <a href="kullanim-kosullari.html" class="hover:text-brand-emeraldDark underline">Kullanım Koşulları</a>
+      <a href="kullanim-kosullari.html" class="hover:text-brand-emeraldDark underline">Kullanım Koşulları & Sorumluluk Reddi</a>
       <span class="text-slate-300">•</span>
       <a href="iletisim.html" class="hover:text-brand-emeraldDark underline">İletişim</a>
     </div>
-    <p class="text-[11px] text-slate-400 font-semibold">© 2026 BİYOYAŞ (biyoyas.com) — Tüm Hakları Saklıdır.</p>
+
+    <p class="text-[11px] text-slate-400 font-semibold">
+      © 2026 BİYOYAŞ (biyoyas.com) — Tüm Hakları Saklıdır.
+    </p>
   </footer>
+
+  <script src="motor.js"></script>
 </body>
 </html>
